@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة عبر الزمن: كيف غيّرت التكنولوجيا حياتنا؟</title>
+<style>
+  :root {
+    --past-color: #b45309;
+    --past-bg: #fef3c7;
+    --past-border: #f59e0b;
+    --present-color: #0369a1;
+    --present-bg: #e0f2fe;
+    --present-border: #0ea5e9;
+    --p1-color: #059669;
+    --p1-bg: #ecfdf5;
+    --p2-color: #d97706;
+    --p2-bg: #fffbeb;
+    --p3-color: #7c3aed;
+    --p3-bg: #f5f3ff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --radius: 22px;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #f0f9ff 50%, #e0f2fe 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.7;
+    padding-bottom: 40px;
+    overflow-x: hidden;
+  }
+
+  /* الشريط العلوي */
+  .top-bar {
+    background: linear-gradient(120deg, #92400e 0%, #0369a1 55%, #0284c7 100%);
+    color: #fff;
+    padding: 14px 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .top-bar-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.18rem;
+  }
+
+  .stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeSlide 0.35s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* الشخصية المرشدة */
+  .guide-banner {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    border: 2px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .guide-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #0284c7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    flex-shrink: 0;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+  }
+
+  .guide-content h3 {
+    color: #0369a1;
+    font-size: 1.12rem;
+    margin-bottom: 3px;
+  }
+
+  .guide-content p {
+    font-size: 1.08rem;
+    color: var(--text-main);
+  }
+
+  /* الشاشة الافتتاحية وخريطة الرحلة */
+  .hero-portal {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 28px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e0f2fe;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .unit-tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  .worlds-banner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    max-width: 780px;
+    margin: 18px auto 10px;
+  }
+
+  .world-card {
+    padding: 16px;
+    border-radius: 18px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  .world-past {
+    background: var(--past-bg);
+    border: 2px solid var(--past-border);
+    color: var(--past-color);
+  }
+
+  .world-present {
+    background: var(--present-bg);
+    border: 2px solid var(--present-border);
+    color: var(--present-color);
+  }
+
+  .time-portal-icon {
+    font-size: 2.3rem;
+    animation: pulseSpin 4s linear infinite;
+  }
+
+  @keyframes pulseSpin {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  /* خريطة المسارات الثلاثة */
+  .map-title {
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  .paths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 20px;
+  }
+
+  .path-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.25s;
+  }
+
+  .path-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .path-card.p1 { border-color: #6ee7b7; background: linear-gradient(180deg, #fff 0%, #ecfdf5 100%); }
+  .path-card.p2 { border-color: #fcd34d; background: linear-gradient(180deg, #fff 0%, #fffbeb 100%); }
+  .path-card.p3 { border-color: #c4b5fd; background: linear-gradient(180deg, #fff 0%, #f5f3ff 100%); }
+
+  .path-icon-circle {
+    width: 82px;
+    height: 82px;
+    border-radius: 24px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+  }
+
+  .p1 .path-icon-circle { background: #d1fae5; }
+  .p2 .path-icon-circle { background: #fef3c7; }
+  .p3 .path-icon-circle { background: #ede9fe; }
+
+  .path-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .path-name {
+    font-size: 1.42rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .p1 .path-name { color: #065f46; }
+  .p2 .path-name { color: #92400e; }
+  .p3 .path-name { color: #5b21b6; }
+
+  .path-summary {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  /* الأزرار */
+  .btn {
+    border: none;
+    border-radius: 15px;
+    padding: 13px 22px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+
+  .btn:hover:not(:disabled) { opacity: 0.92; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-p1 { background: #059669; color: #fff; }
+  .btn-p2 { background: #d97706; color: #fff; }
+  .btn-p3 { background: #7c3aed; color: #fff; }
+  .btn-primary { background: #0284c7; color: #fff; }
+  .btn-outline { background: #f1f5f9; color: var(--text-main); border: 2px solid #cbd5e1; }
+
+  /* ساحة المحطات التفاعلية */
+  .station-header {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-area {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .station-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e2e8f0;
+  }
+
+  .station-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .station-pill {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .station-question {
+    font-size: 1.28rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  /* بطاقة المقارنة البصرية بين الماضي والحاضر */
+  .era-compare-box {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .era-panel {
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .era-panel.past {
+    background: var(--past-bg);
+    border: 2px solid var(--past-border);
+  }
+
+  .era-panel.present {
+    background: var(--present-bg);
+    border: 2px solid var(--present-border);
+  }
+
+  .era-label {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .past .era-label { background: #fde68a; color: #92400e; }
+  .present .era-label { background: #bae6fd; color: #075985; }
+
+  .era-art {
+    font-size: 3.1rem;
+    display: block;
+    margin: 6px 0;
+  }
+
+  .era-caption {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .era-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #0284c7;
+  }
+
+  .scenario-box {
+    background: #f8fafc;
+    border-right: 5px solid #0284c7;
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+
+  .visual-hint {
+    background: #fefce8;
+    border: 2px dashed #facc15;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    color: #854d0e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* خيارات الصور */
+  .image-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .img-opt-btn {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .img-opt-btn:hover:not(:disabled) {
+    border-color: #0284c7;
+    background: #f0f9ff;
+    transform: translateY(-3px);
+  }
+
+  .img-opt-btn .big-emoji {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .img-opt-btn .opt-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .img-opt-btn.correct { background: var(--success-bg); border-color: var(--success); }
+  .img-opt-btn.wrong { background: var(--error-bg); border-color: var(--error); }
+
+  /* خيارات الاختيار من متعدد */
+  .mcq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .mcq-choice {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 15px 18px;
+    text-align: right;
+    font-size: 1.12rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+  }
+
+  .mcq-choice:hover:not(:disabled) {
+    border-color: #0284c7;
+    background: #f0f9ff;
+  }
+
+  .mcq-choice.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+  .mcq-choice.wrong { background: var(--error-bg); border-color: var(--error); color: #7f1d1d; }
+
+  /* السحب والإفلات / التصنيف */
+  .pool-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f1f5f9;
+    border: 2px dashed #94a3b8;
+    border-radius: 16px;
+    padding: 15px;
+    min-height: 76px;
+    margin-bottom: 16px;
+  }
+
+  .drag-item {
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 1.06rem;
+    font-weight: 800;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .drag-item.selected {
+    background: #fef08a;
+    border-color: #ca8a04;
+    transform: scale(1.04);
+  }
+
+  .bins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .drop-bin {
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 155px;
+    border: 3px dashed #94a3b8;
+    background: #f8fafc;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .drop-bin.past-bin { background: #fffbeb; border-color: #f59e0b; }
+  .drop-bin.present-bin { background: #f0f9ff; border-color: #0ea5e9; }
+  .drop-bin.drag-over { transform: scale(1.01); box-shadow: 0 0 0 3px rgba(2,132,199,0.25); }
+
+  .bin-header {
+    text-align: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .past-bin .bin-header { background: #fde68a; color: #92400e; }
+  .present-bin .bin-header { background: #bae6fd; color: #075985; }
+
+  .bin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* جدول المقارنة التفاعلي والتوصيل */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .compare-table th {
+    padding: 12px 14px;
+    font-size: 1.08rem;
+    text-align: center;
+  }
+
+  .compare-table th.th-field { background: #e2e8f0; color: #0f172a; }
+  .compare-table th.th-past { background: #fde68a; color: #92400e; }
+  .compare-table th.th-present { background: #bae6fd; color: #075985; }
+
+  .compare-table td {
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .table-select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid #0284c7;
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 700;
+    background: #f8fafc;
+  }
+
+  /* التغذية الراجعة */
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: none;
+  }
+
+  .feedback-box.show { display: block; animation: fadeSlide 0.25s ease; }
+  .feedback-box.success { background: var(--success-bg); border: 2px solid #4ade80; color: #14532d; }
+  .feedback-box.hint { background: var(--warning-bg); border: 2px solid #fbbf24; color: #78350f; }
+
+  .station-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* الشاشة الختامية */
+  .finale-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 3px solid #bae6fd;
+  }
+
+  .trophy-icon {
+    font-size: 4.5rem;
+    display: inline-block;
+    animation: floatUp 1.2s infinite alternate;
+    margin-bottom: 10px;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+  }
+
+  .stars-row {
+    font-size: 2.2rem;
+    margin: 12px 0;
+    letter-spacing: 4px;
+  }
+
+  /* احتفال النجوم */
+  .celebration-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .spark-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: dropSpark 1.4s ease-out forwards;
+  }
+
+  @keyframes dropSpark {
+    0% { transform: translateY(-20px) scale(1); opacity: 1; }
+    100% { transform: translateY(85vh) scale(0.4); opacity: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-title { font-size: 1.5rem; }
+    .worlds-banner { grid-template-columns: 1fr; }
+    .era-compare-box { grid-template-columns: 1fr; }
+    .era-arrow { transform: rotate(-90deg); }
+    .guide-banner { flex-direction: column; text-align: center; }
+    .image-options-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="celebration-layer" id="celebrationLayer"></div>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand">
+      <span>⏳</span>
+      <span>رحلة عبر الزمن: كيف غيّرت التكنولوجيا حياتنا؟</span>
+    </div>
+    <div class="stats-pill">
+      <span>⭐ النجوم: <strong id="totalStarsCount">0</strong></span>
+      <span>|</span>
+      <span>الصف الخامس الأساسي</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- الشخصية المرشدة الكرتونية -->
+  <div class="guide-banner">
+    <div class="guide-avatar" id="guideAvatar">🧑‍🚀</div>
+    <div class="guide-content">
+      <h3>المرشد «زَمَان» يرافقك في الرحلة:</h3>
+      <p id="guideMessage">مرحبًا بك يا مستكشف الصف الخامس! سننتقل اليوم بين عالم الماضي وعالم الحاضر لنكتشف كيف غيّرت التكنولوجيا أدواتنا وحياتنا. اختر مسارك من خريطة الرحلة!</p>
+    </div>
+  </div>
+
+  <!-- الشاشة ١: الشاشة الافتتاحية وخريطة الرحلة -->
+  <section class="screen active" id="screen-map">
+    <div class="hero-portal">
+      <div class="unit-tag">الوحدة الثانية: التكنولوجيا في حياتنا • الدرس الثاني: تأثير التكنولوجيا في الحياة</div>
+      <h1 class="hero-title">رحلة عبر الزمن: كيف غيّرت التكنولوجيا حياتنا؟</h1>
+
+      <div class="worlds-banner">
+        <div class="world-card world-past">
+          <div style="font-size:2.4rem;">🏺⛏️🕯️</div>
+          <div>عالم الماضي</div>
+          <div style="font-size:0.95rem; font-weight:600;">أدوات بسيطة تعتمد على الجهد اليدوي</div>
+        </div>
+        <div class="time-portal-icon">🌀</div>
+        <div class="world-card world-present">
+          <div style="font-size:2.4rem;">🚜💡📱</div>
+          <div>عالم الحاضر</div>
+          <div style="font-size:0.95rem; font-weight:600;">أدوات حديثة أكثر سرعة ودقة</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="map-title">🗺️ خريطة الرحلة: اختر مسارك للانطلاق</h2>
+
+    <div class="paths-grid">
+      <!-- المسار الأول -->
+      <div class="path-card p1">
+        <div>
+          <div class="path-icon-circle">🔍</div>
+          <div class="path-badge" style="background:#d1fae5; color:#065f46;" id="badge-1">٥ محطات مصورة</div>
+          <h3 class="path-name">المسار الأول: عيون المستكشف</h3>
+          <p class="path-summary">
+            استكشف صور الأدوات في الماضي والحاضر، وطابق كل أداة بزمنها الصحيح مع تلميحات بصرية مرافقة.
+          </p>
+        </div>
+        <button class="btn btn-p1" onclick="startJourney(1)">ابدأ في عيون المستكشف ⬅️</button>
+      </div>
+
+      <!-- المسار الثاني -->
+      <div class="path-card p2">
+        <div>
+          <div class="path-icon-circle">🧠</div>
+          <div class="path-badge" style="background:#fef3c7; color:#92400e;" id="badge-2">٥ محطات للمقارنة</div>
+          <h3 class="path-name">المسار الثاني: عقل المقارن</h3>
+          <p class="path-summary">
+            قارن بين أدوات الماضي والحاضر، وأكمل جدول المقارنة، وحدد أوجه الاختلاف وتأثيرها في حياتنا.
+          </p>
+        </div>
+        <button class="btn btn-p2" onclick="startJourney(2)">ابدأ في عقل المقارن ⬅️</button>
+      </div>
+
+      <!-- المسار الثالث -->
+      <div class="path-card p3">
+        <div>
+          <div class="path-icon-circle">🚀</div>
+          <div class="path-badge" style="background:#ede9fe; color:#5b21b6;" id="badge-3">٥ محطات للتحدي</div>
+          <h3 class="path-name">المسار الثالث: عباقرة المستقبل</h3>
+          <p class="path-summary">
+            حلل مواقف حياتية بين الماضي والحاضر، واستنتج أثر تطور التكنولوجيا في السرعة والجهد والدقة.
+          </p>
+        </div>
+        <button class="btn btn-p3" onclick="startJourney(3)">ابدأ في عباقرة المستقبل ⬅️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الشاشة ٢: المحطات التفاعلية -->
+  <section class="screen" id="screen-station">
+    <div class="station-header">
+      <button class="btn btn-outline" onclick="openMap()">🗺️ خريطة الرحلة</button>
+      <div class="progress-area">
+        <div class="progress-top">
+          <span id="activePathName">المسار</span>
+          <span id="stationCounter">المحطة 1 من 5</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="stationProgressFill"></div>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="restartJourney()">🔄 إعادة المسار</button>
+    </div>
+
+    <div class="station-card" id="stationWorkspace"></div>
+  </section>
+
+  <!-- الشاشة ٣: الشاشة الختامية -->
+  <section class="screen" id="screen-finale">
+    <div class="finale-card">
+      <div class="trophy-icon">🏆</div>
+      <h2 style="font-size:1.85rem; color:#0369a1; margin-bottom:8px;" id="finaleTitle">أحسنت يا مستكشف!</h2>
+      <p style="font-size:1.15rem; color:var(--text-muted); max-width:650px; margin:0 auto;" id="finaleDesc"></p>
+      <div class="stars-row" id="finaleStars">⭐⭐⭐⭐⭐</div>
+      <p style="font-size:1.15rem; font-weight:800; margin-bottom:22px;" id="finaleStats"></p>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <button class="btn btn-primary" onclick="restartJourney()">🔄 إعادة هذا المسار</button>
+        <button class="btn btn-outline" onclick="openMap()">🗺️ العودة لخريطة الرحلة</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // محتوى المسارات الثلاثة مبني على الدرس الثاني: تأثير التكنولوجيا في الحياة (مقارنة أدوات الماضي والحاضر وأثرها)
+  const journeys = {
+    1: {
+      name: "المسار الأول: عيون المستكشف 🔍",
+      color: "#059669",
+      intro: "أهلاً بك في مسار «عيون المستكشف»! سنشاهد معًا صور الأدوات في الماضي والحاضر، وستساعدك التلميحات البصرية في كل محطة.",
+      stations: [
+        {
+          type: "image-choice",
+          goal: "التعرف إلى أداة حراثة الأرض في عالم الحاضر.",
+          hint: "تلميح بصري: في الماضي استخدم الفلاح الفأس أو المحراث الذي تجره الحيوانات، أما في الحاضر فنستخدم آلة ذات عجلات كبيرة.",
+          question: "المحطة ١: انظر إلى الصور واختر الأداة الحديثة التي تُستخدم في حراثة الأرض في عالم الحاضر:",
+          options: [
+            { emoji: "🚜", label: "الجرار الزراعي الحديث", correct: true },
+            { emoji: "⛏️", label: "الفأس اليدوي القديم", correct: false },
+            { emoji: "🐂", label: "المحراث الخشبي البسيط", correct: false },
+            { emoji: "🪣", label: "الدلو الخشبي", correct: false }
+          ],
+          successMsg: "اكتشاف رائع! الجرار الزراعي هو أداة الحاضر لحراثة الأرض، وقد جعل العمل أسرع وأقل جهدًا.",
+          retryHint: "فكّر مرة أخرى، أنت تستطيع! ابحث عن الآلة الحديثة التي تحرث مساحات واسعة بسرعة."
+        },
+        {
+          type: "image-choice",
+          goal: "التمييز بين أدوات الإضاءة في عالم الماضي وعالم الحاضر.",
+          hint: "تلميح بصري: في الماضي اعتمد الناس على الشمعة أو المصباح الزيتي لإضاءة البيوت.",
+          question: "المحطة ٢: أي صورة تمثل وسيلة الإضاءة التي استخدمها الإنسان في عالم الماضي؟",
+          options: [
+            { emoji: "💡", label: "المصباح الكهربائي", correct: false },
+            { emoji: "🕯️", label: "الشمعة والمصباح الزيتي", correct: true },
+            { emoji: "🔦", label: "الكشاف الكهربائي الحديث", correct: false },
+            { emoji: "🖥️", label: "شاشة الحاسوب", correct: false }
+          ],
+          successMsg: "أحسنت يا مستكشف! في عالم الماضي استخدم الإنسان الشمعة والمصباح الزيتي، ثم تطورت الإضاءة إلى المصباح الكهربائي.",
+          retryHint: "انتبه للمطلوب: نريد وسيلة الإضاءة في «عالم الماضي» قبل اختراع المصباح الكهربائي."
+        },
+        {
+          type: "visual-complete",
+          goal: "إكمال مقارنة بصرية بسيطة بين النقل في الماضي والحاضر.",
+          pastEmoji: "🐎",
+          pastText: "في الماضي: التنقل بالحيوانات والعربة",
+          presentEmoji: "🚗✈️",
+          presentText: "في الحاضر: السيارات والطائرات",
+          hint: "تلميح بصري: قارن بين سرعة الحصان وسرعة السيارة أو الطائرة.",
+          question: "المحطة ٣: انظر إلى الصورتين وأكمل الجملة: التنقل في عالم الحاضر أصبح...",
+          options: [
+            { emoji: "⚡", label: "أسرع وأكثر راحة مما كان في الماضي", correct: true },
+            { emoji: "🐢", label: "أبطأ بكثير مما كان في الماضي", correct: false },
+            { emoji: "🪨", label: "يعتمد على المشي على الأقدام فقط", correct: false }
+          ],
+          successMsg: "أصبحت أقرب إلى اكتشاف أثر التكنولوجيا! وسائل النقل الحديثة جعلت السفر أسرع وأكثر راحة.",
+          retryHint: "انظر إلى السيارة والطائرة في بطاقة الحاضر: هل السفر بهما أسرع أم أبطأ من العربة؟"
+        },
+        {
+          type: "classify-era",
+          goal: "تصنيف الأدوات إلى أدوات الماضي وأدوات الحاضر.",
+          hint: "تلميح بصري: ضع الأدوات اليدوية البسيطة في صندوق الماضي، والأجهزة الحديثة في صندوق الحاضر.",
+          question: "المحطة ٤: صنّف كل أداة إلى زمنها الصحيح (اسحب البطاقة أو اضغط عليها ثم اضغط على الصندوق):",
+          items: [
+            { id: "e1", text: "📜 الكتابة على ورق البردي والجلود", era: "past" },
+            { id: "e2", text: "💻 الحاسوب والهاتف الذكي", era: "present" },
+            { id: "e3", text: "🧺 غسل الملابس يدويًا بالماء والصابون", era: "past" },
+            { id: "e4", text: "🧺 الغسالة الكهربائية الآلية", era: "present" }
+          ],
+          successMsg: "رائع جدًا! لقد ميّزت بدقة بين أدوات الماضي اليدوية وأدوات الحاضر الحديثة.",
+          retryHint: "تأكد من وضع كل أداة يدوية في «عالم الماضي» وكل جهاز كهربائي أو رقمي في «عالم الحاضر»."
+        },
+        {
+          type: "visual-complete",
+          goal: "تحديد أثر تطور أدوات التواصل في حياة الإنسان.",
+          pastEmoji: "🕊️✉️",
+          pastText: "في الماضي: الرسائل الورقية والحمام الزاجل",
+          presentEmoji: "📱",
+          presentText: "في الحاضر: الهاتف الذكي والإنترنت",
+          hint: "تلميح بصري: الرسالة الورقية كانت تستغرق أيامًا لتصل، أما الهاتف فيصل في ثوانٍ.",
+          question: "المحطة ٥: كيف غيّرت أدوات الاتصال الحديثة التواصل بين الناس؟",
+          options: [
+            { emoji: "🌍", label: "أصبح التواصل فوريًا وسريعًا مع أي مكان", correct: true },
+            { emoji: "⏳", label: "أصبح وصول الرسالة يحتاج إلى شهور طويلة", correct: false },
+            { emoji: "🔇", label: "توقف الناس عن إرسال الرسائل لبعضهم", correct: false }
+          ],
+          successMsg: "أحسنت يا مستكشف! التكنولوجيا جعلت التواصل بين الناس فوريًا وسهلاً مهما بعدت المسافات.",
+          retryHint: "قارن بين الحمام الزاجل والهاتف الذكي: أيهما يوصل الرسالة في لحظات؟"
+        }
+      ]
+    },
+
+    2: {
+      name: "المسار الثاني: عقل المقارن 🧠",
+      color: "#d97706",
+      intro: "مرحبًا بك في مسار «عقل المقارن»! مهمتك هنا الربط والمقارنة بين أدوات الماضي والحاضر وإكمال جداول المقارنة.",
+      stations: [
+        {
+          type: "table-complete",
+          goal: "إكمال جدول مقارنة بين أدوات الماضي وأدوات الحاضر وفق نشاط الكتاب.",
+          question: "المحطة ١: أكمل جدول المقارنة الآتي باختيار الأداة المناسبة لكل مجال:",
+          rows: [
+            { field: "🌾 حراثة الأرض", past: "الفأس والمحراث البسيط", present: "__SELECT__", answer: "الجرار الزراعي", choices: ["الجرار الزراعي", "المصباح الكهربائي", "الهاتف الذكي"] },
+            { field: "💡 إضاءة المنازل", past: "__SELECT__", present: "المصباح الكهربائي", answer: "الشمعة والمصباح الزيتي", choices: ["الشمعة والمصباح الزيتي", "الغسالة الآلية", "الطائرة"] },
+            { field: "📞 التواصل عن بُعد", past: "الرسائل الورقية", present: "__SELECT__", answer: "الهاتف الذكي والإنترنت", choices: ["الهاتف الذكي والإنترنت", "الفأس الحجري", "العربة الخشبية"] }
+          ],
+          successMsg: "عمل متقن! لقد أكملت جدول المقارنة بين الماضي والحاضر بنجاح.",
+          retryHint: "راجع الصفوف في الجدول وتأكد أن كل أداة تناسب المجال المكتوب في العمود الأول."
+        },
+        {
+          type: "mcq",
+          goal: "تحديد أوجه الاختلاف الأساسية بين أدوات الماضي وأدوات الحاضر.",
+          pastEmoji: "⛏️",
+          pastText: "أدوات الماضي",
+          presentEmoji: "🚜",
+          presentText: "أدوات الحاضر",
+          question: "المحطة ٢: ما أبرز وجه اختلاف بين أدوات الماضي وأدوات الحاضر عند إنجاز الأعمال اليومية؟",
+          options: [
+            { emoji: "⚡", label: "أدوات الحاضر توفر الوقت والجهد وتنجز العمل بسرعة ودقة أكبر", correct: true },
+            { emoji: "😓", label: "أدوات الحاضر تحتاج إلى جهد عضلي أكبر ووقت أطول", correct: false },
+            { emoji: "🔄", label: "لا يوجد أي فرق بين أدوات الماضي وأدوات الحاضر في السرعة", correct: false }
+          ],
+          successMsg: "إجابة دقيقة! تطور الأدوات وفّر الوقت والجهد وزاد من سرعة الإنجاز ودقته.",
+          retryHint: "قارن بين العمل بالفأس اليدوي والعمل بالجرار الزراعي من حيث الوقت والجهد المبذول."
+        },
+        {
+          type: "classify-era",
+          goal: "تصنيف مجموعة من أدوات الحياة اليومية وفق الزمن.",
+          question: "المحطة ٣: صنّف الأدوات الآتية إلى (عالم الماضي) و(عالم الحاضر):",
+          items: [
+            { id: "m1", text: "🕯️ المصباح الزيتي", era: "past" },
+            { id: "m2", text: "✈️ الطائرة النفاثة", era: "present" },
+            { id: "m3", text: "🐎 العربة التي تجرها الخيول", era: "past" },
+            { id: "m4", text: "💡 المصباح الكهربائي", era: "present" }
+          ],
+          successMsg: "ممتاز! تصنيف صحيح يوضح تطور الأدوات عبر الزمن.",
+          retryHint: "افحص البطاقات مرة أخرى: أيها يعتمد على الطاقة الكهربائية أو المحركات الحديثة؟"
+        },
+        {
+          type: "mcq",
+          goal: "اختيار التفسير الصحيح لتأثير تطور أدوات حفظ الطعام وطهيه في حياة الإنسان.",
+          pastEmoji: "🏺🔥",
+          pastText: "الماضي: أوانٍ فخارية ومواقد حطب",
+          presentEmoji: "🧊🍳",
+          presentText: "الحاضر: الثلاجة الكهربائية وأفران حديثة",
+          question: "المحطة ٤: كيف أثّر تطور أدوات حفظ الطعام وطهيه في حياة الإنسان؟",
+          options: [
+            { emoji: "🥗", label: "ساعد في حفظ الطعام طازجًا مدة أطول وتحضيره بسهولة وأمان", correct: true },
+            { emoji: "🗑️", label: "أدى إلى تلف الطعام بسرعة أكبر مقارنة بالماضي", correct: false },
+            { emoji: "🪵", label: "جعل الإنسان يحتاج لجمع الحطب يوميًا داخل المنزل", correct: false }
+          ],
+          successMsg: "تفسير رائع! الثلاجة وأدوات المطبخ الحديثة حفظت الطعام وسهّلت حياتنا اليومية.",
+          retryHint: "فكّر في وظيفة الثلاجة الكهربائية مقارنة بحفظ الطعام دون تبريد في الماضي."
+        },
+        {
+          type: "mcq",
+          goal: "حل موقف حياتي يربط بين تطور الأدوات وتسهيل العمل المنزلي.",
+          scenario: "موقف: في الماضي كانت الأم تقضي ساعات طويلة في غسل الملابس يدويًا، أما اليوم فتستخدم الغسالة الكهربائية الآلية.",
+          question: "المحطة ٥: ما النتيجة المباشرة لهذا التطور التكنولوجي في حياة الأسرة؟",
+          options: [
+            { emoji: "⏰", label: "توفير الوقت والجهد البدني لإنجاز أعمال أخرى مفيدة", correct: true },
+            { emoji: "💧", label: "زيادة التعب الجسدي وطول مدة الغسيل", correct: false },
+            { emoji: "🧺", label: "العودة إلى غسل الملابس في الأنهار", correct: false }
+          ],
+          successMsg: "أحسنت! التكنولوجيا خفّفت المشقة ووفّرت وقت الإنسان وجهده.",
+          retryHint: "قارن بين الساعات الطويلة في الماضي وعمل الغسالة الآلية اليوم: ما الذي وفّرته للأسرة؟"
+        }
+      ]
+    },
+
+    3: {
+      name: "المسار الثالث: عباقرة المستقبل 🚀",
+      color: "#7c3aed",
+      intro: "أهلاً بك في مسار «عباقرة المستقبل»! هنا ستقوم بتحليل المواقف، واستنتاج أثر التكنولوجيا، وتفسير التغيرات التي أحدثتها في حياة الإنسان.",
+      stations: [
+        {
+          type: "mcq",
+          goal: "تحليل موقف يتطلب المقارنة بين الماضي والحاضر في مجال التعليم والبحث عن المعلومة.",
+          scenario: "موقف: أراد طالب في الماضي البحث عن معلومة علمية فاحتاج للسفر والبحث الطويل في المخطوطات الورقية، بينما يستطيع طالب اليوم الوصول إلى المعلومة خلال ثوانٍ عبر الحاسوب وشبكة الإنترنت.",
+          question: "التحدي ١: ما الاستنتاج الأدق حول تأثير تطور أدوات المعلومات في حياة الإنسان؟",
+          options: [
+            { emoji: "🌐", label: "جعل الوصول إلى المعرفة وتبادلها أسرع وأسهل دون التقيد بالمكان", correct: true },
+            { emoji: "📕", label: "قلّل من قدرة الطلاب على البحث والتعلم مقارنة بالماضي", correct: false },
+            { emoji: "🚶", label: "أصبح يتطلب السفر الطويل للحصول على أي معلومة بسيطة", correct: false }
+          ],
+          successMsg: "استنتاج عبقري! تكنولوجيا المعلومات والاتصالات اختصرت الزمن والمسافات في الوصول للمعرفة.",
+          retryHint: "قارن بين الجهد والزمن في الحالتين: كيف تغيّر الوصول إلى المعلومة؟"
+        },
+        {
+          type: "table-complete",
+          goal: "ربط تطور الأداة بالأثر المباشر الذي أحدثته في حياة الإنسان.",
+          question: "التحدي ٢: أكمل جدول التحليل الآتي بربط كل تطور تكنولوجي بالأثر المباشر الذي أحدثه في حياتنا:",
+          rows: [
+            { field: "من الفأس اليدوي إلى الجرار الزراعي", past: "جهد عضلي كبير وإنتاج محدود", present: "__SELECT__", answer: "حراثة مساحات واسعة بسرعة وجهد أقل", choices: ["حراثة مساحات واسعة بسرعة وجهد أقل", "إضاءة الشوارع ليلاً", "إرسال رسائل صوتية"] },
+            { field: "من الشمعة إلى المصباح الكهربائي", past: "إضاءة ضعيفة ومحدودة", present: "__SELECT__", answer: "إضاءة قوية وآمنة تتيح العمل والدراسة ليلاً", choices: ["إضاءة قوية وآمنة تتيح العمل والدراسة ليلاً", "نقل البضائع بحرًا", "حفظ الأغذية مجمدة"] },
+            { field: "من العربة الخشبية إلى السيارة والطائرة", past: "سفر يستغرق أيامًا وشهورًا", present: "__SELECT__", answer: "تقصير زمن السفر وربط المدن والدول", choices: ["تقصير زمن السفر وربط المدن والدول", "كتابة النصوص على الورق", "قياس درجة الحرارة"] }
+          ],
+          successMsg: "تحليل ممتاز! لقد ربطت كل أداة بالأثر الحقيقي الذي أحدثته في حياة الإنسان.",
+          retryHint: "اقرأ العمود الأول في كل صف، واختر النتيجة المنطقية المرتبطة بالمجال نفسه."
+        },
+        {
+          type: "mcq",
+          goal: "اختيار الأداة الأنسب لموقف محدد وتبرير الاختيار استنادًا لمحتوى الدرس.",
+          scenario: "موقف: يحتاج مزارع إلى حراثة أرض زراعية واسعة خلال يوم واحد قبل موسم الأمطار، وأمامه فأس يدوي وجرار زراعي حديث.",
+          question: "التحدي ٣: ما الاختيار التكنولوجي الأنسب ولماذا؟",
+          options: [
+            { emoji: "🚜", label: "الجرار الزراعي؛ لأنه ينجز حراثة المساحات الواسعة في وقت قصير وجهد قليل", correct: true },
+            { emoji: "⛏️", label: "الفأس اليدوي؛ لأنه أسرع من الآلات الحديثة في المساحات الكبيرة", correct: false },
+            { emoji: "🕯️", label: "المصباح الزيتي؛ لأنه يساعد في حراثة التربة بعمق", correct: false }
+          ],
+          successMsg: "اختيار وتبرير دقيق! التكنولوجيا الحديثة صُممت لزيادة السرعة وتقليل الجهد.",
+          retryHint: "تذكّر عامل الوقت (يوم واحد) ومساحة الأرض (واسعة): أي أداة تحقق السرعة وتقلل الجهد؟"
+        },
+        {
+          type: "mcq",
+          goal: "تفسير العلاقة بين تطور الأدوات وتغيّر نمط حياة الإنسان.",
+          scenario: "موقف: عندما قارنّا بين أدوات الماضي وأدوات الحاضر لاحظنا أن كل أداة في حياتنا تطورت عبر الزمن.",
+          question: "التحدي ٤: أي عبارة تفسّر بدقة كيف أسهم تطور التكنولوجيا في تغيير حياة الإنسان؟",
+          options: [
+            { emoji: "⚙️", label: "طوّر الإنسان أدواته باستمرار لتصبح أعماله اليومية أسهل وأسرع وأكثر دقة", correct: true },
+            { emoji: "🛑", label: "أدوات الماضي كانت أكثر دقة وسرعة من جميع أدوات الحاضر", correct: false },
+            { emoji: "🏝️", label: "لم يطرأ أي تغيير على طريقة عمل الإنسان وتنقله وتواصله", correct: false }
+          ],
+          successMsg: "تفسير رائع! تطور التكنولوجيا جعل حياة الإنسان أكثر سهولة وسرعة ودقة في مختلف المجالات.",
+          retryHint: "استعد ما تعلمته من مقارنة الماضي بالحاضر: هل أصبحت الأعمال اليومية أصعب أم أسهل وأسرع؟"
+        },
+        {
+          type: "mcq",
+          goal: "الاستدلال على أثر التكنولوجيا في حياتنا من خلال مقارنة شاملة.",
+          scenario: "موقف: تخيّل اختفاء الكهرباء والأجهزة الحديثة ليوم واحد، والاعتماد فقط على أدوات الماضي كالشمعة والرسائل الورقية والعربة.",
+          question: "التحدي ٥: ماذا نستنتج من هذا الموقف حول مكانة التكنولوجيا في حياتنا اليومية؟",
+          options: [
+            { emoji: "🌟", label: "أصبحت التكنولوجيا جزءًا أساسيًا يسهّل جميع جوانب حياتنا اليومية", correct: true },
+            { emoji: "📦", label: "لا تأثير للتكنولوجيا في سرعة إنجاز أعمالنا أو راحتنا", correct: false },
+            { emoji: "🕯️", label: "الأدوات الحديثة تُستخدم للزينة فقط ولا تفيد في العمل", correct: false }
+          ],
+          successMsg: "تهانينا يا عبقري المستقبل! لقد أدركت كيف غيّرت التكنولوجيا حياتنا وأصبحت ركيزة أساسية فيها.",
+          retryHint: "فكّر في الصعوبات التي ستواجهنا دون كهرباء أو وسائل نقل واتصال حديثة: ماذا يدل ذلك؟"
+        }
+      ]
+    }
+  };
+
+  // متغيرات الحالة
+  let activeJourneyId = 1;
+  let stationIndex = 0;
+  let totalStars = 0;
+  let journeyStars = { 1: 0, 2: 0, 3: 0 };
+  let isStationSolved = false;
+  let pickedItemId = null;
+
+  function updateGuide(text, avatar = "🧑‍🚀") {
+    document.getElementById("guideMessage").textContent = text;
+    document.getElementById("guideAvatar").textContent = avatar;
+  }
+
+  function celebrate() {
+    const layer = document.getElementById("celebrationLayer");
+    layer.innerHTML = "";
+    const palette = ["#059669", "#d97706", "#0284c7", "#7c3aed", "#ec4899"];
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement("div");
+      dot.className = "spark-dot";
+      dot.style.left = Math.random() * 100 + "%";
+      dot.style.backgroundColor = palette[i % palette.length];
+      dot.style.animationDelay = (Math.random() * 0.25) + "s";
+      layer.appendChild(dot);
+    }
+    setTimeout(() => { layer.innerHTML = ""; }, 1700);
+  }
+
+  function switchScreen(id) {
+    document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openMap() {
+    [1, 2, 3].forEach(id => {
+      if (journeyStars[id] > 0) {
+        document.getElementById(`badge-${id}`).textContent = `مكتسب: ${journeyStars[id]} / 5 ⭐`;
+      }
+    });
+    updateGuide("اختر أي مسار من خريطة الرحلة لتواصل اكتشاف الفرق بين الماضي والحاضر!", "🗺️");
+    switchScreen("screen-map");
+  }
+
+  function startJourney(id) {
+    activeJourneyId = id;
+    stationIndex = 0;
+    journeyStars[id] = 0;
+    refreshTotalStars();
+    const j = journeys[id];
+    document.getElementById("activePathName").textContent = j.name;
+    document.getElementById("stationProgressFill").style.backgroundColor = j.color;
+    updateGuide(j.intro, id === 1 ? "🔍" : id === 2 ? "🧠" : "🚀");
+    switchScreen("screen-station");
+    renderStation();
+  }
+
+  function restartJourney() {
+    startJourney(activeJourneyId);
+  }
+
+  function refreshTotalStars() {
+    totalStars = journeyStars[1] + journeyStars[2] + journeyStars[3];
+    document.getElementById("totalStarsCount").textContent = totalStars;
+  }
+
+  function renderStation() {
+    const j = journeys[activeJourneyId];
+    if (stationIndex >= j.stations.length) {
+      showFinale();
+      return;
+    }
+
+    isStationSolved = false;
+    pickedItemId = null;
+    const st = j.stations[stationIndex];
+
+    document.getElementById("stationCounter").textContent = `المحطة ${stationIndex + 1} من ${j.stations.length}`;
+    document.getElementById("stationProgressFill").style.width = `${((stationIndex + 1) / j.stations.length) * 100}%`;
+
+    let html = `
+      <div class="station-meta">
+        <span class="station-pill">المحطة ${stationIndex + 1} / ${j.stations.length}</span>
+        <span style="font-size:0.95rem; color:#475569; font-weight:700;">🎯 الهدف: ${st.goal}</span>
+      </div>
+    `;
+
+    // عرض بطاقة مقارنة الماضي والحاضر البصرية عند وجودها
+    if (st.pastEmoji && st.presentEmoji) {
+      html += `
+        <div class="era-compare-box">
+          <div class="era-panel past">
+            <span class="era-label">عالم الماضي</span>
+            <span class="era-art">${st.pastEmoji}</span>
+            <div class="era-caption">${st.pastText}</div>
+          </div>
+          <div class="era-arrow">⬅️</div>
+          <div class="era-panel present">
+            <span class="era-label">عالم الحاضر</span>
+            <span class="era-art">${st.presentEmoji}</span>
+            <div class="era-caption">${st.presentText}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (st.scenario) {
+      html += `<div class="scenario-box">${st.scenario}</div>`;
+    }
+
+    if (st.hint) {
+      html += `<div class="visual-hint"><span>💡</span><span>${st.hint}</span></div>`;
+    }
+
+    html += `<div class="station-question">${st.question}</div>`;
+
+    if (st.type === "image-choice") {
+      html += `<div class="image-options-grid">`;
+      st.options.forEach((opt, idx) => {
+        html += `
+          <button class="img-opt-btn" onclick="checkImageOption(${idx}, this)">
+            <span class="big-emoji">${opt.emoji}</span>
+            <span class="opt-title">${opt.label}</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (st.type === "visual-complete" || st.type === "mcq") {
+      html += `<div class="mcq-stack">`;
+      st.options.forEach((opt, idx) => {
+        html += `
+          <button class="mcq-choice" onclick="checkMcqOption(${idx}, this)">
+            <span style="font-size:1.5rem;">${opt.emoji}</span>
+            <span>${opt.label}</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (st.type === "classify-era") {
+      html += `<p style="font-size:1rem; color:#475569; margin-bottom:10px;">اسحب البطاقة إلى الصندوق المناسب، أو اضغط على البطاقة ثم اضغط على الصندوق:</p>`;
+      html += `<div class="pool-area" id="itemsPool" ondragover="allowDrag(event)" ondrop="dropBackToPool(event)">`;
+      st.items.forEach(it => {
+        html += `
+          <div class="drag-item" id="${it.id}" draggable="true"
+               ondragstart="startDrag(event)"
+               onclick="pickItem('${it.id}')">
+            ${it.text}
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      html += `
+        <div class="bins-grid">
+          <div class="drop-bin past-bin" id="bin-past" data-era="past"
+               ondragover="allowDrag(event)" ondragleave="leaveDrag(event)"
+               ondrop="dropToBin(event, 'bin-past')" onclick="tapBin('bin-past')">
+            <div class="bin-header">🏺 عالم الماضي</div>
+            <div class="bin-list" id="list-past"></div>
+          </div>
+          <div class="drop-bin present-bin" id="bin-present" data-era="present"
+               ondragover="allowDrag(event)" ondragleave="leaveDrag(event)"
+               ondrop="dropToBin(event, 'bin-present')" onclick="tapBin('bin-present')">
+            <div class="bin-header">🚀 عالم الحاضر</div>
+            <div class="bin-list" id="list-present"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="verifyBtn" onclick="verifyClassification()">تحقق من التصنيف ✔️</button>
+      `;
+    } else if (st.type === "table-complete") {
+      html += `
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="th-field">المجال / الأداة</th>
+              <th class="th-past">🏺 عالم الماضي</th>
+              <th class="th-present">🚀 عالم الحاضر</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+      st.rows.forEach((row, rIdx) => {
+        const selectHtml = `
+          <select class="table-select" id="tbl-sel-${rIdx}">
+            <option value="">-- اختر الإجابة --</option>
+            ${row.choices.map(c => `<option value="${c}">${c}</option>`).join("")}
+          </select>
+        `;
+        const pastCell = row.past === "__SELECT__" ? selectHtml : row.past;
+        const presentCell = row.present === "__SELECT__" ? selectHtml : row.present;
+        html += `
+          <tr>
+            <td>${row.field}</td>
+            <td>${pastCell}</td>
+            <td>${presentCell}</td>
+          </tr>
+        `;
+      });
+      html += `</tbody></table>`;
+      html += `<button class="btn btn-primary" id="verifyBtn" onclick="verifyTable()">تحقق من الجدول ✔️</button>`;
+    }
+
+    html += `
+      <div class="feedback-box" id="stationFeedback"></div>
+      <div class="station-footer">
+        <button class="btn btn-primary" id="nextStationBtn" style="display:none;" onclick="advanceStation()">
+          ${stationIndex === j.stations.length - 1 ? "إنهاء الرحلة وعرض الإنجاز 🏆" : "المحطة التالية ⬅️"}
+        </button>
+      </div>
+    `;
+
+    document.getElementById("stationWorkspace").innerHTML = html;
+  }
+
+  function markStationSolved(msg) {
+    if (!isStationSolved) {
+      isStationSolved = true;
+      journeyStars[activeJourneyId]++;
+      refreshTotalStars();
+      celebrate();
+    }
+    const fb = document.getElementById("stationFeedback");
+    fb.textContent = "⭐ " + msg;
+    fb.className = "feedback-box show success";
+    updateGuide("أحسنت يا مستكشف! حصلت على نجمة جديدة في رحلتك عبر الزمن.", "🥳");
+    document.getElementById("nextStationBtn").style.display = "inline-flex";
+  }
+
+  function showRetryFeedback(hint) {
+    const fb = document.getElementById("stationFeedback");
+    fb.textContent = "💡 " + hint;
+    fb.className = "feedback-box show hint";
+    updateGuide("فكّر مرة أخرى، أنت تستطيع! اقرأ التلميح وحاول من جديد.", "🤔");
+  }
+
+  function checkImageOption(idx, btn) {
+    if (isStationSolved) return;
+    const st = journeys[activeJourneyId].stations[stationIndex];
+    document.querySelectorAll(".img-opt-btn").forEach(b => b.classList.remove("wrong"));
+    if (st.options[idx].correct) {
+      btn.classList.add("correct");
+      document.querySelectorAll(".img-opt-btn").forEach(b => b.disabled = true);
+      markStationSolved(st.successMsg);
+    } else {
+      btn.classList.add("wrong");
+      showRetryFeedback(st.retryHint);
+    }
+  }
+
+  function checkMcqOption(idx, btn) {
+    if (isStationSolved) return;
+    const st = journeys[activeJourneyId].stations[stationIndex];
+    document.querySelectorAll(".mcq-choice").forEach(b => b.classList.remove("wrong"));
+    if (st.options[idx].correct) {
+      btn.classList.add("correct");
+      document.querySelectorAll(".mcq-choice").forEach(b => b.disabled = true);
+      markStationSolved(st.successMsg);
+    } else {
+      btn.classList.add("wrong");
+      showRetryFeedback(st.retryHint);
+    }
+  }
+
+  // السحب والإفلات + النقر للهواتف
+  function allowDrag(ev) {
+    ev.preventDefault();
+    if (ev.currentTarget.classList.contains("drop-bin")) {
+      ev.currentTarget.classList.add("drag-over");
+    }
+  }
+
+  function leaveDrag(ev) {
+    if (ev.currentTarget.classList.contains("drop-bin")) {
+      ev.currentTarget.classList.remove("drag-over");
+    }
+  }
+
+  function startDrag(ev) {
+    ev.dataTransfer.setData("text/plain", ev.target.id);
+    pickItem(ev.target.id);
+  }
+
+  function pickItem(id) {
+    if (isStationSolved) return;
+    document.querySelectorAll(".drag-item").forEach(el => el.classList.remove("selected"));
+    if (pickedItemId === id) {
+      pickedItemId = null;
+      return;
+    }
+    pickedItemId = id;
+    const el = document.getElementById(id);
+    if (el) el.classList.add("selected");
+  }
+
+  function dropToBin(ev, binId) {
+    ev.preventDefault();
+    const bin = document.getElementById(binId);
+    bin.classList.remove("drag-over");
+    const id = ev.dataTransfer.getData("text/plain") || pickedItemId;
+    placeItemInBin(id, binId);
+  }
+
+  function tapBin(binId) {
+    if (isStationSolved || !pickedItemId) return;
+    placeItemInBin(pickedItemId, binId);
+  }
+
+  function placeItemInBin(itemId, binId) {
+    if (!itemId || isStationSolved) return;
+    const item = document.getElementById(itemId);
+    const list = document.getElementById(binId).querySelector(".bin-list");
+    if (item && list) {
+      item.classList.remove("selected");
+      list.appendChild(item);
+      pickedItemId = null;
+    }
+  }
+
+  function dropBackToPool(ev) {
+    ev.preventDefault();
+    const id = ev.dataTransfer.getData("text/plain") || pickedItemId;
+    const item = document.getElementById(id);
+    const pool = document.getElementById("itemsPool");
+    if (item && pool && !isStationSolved) {
+      item.classList.remove("selected");
+      pool.appendChild(item);
+      pickedItemId = null;
+    }
+  }
+
+  function verifyClassification() {
+    if (isStationSolved) return;
+    const st = journeys[activeJourneyId].stations[stationIndex];
+    if (document.getElementById("itemsPool").children.length > 0) {
+      showRetryFeedback("وزّع جميع البطاقات على صندوقي الماضي والحاضر أولاً.");
+      return;
+    }
+    const ok = st.items.every(it => {
+      const bin = document.getElementById(it.id).closest(".drop-bin");
+      return bin && bin.dataset.era === it.era;
+    });
+    if (ok) {
+      document.getElementById("verifyBtn").disabled = true;
+      markStationSolved(st.successMsg);
+    } else {
+      showRetryFeedback(st.retryHint);
+    }
+  }
+
+  function verifyTable() {
+    if (isStationSolved) return;
+    const st = journeys[activeJourneyId].stations[stationIndex];
+    const values = st.rows.map((_, i) => document.getElementById(`tbl-sel-${i}`).value);
+    if (values.some(v => !v)) {
+      showRetryFeedback("أكمل جميع خانات الجدول أولاً ثم اضغط على زر التحقق.");
+      return;
+    }
+    const ok = st.rows.every((r, i) => values[i] === r.answer);
+    if (ok) {
+      st.rows.forEach((_, i) => document.getElementById(`tbl-sel-${i}`).disabled = true);
+      document.getElementById("verifyBtn").disabled = true;
+      markStationSolved(st.successMsg);
+    } else {
+      showRetryFeedback(st.retryHint);
+    }
+  }
+
+  function advanceStation() {
+    stationIndex++;
+    renderStation();
+  }
+
+  function showFinale() {
+    const j = journeys[activeJourneyId];
+    const earned = journeyStars[activeJourneyId];
+    document.getElementById("finaleTitle").textContent = `أحسنت يا مستكشف! أتممت ${j.name}`;
+    document.getElementById("finaleDesc").textContent = "لقد اكتشفت خلال رحلتك عبر الزمن كيف تطورت الأدوات من الماضي البسيط إلى الحاضر الحديث، وكيف أسهمت التكنولوجيا في توفير الوقت والجهد وتسهيل حياة الإنسان.";
+    document.getElementById("finaleStars").textContent = "⭐".repeat(earned);
+    document.getElementById("finaleStats").textContent = `نجوم هذا المسار: ${earned} من 5 | مجموع نجومك الكلي: ${totalStars} ⭐`;
+    updateGuide("مبارك لك هذا الإنجاز الرائع! يمكنك استكشاف مسار آخر من خريطة الرحلة.", "🏆");
+    celebrate();
+    switchScreen("screen-finale");
+  }
+</script>
+</body>
+</html>

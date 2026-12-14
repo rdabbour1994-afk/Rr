@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقويم تكويني 3: التكنولوجيا في مجالات الحياة</title>
+<style>
+:root{--bg:#f3f8f9;--card:#fff;--text:#0d2f35;--muted:#4f6b70;--primary:#0c3b5e;--accent:#1a9fa0;--ok:#14764a;--bad:#b42318;--border:#d4eaec}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;padding:1rem}
+main{max-width:640px;margin:0 auto}
+.head{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border-radius:16px;padding:1rem 1.2rem}
+.head small{opacity:.9}
+h1{font-size:1.3rem;margin:.2rem 0}
+.goal{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0;color:var(--muted)}
+.row{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.prompt{font-weight:700;margin:0 0 .6rem}
+button.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1rem;padding:.75rem 1rem;margin:.4rem 0;border:2px solid var(--border);border-radius:12px;background:#fff;color:var(--text);cursor:pointer;min-height:48px;transition:transform .15s,border-color .2s}
+button.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+button.opt:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+button.opt.right{border-color:var(--ok);background:#e8f6ee;color:var(--ok);font-weight:700}
+button.opt.wrong{border-color:var(--bad);background:#fdecea;color:var(--bad)}
+button.opt:disabled{cursor:default;transform:none}
+.fb{margin-top:.6rem;padding:.7rem .9rem;border-radius:10px;font-weight:600;min-height:1em;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.fb.show{opacity:1;transform:none}
+.fb.ok{background:#e8f6ee;color:var(--ok)}
+.fb.bad{background:#fdecea;color:var(--bad)}
+.back{display:inline-block;margin-top:1rem;color:var(--primary);font-weight:600}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><small>تقويم تكويني · السؤال 3</small><h1>التكنولوجيا في مجالات الحياة</h1></div>
+  <div class="goal"><b>الهدف:</b> أن يصنّف الطالب تطبيقات التكنولوجيا وفقًا لمجالاتها المختلفة.</div>
+  <div id="rows"></div>
+  <a class="back" href="#" onclick="history.back();return false;">← رجوع إلى الشريحة</a>
+</main>
+<script>
+var ROWS = [{"prompt": "ميزان الحرارة الرقمي يُستخدم في:", "opts": ["الطب", "الزراعة", "الاتصالات"], "c": 0, "ok": "صحيح! ميزان الحرارة أداة طبية تُستخدم لقياس درجة حرارة الجسم.", "bad": "فكّر في المجال الذي يُقاس فيه حرارة الإنسان."}, {"prompt": "الجرار الزراعي يُستخدم في:", "opts": ["الطب", "الزراعة", "الاتصالات"], "c": 1, "ok": "صحيح! الجرار الزراعي من أهم الأدوات التي تسهّل عمل المزارع.", "bad": "فكّر في المجال الذي يحتاج إلى حراثة الأرض وزراعتها."}, {"prompt": "الهاتف الذكي يُستخدم في:", "opts": ["الطب", "الزراعة", "الاتصالات"], "c": 2, "ok": "صحيح! الهاتف الذكي وسيلة تواصل وتبادل للمعلومات.", "bad": "فكّر في الوسيلة التي تستخدمها للتواصل مع الآخرين."}];
+var root = document.getElementById('rows');
+ROWS.forEach(function (r, ri) {
+  var box = document.createElement('section');
+  box.className = 'row';
+  var p = document.createElement('p'); p.className = 'prompt'; p.textContent = r.prompt; box.appendChild(p);
+  var fb = document.createElement('div'); fb.className = 'fb'; fb.setAttribute('role', 'status'); fb.setAttribute('aria-live', 'polite');
+  var done = false;
+  r.opts.forEach(function (o, oi) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o;
+    b.addEventListener('click', function () {
+      if (done) return;
+      if (oi === r.c) {
+        done = true;
+        b.classList.add('right');
+        fb.className = 'fb ok show'; fb.textContent = r.ok;
+        box.querySelectorAll('button.opt').forEach(function (x) { x.disabled = true; });
+      } else {
+        b.classList.add('wrong'); b.disabled = true;
+        fb.className = 'fb bad show'; fb.textContent = r.bad + ' حاول مرة ثانية.';
+      }
+    });
+    box.appendChild(b);
+  });
+  box.appendChild(fb);
+  root.appendChild(box);
+});
+</script>
+</body>
+</html>

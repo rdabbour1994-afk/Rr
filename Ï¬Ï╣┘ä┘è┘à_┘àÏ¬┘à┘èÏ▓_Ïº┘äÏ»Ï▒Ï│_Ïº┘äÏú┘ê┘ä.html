@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مغامرة مستكشف التكنولوجيا - الصف الخامس الأساسي</title>
+<style>
+  :root {
+    --bg-main: #f0f9ff;
+    --card-bg: #ffffff;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --accent-1: #10b981;
+    --accent-1-bg: #ecfdf5;
+    --accent-2: #f59e0b;
+    --accent-2-bg: #fffbeb;
+    --accent-3: #8b5cf6;
+    --accent-3-bg: #f5f3ff;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --radius: 20px;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, "Arabic Typesetting", Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.75;
+    padding-bottom: 40px;
+    overflow-x: hidden;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    background: linear-gradient(120deg, #0369a1, #0284c7, #0d9488);
+    color: #fff;
+    padding: 14px 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .top-bar-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+
+  .stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* Container & Screens */
+  .container {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Guide Mascot Banner */
+  .guide-box {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .mascot-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
+    border: 3px solid #fff;
+  }
+
+  .guide-text h3 {
+    color: var(--primary-dark);
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+
+  .guide-text p {
+    font-size: 1.08rem;
+    color: var(--text-main);
+    margin: 0;
+  }
+
+  /* Welcome & Path Selection */
+  .hero-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2px solid #e0f2fe;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.98rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 720px;
+    margin: 0 auto 20px;
+  }
+
+  .paths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .path-gate {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border: 3px solid transparent;
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .path-gate:hover {
+    transform: translateY(-6px);
+  }
+
+  .path-gate.p1 {
+    border-color: #6ee7b7;
+    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+  }
+
+  .path-gate.p2 {
+    border-color: #fcd34d;
+    background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  }
+
+  .path-gate.p3 {
+    border-color: #c4b5fd;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  }
+
+  .gate-icon {
+    width: 82px;
+    height: 82px;
+    border-radius: 24px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+  }
+
+  .p1 .gate-icon { background: #d1fae5; }
+  .p2 .gate-icon { background: #fef3c7; }
+  .p3 .gate-icon { background: #ede9fe; }
+
+  .gate-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .p1 .gate-title { color: #065f46; }
+  .p2 .gate-title { color: #92400e; }
+  .p3 .gate-title { color: #5b21b6; }
+
+  .gate-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .gate-status {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 13px 22px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, opacity 0.2s, background 0.2s;
+  }
+
+  .btn:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-p1 { background: #10b981; color: #fff; }
+  .btn-p2 { background: #f59e0b; color: #fff; }
+  .btn-p3 { background: #8b5cf6; color: #fff; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-outline { background: #f1f5f9; color: var(--text-main); border: 2px solid #cbd5e1; }
+
+  /* Activity Workspace */
+  .path-header-bar {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .progress-track {
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .task-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e2e8f0;
+  }
+
+  .task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .task-step-badge {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .task-question {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  .story-card {
+    background: #f8fafc;
+    border-right: 5px solid #0284c7;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+  }
+
+  .visual-hint-box {
+    background: #fefce8;
+    border: 2px dashed #facc15;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    color: #854d0e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Visual Grid Options (Path 1) */
+  .visual-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .visual-option-btn {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .visual-option-btn:hover:not(:disabled) {
+    border-color: #0284c7;
+    background: #f0f9ff;
+    transform: translateY(-2px);
+  }
+
+  .visual-option-btn .emoji-art {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .visual-option-btn .opt-label {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+
+  .visual-option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+
+  .visual-option-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+  }
+
+  /* Standard MCQ Options */
+  .mcq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .mcq-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 15px 18px;
+    text-align: right;
+    font-size: 1.12rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mcq-btn:hover:not(:disabled) {
+    border-color: #0284c7;
+    background: #f0f9ff;
+  }
+
+  .mcq-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .mcq-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #7f1d1d;
+  }
+
+  /* Drag & Drop / Tap-to-Assign Classification */
+  .drag-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 16px;
+    min-height: 76px;
+    margin-bottom: 18px;
+    border: 2px dashed #94a3b8;
+  }
+
+  .drag-chip {
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    transition: transform 0.15s, border-color 0.2s, background 0.2s;
+  }
+
+  .drag-chip.selected {
+    background: #fef08a;
+    border-color: #ca8a04;
+    transform: scale(1.04);
+  }
+
+  .drop-zones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .drop-zone {
+    background: #f8fafc;
+    border: 3px dashed #94a3b8;
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 145px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .drop-zone.drag-over {
+    background: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+  .drop-zone-title {
+    font-weight: 800;
+    font-size: 1.12rem;
+    color: #0369a1;
+    margin-bottom: 10px;
+    text-align: center;
+    background: #e0f2fe;
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+
+  .drop-zone-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Matching / Connecting Rows */
+  .match-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .match-row {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .match-prompt {
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .match-select {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #0284c7;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    background: #ffffff;
+    min-width: 210px;
+  }
+
+  /* Ordering List */
+  .order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .order-row {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+
+  .order-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .arrow-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    background: #e2e8f0;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .arrow-btn:hover:not(:disabled) {
+    background: #cbd5e1;
+  }
+
+  /* Feedback Box */
+  .feedback-banner {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: none;
+  }
+
+  .feedback-banner.show {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-banner.success {
+    background: var(--success-bg);
+    border: 2px solid #4ade80;
+    color: #14532d;
+  }
+
+  .feedback-banner.hint {
+    background: var(--warning-bg);
+    border: 2px solid #fbbf24;
+    color: #78350f;
+  }
+
+  .feedback-banner.error {
+    background: var(--error-bg);
+    border: 2px solid #f87171;
+    color: #7f1d1d;
+  }
+
+  .task-footer {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Summary Screen */
+  .summary-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 3px solid #bae6fd;
+  }
+
+  .trophy-anim {
+    font-size: 4.5rem;
+    display: inline-block;
+    animation: bounce 1.2s infinite alternate;
+    margin-bottom: 10px;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+  }
+
+  .stars-display {
+    font-size: 2.2rem;
+    margin: 12px 0;
+    letter-spacing: 4px;
+  }
+
+  /* Gentle Celebration Confetti Dots */
+  .confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: fall 1.4s ease-out forwards;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) scale(1); opacity: 1; }
+    100% { transform: translateY(85vh) scale(0.5); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: 1.55rem; }
+    .task-question { font-size: 1.15rem; }
+    .guide-box { flex-direction: column; text-align: center; }
+    .visual-options-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-container" id="confettiBox"></div>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand">
+      <span>🧭</span>
+      <span>مغامرة مستكشف التكنولوجيا</span>
+    </div>
+    <div class="stats-pill">
+      <span>⭐ النجوم: <strong id="totalStars">0</strong></span>
+      <span>|</span>
+      <span>الصف الخامس الأساسي</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- المرشد الكرتوني الدائم -->
+  <div class="guide-box">
+    <div class="mascot-avatar" id="mascotEmoji">🤖</div>
+    <div class="guide-text">
+      <h3>المستكشف «فَطِين» يرافقك في المغامرة:</h3>
+      <p id="guideSpeech">أهلاً بك يا بطل الصف الخامس! اختر المسار الذي تحب أن تبدأ به رحلتك في درس «التكنولوجيا في كل زمان»، ويمكنك التنقل بين المسارات بحرية تامة في أي وقت.</p>
+    </div>
+  </div>
+
+  <!-- الشاشة ١: اختيار المسار -->
+  <section class="screen active" id="screen-home">
+    <div class="hero-card">
+      <div class="hero-badge">الوحدة الأولى: نفكر بالتكنولوجيا • الدرس الأول: التكنولوجيا في كل زمان</div>
+      <h1 class="hero-title">مغامرة مستكشف التكنولوجيا</h1>
+      <p class="hero-desc">
+        استخدم الإنسان منذ القدم أدوات بسيطة لتلبية حاجاته اليومية، ومع مرور الزمن طوّر أدواته ووسائله لتسهيل حياته وحل مشكلاته. اختر بوابتك المفضلة لتبدأ الاستكشاف!
+      </p>
+    </div>
+
+    <div class="paths-grid">
+      <!-- المسار الأول -->
+      <div class="path-gate p1">
+        <div>
+          <div class="gate-icon">🔍</div>
+          <div class="gate-status" style="background:#d1fae5;color:#065f46;" id="badge-p1">٦ مهام مصورة</div>
+          <h2 class="gate-title">المسار الأول: أكتشف التكنولوجيا</h2>
+          <p class="gate-desc">
+            رحلة مصورة خطوة بخطوة مع تلميحات مساعدة للتعرف إلى أمثلة التكنولوجيا في حياتنا وربطها بحاجات الإنسان.
+          </p>
+        </div>
+        <button class="btn btn-p1" onclick="startPath(1)">ابدأ المسار الأول ⬅️</button>
+      </div>
+
+      <!-- المسار الثاني -->
+      <div class="path-gate p2">
+        <div>
+          <div class="gate-icon">💡</div>
+          <div class="gate-status" style="background:#fef3c7;color:#92400e;" id="badge-p2">٦ مهام تطبيقية</div>
+          <h2 class="gate-title">المسار الثاني: أفكر بالتكنولوجيا</h2>
+          <p class="gate-desc">
+            تحديات للتصنيف والمقارنة بين القديم والحديث وتحليل مواقف حياتية من درسنا مثل تطور الزراعة والنقل والاتصال.
+          </p>
+        </div>
+        <button class="btn btn-p2" onclick="startPath(2)">ابدأ المسار الثاني ⬅️</button>
+      </div>
+
+      <!-- المسار الثالث -->
+      <div class="path-gate p3">
+        <div>
+          <div class="gate-icon">🚀</div>
+          <div class="gate-status" style="background:#ede9fe;color:#5b21b6;" id="badge-p3">٦ تحديات تفكير</div>
+          <h2 class="gate-title">المسار الثالث: أتحدى بالتكنولوجيا</h2>
+          <p class="gate-desc">
+            مواقف وحل مشكلات تتطلب الاستنتاج واختيار الحل التكنولوجي الأنسب كما في قصة حذاء الملك وتطور الأدوات.
+          </p>
+        </div>
+        <button class="btn btn-p3" onclick="startPath(3)">ابدأ المسار الثالث ⬅️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الشاشة ٢: ساحة تنفيذ مهام المسار -->
+  <section class="screen" id="screen-play">
+    <div class="path-header-bar">
+      <button class="btn btn-outline" onclick="goHome()">🏠 قائمة المسارات</button>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="currentPathTitle">المسار الأول</span>
+          <span id="taskProgressText">المهمة 1 من 6</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="taskProgressFill"></div>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="restartCurrentPath()">🔄 إعادة المسار</button>
+    </div>
+
+    <div class="task-card" id="taskContainer"></div>
+  </section>
+
+  <!-- الشاشة ٣: شاشة الإنجاز الختامية -->
+  <section class="screen" id="screen-summary">
+    <div class="summary-card">
+      <div class="trophy-anim">🏆</div>
+      <h2 style="font-size:1.8rem; color:#0369a1; margin-bottom:8px;" id="summaryHeading">أحسنت يا مستكشف التكنولوجيا!</h2>
+      <p style="font-size:1.15rem; color:var(--text-muted); max-width:650px; margin:0 auto;" id="summaryMessage"></p>
+      <div class="stars-display" id="summaryStars">⭐⭐⭐⭐⭐⭐</div>
+      <p style="font-size:1.15rem; font-weight:800; margin-bottom:22px;" id="summaryStats"></p>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <button class="btn btn-primary" onclick="restartCurrentPath()">🔄 إعادة هذا المسار</button>
+        <button class="btn btn-outline" onclick="goHome()">🧭 استكشاف مسار آخر</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // بيانات المسارات الثلاثة المبنية حصريًا على محتوى الدرس الأول: التكنولوجيا في كل زمان
+  const pathsData = {
+    1: {
+      title: "المسار الأول: أكتشف التكنولوجيا",
+      color: "#10b981",
+      guideIntro: "مرحبًا بك في مسار الاكتشاف! سنستكشف معًا أمثلة التكنولوجيا من حولنا خطوة بخطوة، وسأعطيك تلميحًا لطيفًا كلما احتجت للمساعدة.",
+      tasks: [
+        {
+          type: "visual-mcq",
+          goal: "التعرف إلى أمثلة التكنولوجيا من حولنا وفق الدرس.",
+          hint: "تلميح: استخدم الإنسان منذ القدم أدوات لحراثة الأرض، مثل الفأس الحجري.",
+          question: "الخطوة ١: أي صورة تمثل أداة تكنولوجية استخدمها الإنسان قديمًا في حراثة الأرض؟",
+          options: [
+            { emoji: "⛏️", label: "الفأس الحجري", correct: true },
+            { emoji: "☁️", label: "السحابة في السماء", correct: false },
+            { emoji: "🪨", label: "صخرة طبيعية في الجبل", correct: false },
+            { emoji: "🌊", label: "أمواج البحر", correct: false }
+          ],
+          correctFeedback: "رائع! الفأس الحجري أداة تكنولوجية بسيطة صنعها الإنسان قديمًا لحراثة الأرض وتلبية حاجاته.",
+          wrongHint: "فكّر مرة أخرى: التكنولوجيا هي أدوات ومنتجات يصنعها الإنسان لتساعده في عمله. أي صورة هي أداة لحراثة الأرض؟"
+        },
+        {
+          type: "visual-mcq",
+          goal: "التمييز بين الأدوات التكنولوجية الحديثة والقديمة في النقل.",
+          hint: "تلميح: مع تقدم الوقت وتطور التكنولوجيا، صنع الإنسان وسائل نقل حديثة سريعة.",
+          question: "الخطوة ٢: أي صورة تمثل وسيلة نقل حديثة طوّرها الإنسان مع تقدم التكنولوجيا؟",
+          options: [
+            { emoji: "🐎", label: "العربة التي تجرها الخيول", correct: false },
+            { emoji: "✈️", label: "الطائرة الحديثة", correct: true },
+            { emoji: "🪵", label: "جذوع الأشجار العائمة", correct: false },
+            { emoji: "👣", label: "المشي على الأقدام", correct: false }
+          ],
+          correctFeedback: "أحسنت! مع تقدم الوقت وتطور التكنولوجيا، صنع الإنسان السيارات والطائرات والبواخر لتسهيل التنقل.",
+          wrongHint: "انتبه للسؤال: نبحث عن وسيلة نقل «حديثة» صنعها الإنسان بعد تطور التكنولوجيا، وليست وسيلة قديمة."
+        },
+        {
+          type: "match",
+          goal: "مطابقة الأمثلة التكنولوجية القديمة بالحاجة التي تلبيها.",
+          hint: "تلميح: تذكّر ما استخدمه الإنسان قديمًا للطعام، واللباس، والدفاع عن النفس.",
+          question: "الخطوة ٣: صل كل أداة استخدمها الإنسان قديمًا بالحاجة التي تلبيها:",
+          rows: [
+            { prompt: "🏺 الأدوات والصحون الفخارية", answer: "إعداد الطعام" },
+            { prompt: "🧥 أوراق الأشجار وجلود الحيوانات", answer: "اللباس والوقاية من الحر والبرد" },
+            { prompt: "🔱 الرماح الخشبية", answer: "الصيد والدفاع عن النفس" }
+          ],
+          choices: ["إعداد الطعام", "اللباس والوقاية من الحر والبرد", "الصيد والدفاع عن النفس"],
+          correctFeedback: "ممتاز! لقد ربطت كل أداة قديمة بالحاجة الإنسانية التي صُنعت من أجلها.",
+          wrongHint: "راجع إحدى المطابقات: الصحون الفخارية للطعام، والجلود وأوراق الأشجار للباس، والرماح للصيد والدفاع."
+        },
+        {
+          type: "visual-mcq",
+          goal: "التعرف إلى مفهوم الأتمتة الوارد في الدرس.",
+          hint: "تلميح: الأتمتة هي استخدام الحاسوب في إنجاز المهام التي كانت تُنجز يدويًا.",
+          question: "الخطوة ٤: أي موقف يمثل «الأتمتة (Automation)» كما وردت في كتابنا؟",
+          options: [
+            { emoji: "🏭", label: "استخدام الحاسوب في تجميع قطع السيارات بدل العمل اليدوي", correct: true },
+            { emoji: "✍️", label: "كتابة الرسالة بالقلم على الورق", correct: false },
+            { emoji: "🪓", label: "حراثة الأرض بالفأس الحجري يدويًا", correct: false },
+            { emoji: "🚶", label: "نقل البضائع بحملها على الظهر", correct: false }
+          ],
+          correctFeedback: "إجابة صحيحة! الأتمتة هي استخدام الحاسوب في إنجاز المهام التي كانت تُنجز يدويًا مثل تجميع قطع السيارات أو التحكم بالدفيئات الزراعية.",
+          wrongHint: "تذكّر تعريف الأتمتة في الدرس: هي استخدام «الحاسوب» لإنجاز أعمال كانت تُنفّذ يدويًا بواسطة الإنسان."
+        },
+        {
+          type: "mcq",
+          goal: "فهم مشكلة الملك في نشاط حذاء الملك.",
+          hint: "تلميح: في نشاط «حذاء الملك»، سار الملك في طرق وعرة خلال رحلة برية طويلة.",
+          question: "الخطوة ٥: في قصة «حذاء الملك»، ما المشكلة التي واجهت الملك عند عودته من رحلته البرية؟",
+          options: [
+            { emoji: "🦶", label: "تورّمت أقدامه بسبب المشي في الطرق الوعرة", correct: true },
+            { emoji: "🌧️", label: "ضاع طريقه بسبب هطول الأمطار الغزيرة", correct: false },
+            { emoji: "🐴", label: "تعطلت عربته الخشبية في منتصف الطريق", correct: false }
+          ],
+          correctFeedback: "رائع! تورمت أقدام الملك بسبب المشي في الطرق الوعرة، فاحتاج إلى حل يحمي قدميه.",
+          wrongHint: "ارجع لبداية قصة «حذاء الملك»: ماذا حدث لأقدام الملك عندما مشى في الطرق الوعرة؟"
+        },
+        {
+          type: "visual-mcq",
+          goal: "تحديد الحل العملي لمشكلة حذاء الملك.",
+          hint: "تلميح: اقترح المستشار وضع قطعة جلد صغيرة تحت قدمي الملك فقط.",
+          question: "الخطوة ٦: ما الحل العملي الذي اقترحه المستشار لحماية قدمي الملك وتطوّر ليصبح الحذاء؟",
+          options: [
+            { emoji: "👞", label: "عمل قطعة جلد صغيرة ووضعها تحت قدمي الملك فقط", correct: true },
+            { emoji: "🛣️", label: "تغطية جميع شوارع المدينة بالجلد", correct: false },
+            { emoji: "🏠", label: "عدم الخروج من القصر نهائيًا", correct: false }
+          ],
+          correctFeedback: "أحسنت يا مستكشف! حل المستشار كان عمليًا وسهلًا، ومنه تطورت صناعة الأحذية لحماية أقدام الإنسان.",
+          wrongHint: "تغطية كل شوارع المدينة بالجلد كان رأي الملك، أما المستشار فاقترح حلاً أسهل يوضع تحت قدمي الملك فقط."
+        }
+      ]
+    },
+
+    2: {
+      title: "المسار الثاني: أفكر بالتكنولوجيا",
+      color: "#f59e0b",
+      guideIntro: "أهلاً بك في مسار التفكير والتطبيق! هنا سنصنف الأدوات التكنولوجية، ونقارن بين الماضي والحاضر، ونفسر كيف حلت التكنولوجيا مشكلات الإنسان.",
+      tasks: [
+        {
+          type: "classify",
+          goal: "تصنيف تقنيات تكنولوجية حسب مجالات استخدامها الواردة في نشاط ٣:١:١.",
+          question: "المهمة ١: صنّف المنتجات والتقنيات التكنولوجية الآتية إلى مجالاتها الصحيحة (اسحب البطاقة أو اضغط عليها ثم اضغط على الصندوق المناسب):",
+          items: [
+            { id: "c1", text: "🚜 الجرار الزراعي والدفيئات الزراعية", category: "الزراعة" },
+            { id: "c2", text: "🌡️ ميزان قياس درجة الحرارة", category: "الطب والدواء" },
+            { id: "c3", text: "☎️ الهاتف والاتصالات الهاتفية", category: "الاتصالات" },
+            { id: "c4", text: "🤖 نظام أتمتة لتجميع قطع السيارات", category: "التحكم الآلي" }
+          ],
+          categories: ["الزراعة", "الطب والدواء", "الاتصالات", "التحكم الآلي"],
+          correctFeedback: "ممتاز! التكنولوجيا ليست مرتبطة بالحواسيب فقط، بل تشمل الزراعة والطب والدواء والاتصالات والتحكم الآلي.",
+          wrongHint: "راجع التصنيف: الجرار والدفيئات تتبع الزراعة، ميزان الحرارة للطب، الهاتف للاتصالات، وتجميع السيارات للتحكم الآلي."
+        },
+        {
+          type: "mcq",
+          goal: "تحديد التعريف الموحد للتكنولوجيا في الكتاب.",
+          question: "المهمة ٢: أي العبارات الآتية تمثل التعريف الموحد للتكنولوجيا كما ورد في الكتاب؟",
+          options: [
+            { emoji: "📘", label: "التطبيق العملي للمعرفة، لحل مشاكل تقنية يواجهها الإنسان في حياته.", correct: true },
+            { emoji: "💻", label: "صناعة أجهزة الحاسوب والهواتف الذكية فقط دون غيرها.", correct: false },
+            { emoji: "🏛️", label: "جمع الأدوات الحجرية القديمة وحفظها في المتاحف.", correct: false }
+          ],
+          correctFeedback: "إجابة دقيقة! التكنولوجيا هي التطبيق العملي للمعرفة لحل مشاكل تقنية يواجهها الإنسان في حياته في شتى المجالات.",
+          wrongHint: "تذكّر ما ورد في الدرس: التكنولوجيا لا تقتصر على الحواسيب، بل هي «التطبيق العملي للمعرفة لحل مشاكل تقنية يواجهها الإنسان»."
+        },
+        {
+          type: "match",
+          goal: "المقارنة بين الأدوات المستخدمة قديمًا وحديثًا في مجالات الحياة (نشاط ٤:١:١).",
+          question: "المهمة ٣: قارن بين الوسائل القديمة والحديثة بربط كل مجال بالتطور التكنولوجي المناسب له:",
+          rows: [
+            { prompt: "🌾 الزراعة (حراثة الأرض)", answer: "من الفأس الحجري قديمًا إلى الجرار الزراعي حديثًا" },
+            { prompt: "✈️ النقل والمواصلات", answer: "من الحيوانات والعربة والقطار البخاري إلى السيارات والطائرات" },
+            { prompt: "📞 الاتصالات الهاتفية", answer: "من الهاتف القرصي القديم إلى الهواتف الذكية الحديثة" }
+          ],
+          choices: [
+            "من الفأس الحجري قديمًا إلى الجرار الزراعي حديثًا",
+            "من الحيوانات والعربة والقطار البخاري إلى السيارات والطائرات",
+            "من الهاتف القرصي القديم إلى الهواتف الذكية الحديثة"
+          ],
+          correctFeedback: "أحسنت! التطور التكنولوجي زاد من سرعة التنفيذ وقلّل الجهد المبذول في الزراعة والنقل والاتصالات.",
+          wrongHint: "اقرأ العبارة في كل صف وطابقها مع المجال الذي يتحدث عن الأدوات نفسها (حراثة، نقل، هاتف)."
+        },
+        {
+          type: "order",
+          goal: "تتبع التسلسل التاريخي لتطور وسائل النقل كما ورد في الدرس.",
+          question: "المهمة ٤: رتّب وسائل النقل الآتية من الأقدم (١) إلى الأحدث (٤) حسب تسلسلها في الدرس:",
+          items: [
+            { id: 3, text: "القطار الذي يعمل على الفحم الحجري (بعد اكتشاف ضغط بخار الماء)" },
+            { id: 1, text: "استخدام الحيوانات في التنقلات" },
+            { id: 4, text: "السيارات والطائرات والبواخر الحديثة" },
+            { id: 2, text: "العربة التي تجرها الخيول" }
+          ],
+          correctFeedback: "ترتيب رائع! بدأ الإنسان بالحيوانات، ثم العربة التي تجرها الخيول، ثم القطار البخاري، وصولًا إلى السيارات والطائرات.",
+          wrongHint: "ابدأ بأبسط وسيلة استخدمها الإنسان قديمًا (الحيوانات)، ثم العربة، ثم القطار البخاري، وأخيرًا الطائرات والسيارات."
+        },
+        {
+          type: "mcq",
+          goal: "تحليل سبب تطور المنتجات التكنولوجية عبر العصور.",
+          question: "المهمة ٥: لماذا يواصل الإنسان تطوير الأدوات والمنتجات التكنولوجية باستمرار عبر الزمن؟",
+          options: [
+            { emoji: "🎯", label: "لتلبية حاجاته المتجددة وتسهيل حياته وزيادة سرعة التنفيذ وتقليل الجهد.", correct: true },
+            { emoji: "🎨", label: "لأن الأدوات القديمة لم تكن ملونة بألوان زاهية.", correct: false },
+            { emoji: "📦", label: "لزيادة حجم الأجهزة وجعلها أثقل وزنًا.", correct: false }
+          ],
+          correctFeedback: "تفسير سليم! احتياجات الإنسان في تغير مستمر، والتكنولوجيا تسهل حياته وتزيد سرعة التنفيذ وتوفر الجهد.",
+          wrongHint: "فكّر في الجدول الذي قارنّا فيه بين القديم والحديث: ما الفرق في «سرعة التنفيذ» و«الجهد المبذول» وتلبية الحاجات؟"
+        },
+        {
+          type: "mcq",
+          goal: "ربط تطور الحذاء بالمفاهيم العلمية والهندسية كما ورد في الكتاب.",
+          question: "المهمة ٦: على ماذا يعتمد التطور التكنولوجي لصناعة الحذاء والمنتجات الحديثة كما ورد في الدرس؟",
+          options: [
+            { emoji: "🔬", label: "على المفاهيم العلمية والنظريات المختلفة في العلوم الطبيعية والهندسة والرياضيات.", correct: true },
+            { emoji: "🎲", label: "على الصدفة وحدها دون أي تجريب أو معرفة.", correct: false },
+            { emoji: "📜", label: "على تقليد شكل الفأس الحجري دون تغيير.", correct: false }
+          ],
+          correctFeedback: "ممتاز! يعتمد التطور التكنولوجي للمنتجات على المفاهيم العلمية والنظريات في العلوم الطبيعية والهندسة والرياضيات.",
+          wrongHint: "تذكّر الفقرة التي تلي نشاط حذاء الملك في الكتاب: يعتمد التطور التكنولوجي على العلوم الطبيعية والهندسة والرياضيات."
+        }
+      ]
+    },
+
+    3: {
+      title: "المسار الثالث: أتحدى بالتكنولوجيا",
+      color: "#8b5cf6",
+      guideIntro: "مرحبًا بك في مسار التحدي والاستنتاج! ستواجه هنا مواقف ومشكلات تتطلب منك التحليل واختيار الحل التكنولوجي الأنسب وتفسيره.",
+      tasks: [
+        {
+          type: "mcq",
+          goal: "تحليل مشكلة في قصة حذاء الملك واختيار الحل الأنسب بين بديلين.",
+          story: "موقف: عاد الملك من رحلة طويلة وقد تورمت قدماه من الطرق الوعرة. أمامه خياران: (الأول) تغطية كل شوارع المدينة بالجلد، و(الثاني) صنع قطعة جلد صغيرة توضع تحت قدمي الملك فقط.",
+          question: "التحدي ١: لماذا يُعد الحل الثاني (حل المستشار) هو الحل التكنولوجي الأنسب مقارنة بحل الملك؟",
+          options: [
+            { emoji: "🧠", label: "لأنه يحل المشكلة مباشرة بحماية القدمين بأقل جهد وتكلفة ويمكن حمله لأي طريق.", correct: true },
+            { emoji: "🏙️", label: "لأن شوارع المدينة كانت مغطاة بالجلد أصلًا.", correct: false },
+            { emoji: "👑", label: "لأن الملك لم يكن يخرج من قصره أبدًا.", correct: false }
+          ],
+          correctFeedback: "استنتاج رائع! التكنولوجيا الذكية تعالج المشكلة من جذورها بأقل جهد وتكلفة، فحماية القدم مباشرة تغني عن تغطية كل الطرق.",
+          wrongHint: "قارن بين الخيارين من حيث الجهد والتكلفة وإمكانية السير في طرق أخرى خارج المدينة."
+        },
+        {
+          type: "mcq",
+          goal: "توظيف مفهوم الأتمتة في حل مشكلة إنتاجية.",
+          story: "موقف: مصنع لتجميع قطع السيارات يعتمد على العمل اليدوي البطيء، ويواجه صعوبة في إنجاز العمل بدقة وسرعة، وكذلك دفيئة زراعية تحتاج لمراقبة مستمرة.",
+          question: "التحدي ٢: ما الحل التكنولوجي الوارد في الدرس الذي يناسب هاتين الحالتين؟",
+          options: [
+            { emoji: "🖥️", label: "تطبيق نظام الأتمتة (Automation) باستخدام الحاسوب لإنجاز المهام آليًا.", correct: true },
+            { emoji: "⛏️", label: "استبدال العمال بأدوات حجرية وفخارية يدوية.", correct: false },
+            { emoji: "🐎", label: "استخدام عربات تجرها الخيول داخل المصنع.", correct: false }
+          ],
+          correctFeedback: "تحليل دقيق! الأتمتة (Automation) هي استخدام الحاسوب لإنجاز المهام المعقدة مثل تجميع قطع السيارات أو البسيطة مثل التحكم بالدفيئات الزراعية.",
+          wrongHint: "راجع مصطلح «الأتمتة» في الصفحة السابعة من الكتاب: كيف تُنجز الأعمال في مصانع السيارات والدفيئات الزراعية؟"
+        },
+        {
+          type: "classify",
+          goal: "التمييز الدقيق بين أثر التكنولوجيا في تسهيل الحياة (السرعة والجهد) في مجالات متعددة.",
+          question: "التحدي ٣: صنّف كل ميزة تكنولوجية حديثة إلى المجال الذي أحدثت فيه هذا التغيير وفق جدول نشاط (٤:١:١):",
+          items: [
+            { id: "t1", text: "✈️ تقليص زمن السفر بين البلدان من شهور إلى ساعات", category: "النقل والمواصلات" },
+            { id: "t2", text: "🌡️ قراءة رقمية فورية ودقيقة لحرارة المريض (37.0°)", category: "الطب" },
+            { id: "t3", text: "🚜 حراثة مساحات واسعة في وقت قصير وجهد قليل", category: "الزراعة" },
+            { id: "t4", text: "📱 التحدث الفوري مع أشخاص في أماكن بعيدة", category: "الاتصالات الهاتفية" }
+          ],
+          categories: ["الزراعة", "النقل والمواصلات", "الاتصالات الهاتفية", "الطب"],
+          correctFeedback: "مذهل! لقد ربطت كل أثر تكنولوجي بمجاله الصحيح، وهذا يوضح كيف غيرت التكنولوجيا وسهلت حياتنا في كل القطاعات.",
+          wrongHint: "انتبه للكلمات المفتاحية في كل بطاقة (السفر، حرارة المريض، حراثة، التحدث الفوري)."
+        },
+        {
+          type: "mcq",
+          goal: "استنتاج العلاقة بين الاكتشافات العلمية وظهور المنتجات التكنولوجية.",
+          story: "موقف: ظل الإنسان قرونًا يستخدم العربات التي تجرها الخيول، ثم حدث تحول كبير أدى إلى اختراع القطار الذي يعمل على الفحم الحجري.",
+          question: "التحدي ٤: ما الاكتشاف العلمي الذي مهّد لصناعة الآلة البخارية والقطار كما ورد في الدرس؟",
+          options: [
+            { emoji: "💨", label: "اكتشاف قدرة ضغط بخار الماء.", correct: true },
+            { emoji: "🪵", label: "اكتشاف صناعة الرماح الخشبية.", correct: false },
+            { emoji: "🏺", label: "اكتشاف تشكيل الصحون الفخارية.", correct: false }
+          ],
+          correctFeedback: "إجابة علمية دقيقة! بعد اكتشاف قدرة ضغط بخار الماء، صنع الإنسان الآلة البخارية والقطار الذي يعمل على الفحم الحجري.",
+          wrongHint: "ارجع للفقرة الأولى من الدرس الأول: بعد اكتشاف قدرة ضغط (...) صنع الإنسان الآلة البخارية والقطار."
+        },
+        {
+          type: "mcq",
+          goal: "تحليل الفارق الجوهري بين الحياة قديمًا وحديثًا في تلبية الحاجات الأساسية.",
+          story: "موقف: تخيّل لو عدنا بالزمن عشرة آلاف عام إلى الوراء حيث لا كهرباء، ولا وسائل نقل سريعة، ولا أجهزة اتصال، ولا حواسيب وشبكات إنترنت.",
+          question: "التحدي ٥: ما الاستنتاج الصحيح حول دور الاختراعات التكنولوجية في حياة الإنسان؟",
+          options: [
+            { emoji: "🌍", label: "ساعدت الإنسان في تطوير بيئته لتلبية حاجاته من مأكل وملبس ومسكن وتنقل واتصالات.", correct: true },
+            { emoji: "🛑", label: "أوقفت حاجة الإنسان إلى الطعام والمسكن والتواصل مع الآخرين.", correct: false },
+            { emoji: "🏝️", label: "جعلت الإنسان يعيش منعزلًا دون تبادل للمعلومات.", correct: false }
+          ],
+          correctFeedback: "استنتاج ممتاز! التكنولوجيا طوّرت بيئة الإنسان لتلبية حاجاته الأساسية والمتطورة باستمرار.",
+          wrongHint: "التكنولوجيا لا تلغي حاجات الإنسان الأساسية كالمأكل والملبس، بل تساعده في تطوير بيئته لتلبية هذه الحاجات بسهولة."
+        },
+        {
+          type: "match",
+          goal: "تفسير الاختيار التكنولوجي الأنسب لكل مشكلة حياتية بناءً على محتوى الدرس.",
+          question: "التحدي ٦: اختر الحل التكنولوجي الأنسب لكل مشكلة يواجهها الإنسان:",
+          rows: [
+            { prompt: "مشكلة ١: حماية الأقدام عند السير في الطرق الوعرة", answer: "تطوير غطاء جلدي تطوّر ليصبح الحذاء الحديث" },
+            { prompt: "مشكلة ٢: إنجاز مهام معقدة في المصانع بدقة وسرعة", answer: "استخدام نظام الأتمتة المحوسب" },
+            { prompt: "مشكلة ٣: نقل البضائع والأشخاص لمسافات بعيدة بسرعة", answer: "تطوير وسائل النقل الحديثة كالسيارات والطائرات" }
+          ],
+          choices: [
+            "تطوير غطاء جلدي تطوّر ليصبح الحذاء الحديث",
+            "استخدام نظام الأتمتة المحوسب",
+            "تطوير وسائل النقل الحديثة كالسيارات والطائرات"
+          ],
+          correctFeedback: "تهانينا يا بطل التحدي! لقد أثبتّ قدرة عالية على تحليل المشكلات واختيار الحل التكنولوجي المناسب لها.",
+          wrongHint: "تأكد من ربط كل مشكلة بالحل الذي صُمم لمعالجتها مباشرة في الدرس."
+        }
+      ]
+    }
+  };
+
+  // حالة اللعبة
+  let activePathId = 1;
+  let currentTaskIdx = 0;
+  let totalStars = 0;
+  let pathStars = { 1: 0, 2: 0, 3: 0 };
+  let taskCompleted = false;
+  let selectedChipId = null;
+  let currentOrderItems = [];
+
+  function setGuide(text, emoji = "🤖") {
+    document.getElementById("guideSpeech").textContent = text;
+    document.getElementById("mascotEmoji").textContent = emoji;
+  }
+
+  function triggerCelebration() {
+    const box = document.getElementById("confettiBox");
+    box.innerHTML = "";
+    const colors = ["#10b981", "#f59e0b", "#0284c7", "#8b5cf6", "#ec4899"];
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement("div");
+      dot.className = "confetti-piece";
+      dot.style.left = Math.random() * 100 + "%";
+      dot.style.backgroundColor = colors[i % colors.length];
+      dot.style.animationDelay = (Math.random() * 0.25) + "s";
+      box.appendChild(dot);
+    }
+    setTimeout(() => { box.innerHTML = ""; }, 1700);
+  }
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goHome() {
+    updateHomeBadges();
+    setGuide("اختر أي مسار تريد استكشافه الآن! تذكر أن كل مسار يقدم لك مغامرة مختلفة وممتعة.", "🧭");
+    showScreen("screen-home");
+  }
+
+  function updateHomeBadges() {
+    [1, 2, 3].forEach(id => {
+      const badge = document.getElementById(`badge-p${id}`);
+      if (pathStars[id] > 0) {
+        badge.textContent = `مكتسب: ${pathStars[id]} / 6 ⭐`;
+      }
+    });
+  }
+
+  function startPath(pathId) {
+    activePathId = pathId;
+    currentTaskIdx = 0;
+    pathStars[pathId] = 0;
+    recalcTotalStars();
+    const p = pathsData[pathId];
+    document.getElementById("currentPathTitle").textContent = p.title;
+    document.getElementById("taskProgressFill").style.backgroundColor = p.color;
+    setGuide(p.guideIntro, pathId === 1 ? "🔍" : pathId === 2 ? "💡" : "🚀");
+    showScreen("screen-play");
+    renderTask();
+  }
+
+  function restartCurrentPath() {
+    startPath(activePathId);
+  }
+
+  function recalcTotalStars() {
+    totalStars = pathStars[1] + pathStars[2] + pathStars[3];
+    document.getElementById("totalStars").textContent = totalStars;
+  }
+
+  function renderTask() {
+    const p = pathsData[activePathId];
+    const tasks = p.tasks;
+
+    if (currentTaskIdx >= tasks.length) {
+      showSummary();
+      return;
+    }
+
+    taskCompleted = false;
+    selectedChipId = null;
+    const task = tasks[currentTaskIdx];
+
+    document.getElementById("taskProgressText").textContent = `المهمة ${currentTaskIdx + 1} من ${tasks.length}`;
+    document.getElementById("taskProgressFill").style.width = `${((currentTaskIdx + 1) / tasks.length) * 100}%`;
+
+    let html = `
+      <div class="task-meta">
+        <span class="task-step-badge">المهمة ${currentTaskIdx + 1} / ${tasks.length}</span>
+        <span style="font-size:0.95rem; color:#475569; font-weight:700;">🎯 الهدف: ${task.goal}</span>
+      </div>
+    `;
+
+    if (task.story) {
+      html += `<div class="story-card">${task.story}</div>`;
+    }
+
+    if (task.hint) {
+      html += `<div class="visual-hint-box"><span>💡</span><span>${task.hint}</span></div>`;
+    }
+
+    html += `<div class="task-question">${task.question}</div>`;
+
+    if (task.type === "visual-mcq") {
+      html += `<div class="visual-options-grid" id="optionsBox">`;
+      task.options.forEach((opt, idx) => {
+        html += `
+          <button class="visual-option-btn" onclick="handleVisualMCQ(${idx}, this)">
+            <span class="emoji-art">${opt.emoji}</span>
+            <span class="opt-label">${opt.label}</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (task.type === "mcq") {
+      html += `<div class="mcq-list" id="optionsBox">`;
+      task.options.forEach((opt, idx) => {
+        html += `
+          <button class="mcq-btn" onclick="handleMCQ(${idx}, this)">
+            <span style="font-size:1.5rem;">${opt.emoji}</span>
+            <span>${opt.label}</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (task.type === "match") {
+      html += `<div class="match-container">`;
+      task.rows.forEach((row, idx) => {
+        html += `
+          <div class="match-row">
+            <span class="match-prompt">${row.prompt}</span>
+            <select class="match-select" id="match-sel-${idx}">
+              <option value="">-- اختر الإجابة المناسبة --</option>
+              ${task.choices.map(c => `<option value="${c}">${c}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      html += `<button class="btn btn-primary" id="checkActionBtn" onclick="handleMatchCheck()">تحقق من الإجابة ✔️</button>`;
+    } else if (task.type === "classify") {
+      html += `<p style="font-size:1rem; color:#475569; margin-bottom:10px;">اسحب كل بطاقة إلى الصندوق المناسب، أو اضغط على البطاقة ثم اضغط على الصندوق:</p>`;
+      html += `<div class="drag-pool" id="chipPool" ondragover="allowDrop(event)" ondrop="dropToPool(event)">`;
+      task.items.forEach(item => {
+        html += `
+          <div class="drag-chip" id="${item.id}" draggable="true"
+               ondragstart="dragStart(event)"
+               onclick="selectChip('${item.id}')">
+            ${item.text}
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      html += `<div class="drop-zones-grid">`;
+      task.categories.forEach((cat, cIdx) => {
+        html += `
+          <div class="drop-zone" id="zone-${cIdx}" data-cat="${cat}"
+               ondragover="allowDrop(event)"
+               ondragleave="dragLeave(event)"
+               ondrop="dropToZone(event, 'zone-${cIdx}')"
+               onclick="tapZone('zone-${cIdx}')">
+            <div class="drop-zone-title">${cat}</div>
+            <div class="drop-zone-items" id="zone-items-${cIdx}"></div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      html += `<button class="btn btn-primary" id="checkActionBtn" onclick="handleClassifyCheck()">تحقق من التصنيف ✔️</button>`;
+    } else if (task.type === "order") {
+      currentOrderItems = task.items.map(i => ({ ...i }));
+      html += `<p style="font-size:1rem; color:#475569; margin-bottom:10px;">استخدم الأسهم (⬆️ / ⬇️) لترتيب العناصر من ١ إلى ٤:</p>`;
+      html += `<div class="order-list" id="orderListBox"></div>`;
+      html += `<button class="btn btn-primary" id="checkActionBtn" onclick="handleOrderCheck()">تحقق من الترتيب ✔️</button>`;
+    }
+
+    html += `
+      <div class="feedback-banner" id="taskFeedback"></div>
+      <div class="task-footer">
+        <div></div>
+        <button class="btn btn-primary" id="nextTaskBtn" style="display:none;" onclick="nextTask()">
+          ${currentTaskIdx === tasks.length - 1 ? "إنهاء المسار وعرض الإنجاز 🏆" : "المهمة التالية ⬅️"}
+        </button>
+      </div>
+    `;
+
+    document.getElementById("taskContainer").innerHTML = html;
+
+    if (task.type === "order") {
+      renderOrderList();
+    }
+  }
+
+  function completeTask(feedbackText) {
+    if (!taskCompleted) {
+      taskCompleted = true;
+      pathStars[activePathId]++;
+      recalcTotalStars();
+      triggerCelebration();
+    }
+    const fb = document.getElementById("taskFeedback");
+    fb.textContent = "🌟 " + feedbackText;
+    fb.className = "feedback-banner show success";
+    setGuide("عمل رائع! لقد حصلت على نجمة جديدة ⭐", "🥳");
+    document.getElementById("nextTaskBtn").style.display = "inline-flex";
+  }
+
+  function showTryAgainHint(hintText) {
+    const fb = document.getElementById("taskFeedback");
+    fb.textContent = "💡 " + hintText;
+    fb.className = "feedback-banner show hint";
+    setGuide("لا بأس! الخطأ فرصة للتعلم، اقرأ التلميح وحاول مرة أخرى.", "🤔");
+  }
+
+  // معالجات الأنشطة
+  function handleVisualMCQ(idx, btn) {
+    if (taskCompleted) return;
+    const task = pathsData[activePathId].tasks[currentTaskIdx];
+    const opt = task.options[idx];
+    document.querySelectorAll(".visual-option-btn").forEach(b => b.classList.remove("wrong"));
+
+    if (opt.correct) {
+      btn.classList.add("correct");
+      document.querySelectorAll(".visual-option-btn").forEach(b => b.disabled = true);
+      completeTask(task.correctFeedback);
+    } else {
+      btn.classList.add("wrong");
+      showTryAgainHint(task.wrongHint);
+    }
+  }
+
+  function handleMCQ(idx, btn) {
+    if (taskCompleted) return;
+    const task = pathsData[activePathId].tasks[currentTaskIdx];
+    const opt = task.options[idx];
+    document.querySelectorAll(".mcq-btn").forEach(b => b.classList.remove("wrong"));
+
+    if (opt.correct) {
+      btn.classList.add("correct");
+      document.querySelectorAll(".mcq-btn").forEach(b => b.disabled = true);
+      completeTask(task.correctFeedback);
+    } else {
+      btn.classList.add("wrong");
+      showTryAgainHint(task.wrongHint);
+    }
+  }
+
+  function handleMatchCheck() {
+    if (taskCompleted) return;
+    const task = pathsData[activePathId].tasks[currentTaskIdx];
+    const chosen = task.rows.map((_, i) => document.getElementById(`match-sel-${i}`).value);
+
+    if (chosen.some(v => !v)) {
+      showTryAgainHint("اختر إجابة لكل صف أولًا ثم اضغط على زر التحقق.");
+      return;
+    }
+
+    const allRight = task.rows.every((r, i) => chosen[i] === r.answer);
+    if (allRight) {
+      task.rows.forEach((_, i) => document.getElementById(`match-sel-${i}`).disabled = true);
+      document.getElementById("checkActionBtn").disabled = true;
+      completeTask(task.correctFeedback);
+    } else {
+      showTryAgainHint(task.wrongHint);
+    }
+  }
+
+  // السحب والإفلات + النقر للهواتف
+  function allowDrop(ev) {
+    ev.preventDefault();
+    if (ev.currentTarget.classList.contains("drop-zone")) {
+      ev.currentTarget.classList.add("drag-over");
+    }
+  }
+
+  function dragLeave(ev) {
+    if (ev.currentTarget.classList.contains("drop-zone")) {
+      ev.currentTarget.classList.remove("drag-over");
+    }
+  }
+
+  function dragStart(ev) {
+    ev.dataTransfer.setData("text/plain", ev.target.id);
+    selectChip(ev.target.id);
+  }
+
+  function selectChip(chipId) {
+    if (taskCompleted) return;
+    document.querySelectorAll(".drag-chip").forEach(c => c.classList.remove("selected"));
+    if (selectedChipId === chipId) {
+      selectedChipId = null;
+      return;
+    }
+    selectedChipId = chipId;
+    const el = document.getElementById(chipId);
+    if (el) el.classList.add("selected");
+  }
+
+  function dropToZone(ev, zoneId) {
+    ev.preventDefault();
+    const zone = document.getElementById(zoneId);
+    zone.classList.remove("drag-over");
+    const chipId = ev.dataTransfer.getData("text/plain") || selectedChipId;
+    moveChipToZone(chipId, zoneId);
+  }
+
+  function tapZone(zoneId) {
+    if (taskCompleted || !selectedChipId) return;
+    moveChipToZone(selectedChipId, zoneId);
+  }
+
+  function moveChipToZone(chipId, zoneId) {
+    if (!chipId || taskCompleted) return;
+    const chip = document.getElementById(chipId);
+    const itemsBox = document.getElementById(zoneId).querySelector(".drop-zone-items");
+    if (chip && itemsBox) {
+      chip.classList.remove("selected");
+      itemsBox.appendChild(chip);
+      selectedChipId = null;
+    }
+  }
+
+  function dropToPool(ev) {
+    ev.preventDefault();
+    const chipId = ev.dataTransfer.getData("text/plain") || selectedChipId;
+    const chip = document.getElementById(chipId);
+    const pool = document.getElementById("chipPool");
+    if (chip && pool && !taskCompleted) {
+      chip.classList.remove("selected");
+      pool.appendChild(chip);
+      selectedChipId = null;
+    }
+  }
+
+  function handleClassifyCheck() {
+    if (taskCompleted) return;
+    const task = pathsData[activePathId].tasks[currentTaskIdx];
+    const poolCount = document.getElementById("chipPool").children.length;
+
+    if (poolCount > 0) {
+      showTryAgainHint("ما زالت هناك بطاقات في الأعلى! وزّع جميع البطاقات على الصناديق أولًا.");
+      return;
+    }
+
+    let allCorrect = true;
+    task.items.forEach(item => {
+      const chip = document.getElementById(item.id);
+      const zone = chip.closest(".drop-zone");
+      if (!zone || zone.dataset.cat !== item.category) {
+        allCorrect = false;
+      }
+    });
+
+    if (allCorrect) {
+      document.getElementById("checkActionBtn").disabled = true;
+      completeTask(task.correctFeedback);
+    } else {
+      showTryAgainHint(task.wrongHint);
+    }
+  }
+
+  // الترتيب
+  function renderOrderList() {
+    const box = document.getElementById("orderListBox");
+    box.innerHTML = "";
+    currentOrderItems.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "order-row";
+      row.innerHTML = `
+        <span><strong>${idx + 1}.</strong> ${item.text}</span>
+        <div class="order-btns">
+          <button class="arrow-btn" onclick="moveOrderItem(${idx}, -1)" ${idx === 0 || taskCompleted ? "disabled" : ""}>⬆️</button>
+          <button class="arrow-btn" onclick="moveOrderItem(${idx}, 1)" ${idx === currentOrderItems.length - 1 || taskCompleted ? "disabled" : ""}>⬇️</button>
+        </div>
+      `;
+      box.appendChild(row);
+    });
+  }
+
+  function moveOrderItem(idx, dir) {
+    if (taskCompleted) return;
+    const target = idx + dir;
+    if (target < 0 || target >= currentOrderItems.length) return;
+    const tmp = currentOrderItems[idx];
+    currentOrderItems[idx] = currentOrderItems[target];
+    currentOrderItems[target] = tmp;
+    renderOrderList();
+  }
+
+  function handleOrderCheck() {
+    if (taskCompleted) return;
+    const task = pathsData[activePathId].tasks[currentTaskIdx];
+    const ok = currentOrderItems.every((item, idx) => item.id === idx + 1);
+    if (ok) {
+      document.getElementById("checkActionBtn").disabled = true;
+      renderOrderList();
+      completeTask(task.correctFeedback);
+    } else {
+      showTryAgainHint(task.wrongHint);
+    }
+  }
+
+  function nextTask() {
+    currentTaskIdx++;
+    renderTask();
+  }
+
+  function showSummary() {
+    const p = pathsData[activePathId];
+    const earned = pathStars[activePathId];
+    document.getElementById("summaryHeading").textContent = `أتممت ${p.title} بنجاح!`;
+    document.getElementById("summaryMessage").textContent = "لقد استكشفت كيف ساعدت التكنولوجيا الإنسان منذ القدم وحتى اليوم في تلبية حاجاته وحل مشكلاته وتسهيل حياته.";
+    document.getElementById("summaryStars").textContent = "⭐".repeat(earned);
+    document.getElementById("summaryStats").textContent = `نجوم هذا المسار: ${earned} من 6 | مجموع نجومك الكلي: ${totalStars} ⭐`;
+    setGuide("مبارك لك هذا الإنجاز الرائع! يمكنك الآن تجربة مسار آخر أو إعادة المغامرة.", "🏆");
+    triggerCelebration();
+    showScreen("screen-summary");
+  }
+</script>
+</body>
+</html>

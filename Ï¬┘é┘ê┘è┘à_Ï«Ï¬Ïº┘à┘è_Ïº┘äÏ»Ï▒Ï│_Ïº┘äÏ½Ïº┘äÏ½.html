@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهمة إنقاذ الرسالة – أبطال الاتصال</title>
+  <style>
+    :root {
+      --royal: #1e3a8a;
+      --royal-bright: #2563eb;
+      --turq: #06b6d4;
+      --turq-light: #cffafe;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --yellow: #facc15;
+      --orange: #f97316;
+      --green: #10b981;
+      --green-light: #d1fae5;
+      --red: #ef4444;
+      --red-light: #fee2e2;
+      --bg-dark: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.35);
+      --shadow-sm: 0 6px 16px rgba(30, 58, 138, 0.12);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #4c1d95 45%, #0e7490 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* Animated background waves & stars */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .signal-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.14);
+      animation: pulseRing 8s linear infinite;
+    }
+
+    .ring-1 { width: 340px; height: 340px; top: -80px; right: -80px; animation-delay: 0s; }
+    .ring-2 { width: 520px; height: 520px; bottom: -160px; left: -120px; animation-delay: 2.5s; }
+    .ring-3 { width: 240px; height: 240px; top: 45%; left: 8%; animation-delay: 4s; }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92) rotate(0deg); opacity: 0.25; }
+      50% { transform: scale(1.06) rotate(180deg); opacity: 0.55; }
+      100% { transform: scale(0.92) rotate(360deg); opacity: 0.25; }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Top HUD */
+    .hud-bar {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill.score {
+      background: linear-gradient(135deg, #f59e0b, #facc15);
+      color: #1e293b;
+      border: none;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .sound-btn:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+
+    .progress-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #facc15, #f97316);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stage-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .stage-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .stage-dot.done {
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+    }
+
+    .stage-dot.active {
+      background: var(--yellow);
+      color: #1e293b;
+      transform: scale(1.15);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+    }
+
+    /* Main Card */
+    .main-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      animation: fadeSlideIn 0.45s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    .start-hero {
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--purple), var(--royal-bright));
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    }
+
+    .start-title {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--royal);
+      font-weight: 900;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .start-subtitle {
+      font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 22px;
+      font-weight: 600;
+    }
+
+    .hero-illustration {
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .mission-story {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin: 0 auto 24px;
+      max-width: 680px;
+      font-size: 1rem;
+      color: var(--royal);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), #ea580c);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 38px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(249, 115, 22, 0.5);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--royal-bright), var(--purple));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-secondary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--royal);
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover { border-color: var(--royal-bright); background: #eff6ff; }
+
+    /* Guide Character Banner */
+    .guide-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #ecfeff, #eef2ff);
+      border: 2px solid #a5f3fc;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .guide-avatar {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      animation: floatBob 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .guide-speech {
+      flex: 1;
+    }
+
+    .guide-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 2px;
+    }
+
+    .guide-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Stage Header */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .stage-tag {
+      background: linear-gradient(135deg, var(--turq), var(--royal-bright));
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .stage-title {
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+      color: var(--royal);
+      font-weight: 900;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border-right: 5px solid var(--purple);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Stage 1: Drag & Drop + Tap Ordering */
+    .order-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+      min-height: 64px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: var(--radius-lg);
+      border: 2px dashed #94a3b8;
+    }
+
+    .drag-card {
+      background: linear-gradient(135deg, #fff, #eff6ff);
+      border: 2px solid var(--royal-bright);
+      color: var(--royal);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drag-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(37, 99, 235, 0.22); }
+    .drag-card.selected {
+      background: linear-gradient(135deg, var(--yellow), #fde047);
+      border-color: var(--orange);
+      transform: scale(1.04);
+    }
+
+    .flow-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+
+    .slot-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drop-slot {
+      flex: 1;
+      min-height: 86px;
+      background: #f8fafc;
+      border: 2.5px dashed #cbd5e1;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .drop-slot.drag-over {
+      border-color: var(--turq);
+      background: var(--turq-light);
+      transform: scale(1.02);
+    }
+
+    .drop-slot.filled {
+      border-style: solid;
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+
+    .slot-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .flow-arrow {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* Stage 2: Comparison Table */
+    .comp-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      min-width: 540px;
+    }
+
+    .comp-table th {
+      background: linear-gradient(135deg, var(--royal), var(--purple));
+      color: #fff;
+      padding: 12px 14px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .comp-table th:first-child { border-radius: 0 12px 12px 0; }
+    .comp-table th:last-child { border-radius: 12px 0 0 12px; }
+
+    .comp-table td {
+      background: #f8fafc;
+      padding: 10px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .comp-table td:first-child {
+      font-weight: 800;
+      color: var(--royal);
+      background: #eff6ff;
+      border-radius: 0 12px 12px 0;
+      width: 22%;
+    }
+
+    .comp-table td:last-child { border-radius: 12px 0 0 12px; }
+
+    .comp-cell-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 8px 10px;
+      transition: all 0.18s ease;
+    }
+
+    .comp-cell-btn:hover { border-color: var(--turq); background: #ecfeff; }
+    .comp-cell-btn.filled {
+      border-style: solid;
+      border-color: var(--royal-bright);
+      background: #dbeafe;
+      color: var(--royal);
+    }
+
+    .choice-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      background: #f1f5f9;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+
+    .bank-chip {
+      background: #fff;
+      border: 2px solid var(--turq);
+      color: #0e7490;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bank-chip:hover { background: var(--turq-light); transform: translateY(-1px); }
+    .bank-chip.active {
+      background: linear-gradient(135deg, var(--orange), #fb923c);
+      color: #fff;
+      border-color: #ea580c;
+      transform: scale(1.04);
+    }
+    .bank-chip.used { opacity: 0.4; }
+
+    /* Option Cards (Stages 3, 4, 5, 6) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .option-card {
+      background: #fff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .option-card:hover {
+      border-color: var(--royal-bright);
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      border-color: var(--purple);
+      background: var(--purple-light);
+      color: var(--royal);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.2);
+    }
+
+    .opt-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .opt-icon {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    /* Illustrated Scene Boxes */
+    .scene-box {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .statement-card {
+      background: linear-gradient(135deg, #fefce8, #fff7ed);
+      border: 3px solid var(--yellow);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qmark-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--yellow));
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .statement-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--royal);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .feedback-box.success {
+      background: var(--green-light);
+      border: 2.5px solid var(--green);
+      color: #065f46;
+    }
+
+    .feedback-box.error {
+      background: var(--red-light);
+      border: 2.5px solid var(--red);
+      color: #991b1b;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    /* Achievement Toast */
+    .badge-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: linear-gradient(135deg, #1e293b, #4c1d95);
+      color: #fff;
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-weight: 800;
+      font-size: 1rem;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Victory Screen */
+    .victory-wrap {
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    .victory-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--purple);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .victory-sub {
+      font-size: 1.15rem;
+      color: var(--royal);
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .stat-val {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--orange);
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .badges-earned {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .earned-badge {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Confetti Layer */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall 2.4s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    @media (max-width: 720px) {
+      .main-card { padding: 18px 14px; }
+      .flow-slots { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(-90deg); margin: -4px auto; }
+      .slot-wrap { flex-direction: column; }
+      .statement-card { flex-direction: column; text-align: center; }
+      .guide-box { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor">
+    <div class="signal-ring ring-1"></div>
+    <div class="signal-ring ring-2"></div>
+    <div class="signal-ring ring-3"></div>
+  </div>
+
+  <div id="badgeToast" class="badge-toast" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Top HUD (hidden on start screen) -->
+    <header id="hudBar" class="hud-bar hidden">
+      <div class="hud-brand">
+        <span>📡</span>
+        <span>مركز قيادة الاتصالات</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span id="stageCounterPill" class="hud-pill">المحطة 1 من 6</span>
+        <span id="scorePill" class="hud-pill score">⭐ 0 / 60 نقطة</span>
+        <button id="soundToggleBtn" class="sound-btn" type="button">🔊 الصوت: يعمل</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="stageDots" class="stage-dots"></div>
+      </div>
+    </header>
+
+    <main id="mainCard" class="main-card">
+      <!-- Screen 0: Start Screen -->
+      <section id="startScreen" class="start-hero">
+        <div class="hero-badge">مغامرة تعليمية تفاعلية • الصف الخامس الأساسي</div>
+        <h1 class="start-title">مهمة إنقاذ الرسالة – أبطال الاتصال</h1>
+        <p class="start-subtitle">هل أنت مستعد لاكتشاف أسرار الاتصال واجتياز التحديات الستة؟</p>
+
+        <div class="hero-illustration">
+          <svg viewBox="0 0 420 200" width="100%" aria-label="مركز قيادة الاتصالات">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#dbeafe"/>
+                <stop offset="100%" stop-color="#ede9fe"/>
+              </linearGradient>
+              <linearGradient id="towerGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1e3a8a"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="400" height="180" rx="22" fill="url(#skyGrad)" stroke="#93c5fd" stroke-width="3"/>
+            <!-- Signal arcs -->
+            <path d="M110 75 Q140 45 170 75" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
+            <path d="M98 62 Q140 22 182 62" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+            <!-- Tower -->
+            <polygon points="140,65 118,165 162,165" fill="url(#towerGrad)"/>
+            <circle cx="140" cy="60" r="10" fill="#facc15" stroke="#ea580c" stroke-width="3"/>
+            <!-- Flying Message Envelope -->
+            <g transform="translate(215, 72)">
+              <rect x="0" y="0" width="76" height="50" rx="10" fill="#ffffff" stroke="#f97316" stroke-width="3.5"/>
+              <polyline points="4,4 38,30 72,4" fill="none" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="68" cy="6" r="10" fill="#10b981"/>
+              <text x="68" y="10" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">!</text>
+            </g>
+            <!-- Cute Guide Robot "راسل" -->
+            <g transform="translate(318, 70)">
+              <line x1="30" y1="0" x2="30" y2="16" stroke="#7c3aed" stroke-width="4"/>
+              <circle cx="30" cy="0" r="6" fill="#facc15"/>
+              <rect x="6" y="16" width="48" height="42" rx="14" fill="#06b6d4" stroke="#1e3a8a" stroke-width="3"/>
+              <rect x="14" y="25" width="32" height="18" rx="7" fill="#0f172a"/>
+              <circle cx="23" cy="34" r="3.5" fill="#facc15"/>
+              <circle cx="37" cy="34" r="3.5" fill="#facc15"/>
+              <path d="M24 50 Q30 55 36 50" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="14" y="60" width="32" height="28" rx="10" fill="#7c3aed" stroke="#1e3a8a" stroke-width="2.5"/>
+            </g>
+            <!-- Destination Globe -->
+            <circle cx="62" cy="135" r="24" fill="#10b981" stroke="#065f46" stroke-width="2.5"/>
+            <ellipse cx="62" cy="135" rx="11" ry="24" fill="none" stroke="#d1fae5" stroke-width="2"/>
+            <line x1="38" y1="135" x2="86" y2="135" stroke="#d1fae5" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="mission-story">
+          📡 <strong>نداء عاجل:</strong> ظهرت رسالة مهمة في مركز قيادة الاتصالات وتحتاج إلى الوصول إلى وجهتها! رافق المرشد الذكي <strong>«راسل»</strong> واجتز المحطات الست لتصبح بطل الاتصال!
+        </div>
+
+        <button id="startBtn" class="btn-primary" type="button">
+          <span>🚀</span>
+          <span>ابدأ المغامرة</span>
+        </button>
+      </section>
+
+      <!-- Stage Container (Rendered dynamically for Stages 1-6) -->
+      <section id="stageScreen" class="hidden">
+        <div class="guide-box">
+          <div id="guideAvatar" class="guide-avatar"></div>
+          <div class="guide-speech">
+            <div class="guide-name">المرشد راسل 🤖</div>
+            <div id="guideText" class="guide-text"></div>
+          </div>
+        </div>
+
+        <div class="stage-header">
+          <span id="stageBadge" class="stage-tag"></span>
+          <h2 id="stageTitle" class="stage-title"></h2>
+        </div>
+
+        <div id="questionBox" class="question-box"></div>
+
+        <div id="stageBody"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden"></div>
+
+        <div id="stageActions" class="action-row"></div>
+      </section>
+
+      <!-- Victory Screen -->
+      <section id="victoryScreen" class="victory-wrap hidden">
+        <div style="max-width:200px; margin:0 auto 14px;">
+          <svg viewBox="0 0 180 160" width="100%" aria-label="كأس بطل الاتصال">
+            <circle cx="90" cy="80" r="68" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+            <path d="M55 45 H125 V78 C125 102 108 115 90 115 C72 115 55 102 55 78 Z" fill="#facc15" stroke="#d97706" stroke-width="4"/>
+            <path d="M55 55 C36 55 36 82 55 85" fill="none" stroke="#d97706" stroke-width="5"/>
+            <path d="M125 55 C144 55 144 82 125 85" fill="none" stroke="#d97706" stroke-width="5"/>
+            <rect x="82" y="115" width="16" height="18" fill="#d97706"/>
+            <rect x="64" y="133" width="52" height="12" rx="6" fill="#7c3aed"/>
+            <polygon points="90,56 94,68 107,68 97,76 101,88 90,80 79,88 83,76 73,68 86,68" fill="#fff"/>
+          </svg>
+        </div>
+
+        <h1 class="victory-title">تهانينا يا بطل الاتصال! 🏆</h1>
+        <p class="victory-sub">لقد نجحت في إنقاذ الرسالة، وأثبت أنك خبير في تكنولوجيا الاتصال!</p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="finalScoreVal" class="stat-val">60 / 60</div>
+            <div class="stat-label">مجموع النقاط</div>
+          </div>
+          <div class="stat-card">
+            <div id="finalStagesVal" class="stat-val">6 / 6</div>
+            <div class="stat-label">عدد المراحل المكتملة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">🏅 خبير الاتصال</div>
+            <div class="stat-label">الشارة النهائية</div>
+          </div>
+        </div>
+
+        <div id="badgesEarned" class="badges-earned"></div>
+
+        <button id="restartBtn" class="btn-primary" type="button">
+          <span>🔄</span>
+          <span>أعد المغامرة</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Web Audio API Sound Effects (100% offline, no external files) ---
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.14) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      }
+
+      function playClick() { playTone(520, 0.07, 'triangle', 0, 0.08); }
+      function playSuccess() {
+        playTone(523.25, 0.14, 'triangle', 0, 0.14);
+        playTone(659.25, 0.14, 'triangle', 0.1, 0.14);
+        playTone(783.99, 0.25, 'triangle', 0.2, 0.16);
+      }
+      function playError() {
+        playTone(260, 0.16, 'sawtooth', 0, 0.08);
+        playTone(210, 0.22, 'sawtooth', 0.12, 0.08);
+      }
+      function playVictory() {
+        [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.25, 'triangle', i * 0.12, 0.16));
+      }
+
+      // --- Game State ---
+      const state = {
+        currentStage: 0, // 0 = start, 1..6 = stages, 7 = victory
+        score: 0,
+        completedStages: [false, false, false, false, false, false],
+        badges: [],
+        // Stage 1 state
+        s1Slots: [null, null, null, null],
+        s1SelectedItem: null,
+        // Stage 2 state
+        s2Answers: {},
+        s2ActiveChip: null,
+        // Stage 3 state
+        s3Method: null,
+        s3Reason: null,
+        // Stage 4 state
+        s4Choice: null,
+        // Stage 5 state
+        s5Choice: null,
+        // Stage 6 state
+        s6Choices: []
+      };
+
+      const encouragements = [
+        'أحسنت! لقد اجتزت التحدي بنجاح وفتحت المسار أمام الرسالة!',
+        'رائع يا بطل الاتصال! إجابتك دقيقة وتقربنا من إنقاذ الرسالة!',
+        'عمل مذهل! خطوة جديدة نحو إتمام المهمة بنجاح!',
+        'ممتاز! ذكاؤك في تكنولوجيا الاتصال يضيء مركز القيادة!'
+      ];
+
+      // --- DOM Elements ---
+      const hudBar = document.getElementById('hudBar');
+      const startScreen = document.getElementById('startScreen');
+      const stageScreen = document.getElementById('stageScreen');
+      const victoryScreen = document.getElementById('victoryScreen');
+      const stageCounterPill = document.getElementById('stageCounterPill');
+      const scorePill = document.getElementById('scorePill');
+      const progressFill = document.getElementById('progressFill');
+      const stageDots = document.getElementById('stageDots');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const guideAvatar = document.getElementById('guideAvatar');
+      const guideText = document.getElementById('guideText');
+      const stageBadge = document.getElementById('stageBadge');
+      const stageTitle = document.getElementById('stageTitle');
+      const questionBox = document.getElementById('questionBox');
+      const stageBody = document.getElementById('stageBody');
+      const feedbackBox = document.getElementById('feedbackBox');
+      const stageActions = document.getElementById('stageActions');
+      const badgeToast = document.getElementById('badgeToast');
+
+      // --- Helper: Guide SVG ---
+      function setGuideMood(mood, text) {
+        guideText.textContent = text;
+        const eyeColor = mood === 'happy' ? '#34d399' : mood === 'oops' ? '#fb923c' : '#facc15';
+        const mouth = mood === 'happy'
+          ? '<path d="M22 47 Q30 55 38 47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+          : mood === 'oops'
+            ? '<circle cx="30" cy="49" r="3.5" fill="#fff"/>'
+            : '<path d="M24 49 Q30 52 36 49" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>';
+
+        guideAvatar.innerHTML = `
+          <svg viewBox="0 0 60 70" width="64" height="64" aria-hidden="true">
+            <line x1="30" y1="4" x2="30" y2="16" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="30" cy="4" r="5" fill="#facc15"/>
+            <rect x="8" y="16" width="44" height="40" rx="14" fill="#06b6d4" stroke="#1e3a8a" stroke-width="3"/>
+            <rect x="15" y="24" width="30" height="16" rx="6" fill="#0f172a"/>
+            <circle cx="23" cy="32" r="3.5" fill="${eyeColor}"/>
+            <circle cx="37" cy="32" r="3.5" fill="${eyeColor}"/>
+            ${mouth}
+            <rect x="18" y="57" width="24" height="10" rx="5" fill="#7c3aed"/>
+          </svg>
+        `;
+      }
+
+      // --- Confetti & Badge Toast ---
+      function launchConfetti() {
+        const colors = ['#facc15', '#f97316', '#06b6d4', '#7c3aed', '#10b981'];
+        for (let i = 0; i < 28; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 2900);
+        }
+      }
+
+      function showBadgeToast(label) {
+        badgeToast.innerHTML = `<span>🏅</span><span>شارة إنجاز جديدة: ${label}</span>`;
+        badgeToast.classList.add('show');
+        setTimeout(() => badgeToast.classList.remove('show'), 3200);
+      }
+
+      function unlockBadge(label) {
+        if (!state.badges.includes(label)) {
+          state.badges.push(label);
+          showBadgeToast(label);
+        }
+      }
+
+      // --- Update HUD ---
+      function updateHUD() {
+        const doneCount = state.completedStages.filter(Boolean).length;
+        stageCounterPill.textContent = `المحطة ${state.currentStage} من 6`;
+        scorePill.textContent = `⭐ ${state.score} / 60 نقطة`;
+        progressFill.style.width = `${(doneCount / 6) * 100}%`;
+
+        stageDots.innerHTML = '';
+        for (let i = 1; i <= 6; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'stage-dot' +
+            (state.completedStages[i - 1] ? ' done' : (state.currentStage === i ? ' active' : ''));
+          dot.textContent = state.completedStages[i - 1] ? '✓' : i;
+          stageDots.appendChild(dot);
+        }
+      }
+
+      function showFeedback(isSuccess, htmlMsg) {
+        feedbackBox.className = 'feedback-box ' + (isSuccess ? 'success' : 'error');
+        feedbackBox.innerHTML = htmlMsg;
+        feedbackBox.classList.remove('hidden');
+      }
+
+      function clearFeedback() {
+        feedbackBox.classList.add('hidden');
+        feedbackBox.innerHTML = '';
+      }
+
+      function completeCurrentStage(stageIdx) {
+        if (!state.completedStages[stageIdx - 1]) {
+          state.completedStages[stageIdx - 1] = true;
+          state.score += 10;
+        }
+        updateHUD();
+        playSuccess();
+        launchConfetti();
+
+        if (stageIdx === 2) unlockBadge('مستكشف الإشارات');
+        if (stageIdx === 4) unlockBadge('حارس اللغة السرية');
+        if (stageIdx === 6) unlockBadge('خبير الاتصال');
+
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary';
+        nextBtn.type = 'button';
+        nextBtn.innerHTML = stageIdx < 6
+          ? '<span>الانتقال إلى المحطة التالية</span><span>⬅️</span>'
+          : '<span>عرض شاشة الفوز النهائية</span><span>🏆</span>';
+        nextBtn.addEventListener('click', () => {
+          playClick();
+          if (stageIdx < 6) {
+            goToStage(stageIdx + 1);
+          } else {
+            showVictory();
+          }
+        });
+
+        stageActions.innerHTML = '';
+        stageActions.appendChild(nextBtn);
+      }
+
+      // --- Navigation ---
+      function goToStage(num) {
+        state.currentStage = num;
+        startScreen.classList.add('hidden');
+        victoryScreen.classList.add('hidden');
+        stageScreen.classList.remove('hidden');
+        hudBar.classList.remove('hidden');
+        clearFeedback();
+        updateHUD();
+
+        const card = document.getElementById('mainCard');
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = 'fadeSlideIn 0.4s ease';
+
+        if (num === 1) renderStage1();
+        else if (num === 2) renderStage2();
+        else if (num === 3) renderStage3();
+        else if (num === 4) renderStage4();
+        else if (num === 5) renderStage5();
+        else if (num === 6) renderStage6();
+      }
+
+      function showVictory() {
+        state.currentStage = 7;
+        hudBar.classList.add('hidden');
+        stageScreen.classList.add('hidden');
+        victoryScreen.classList.remove('hidden');
+        document.getElementById('finalScoreVal').textContent = `${state.score} / 60 نقطة`;
+        document.getElementById('finalStagesVal').textContent = `${state.completedStages.filter(Boolean).length} / 6 مراحل`;
+        const badgesWrap = document.getElementById('badgesEarned');
+        badgesWrap.innerHTML = state.badges.map(b => `<span class="earned-badge">🏅 ${b}</span>`).join('');
+        playVictory();
+        launchConfetti();
+      }
+
+      // ==========================================================
+      // STAGE 1: رتّب مسار الرسالة 📨
+      // ==========================================================
+      function renderStage1() {
+        stageBadge.textContent = 'المحطة الأولى • 10 نقاط';
+        stageTitle.textContent = 'رتّب مسار الرسالة 📨';
+        questionBox.textContent = 'رتّب عناصر عملية الاتصال لتوضيح انتقال المعلومة من بدايتها حتى وصولها:';
+        setGuideMood('normal', 'اسحب البطاقات إلى الخانات بالترتيب الصحيح، أو انقر على البطاقة ثم انقر على الخانة! يمكنك تعديل الترتيب قبل التأكيد.');
+
+        const items = ['المستقبل', 'المعلومات', 'المرسل', 'وسيلة الاتصال'];
+
+        function drawS1() {
+          const used = state.s1Slots.filter(Boolean);
+          const poolItems = items.filter(it => !used.includes(it));
+
+          let poolHtml = poolItems.length
+            ? poolItems.map(it => `
+                <div class="drag-card ${state.s1SelectedItem === it ? 'selected' : ''}"
+                     draggable="true" data-item="${it}">
+                  <span>🧩</span><span>${it}</span>
+                </div>
+              `).join('')
+            : '<span style="color:#64748b;font-weight:700;">تم وضع جميع البطاقات في المسار! انقر على أي خانة لإعادتها أو اضغط تأكيد المسار.</span>';
+
+          let slotsHtml = '';
+          for (let i = 0; i < 4; i++) {
+            const val = state.s1Slots[i];
+            slotsHtml += `
+              <div class="slot-wrap">
+                <div class="drop-slot ${val ? 'filled' : ''}" data-slot="${i}">
+                  <div class="slot-num">الخطوة ${i + 1}</div>
+                  <div style="font-weight:900;font-size:1.05rem;color:${val ? '#4c1d95' : '#94a3b8'};">
+                    ${val ? val : 'ضع العنصر هنا'}
+                  </div>
+                </div>
+                ${i < 3 ? '<span class="flow-arrow">←</span>' : ''}
+              </div>
+            `;
+          }
+
+          stageBody.innerHTML = `
+            <div id="s1Pool" class="order-pool">${poolHtml}</div>
+            <div class="flow-slots">${slotsHtml}</div>
+          `;
+
+          stageBody.querySelectorAll('.drag-card').forEach(card => {
+            card.addEventListener('dragstart', e => {
+              e.dataTransfer.setData('text/plain', card.dataset.item);
+              state.s1SelectedItem = card.dataset.item;
+            });
+            card.addEventListener('click', () => {
+              playClick();
+              state.s1SelectedItem = (state.s1SelectedItem === card.dataset.item) ? null : card.dataset.item;
+              drawS1();
+            });
+          });
+
+          stageBody.querySelectorAll('.drop-slot').forEach(slot => {
+            const idx = Number(slot.dataset.slot);
+            slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('drag-over'); });
+            slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+            slot.addEventListener('drop', e => {
+              e.preventDefault();
+              slot.classList.remove('drag-over');
+              const item = e.dataTransfer.getData('text/plain') || state.s1SelectedItem;
+              if (item) {
+                state.s1Slots = state.s1Slots.map(v => v === item ? null : v);
+                state.s1Slots[idx] = item;
+                state.s1SelectedItem = null;
+                playClick();
+                drawS1();
+              }
+            });
+            slot.addEventListener('click', () => {
+              playClick();
+              if (state.s1SelectedItem) {
+                state.s1Slots = state.s1Slots.map(v => v === state.s1SelectedItem ? null : v);
+                state.s1Slots[idx] = state.s1SelectedItem;
+                state.s1SelectedItem = null;
+                drawS1();
+              } else if (state.s1Slots[idx]) {
+                state.s1Slots[idx] = null;
+                drawS1();
+              }
+            });
+          });
+
+          stageActions.innerHTML = '';
+          const resetBtn = document.createElement('button');
+          resetBtn.className = 'btn-outline';
+          resetBtn.type = 'button';
+          resetBtn.textContent = 'إعادة الترتيب ↺';
+          resetBtn.addEventListener('click', () => {
+            playClick();
+            state.s1Slots = [null, null, null, null];
+            state.s1SelectedItem = null;
+            clearFeedback();
+            drawS1();
+          });
+
+          const confirmBtn = document.createElement('button');
+          confirmBtn.className = 'btn-secondary';
+          confirmBtn.type = 'button';
+          confirmBtn.textContent = 'تأكيد المسار ✓';
+          confirmBtn.disabled = state.s1Slots.some(v => !v);
+          confirmBtn.addEventListener('click', () => {
+            const correct = ['المرسل', 'المعلومات', 'وسيلة الاتصال', 'المستقبل'];
+            const isOk = correct.every((val, i) => state.s1Slots[i] === val);
+            if (isOk) {
+              setGuideMood('happy', encouragements[0]);
+              showFeedback(true, '✅ <strong>أحسنت!</strong> الترتيب الصحيح لمسار الرسالة هو: <strong>المرسل ← المعلومات ← وسيلة الاتصال ← المستقبل</strong>.');
+              completeCurrentStage(1);
+            } else {
+              playError();
+              setGuideMood('oops', 'فكر في رحلة الرسالة: من الذي يبدأ بإرسالها؟ وماذا يرسل؟ وكيف تنتقل؟ ومن يستلمها في النهاية؟');
+              showFeedback(false, '💡 <strong>حاول مرة أخرى!</strong> تبدأ عملية الاتصال دائماً بالشخص الذي يبعث الرسالة (المرسل)، ثم يحدد (المعلومات)، وينقلها عبر (وسيلة الاتصال) لتصل إلى (المستقبل).');
+            }
+          });
+
+          stageActions.appendChild(resetBtn);
+          stageActions.appendChild(confirmBtn);
+        }
+
+        drawS1();
+      }
+
+      // ==========================================================
+      // STAGE 2: تحدي المقارنة ⚖️
+      // ==========================================================
+      function renderStage2() {
+        stageBadge.textContent = 'المحطة الثانية • 10 نقاط';
+        stageTitle.textContent = 'تحدي المقارنة ⚖️';
+        questionBox.textContent = 'قارن بين وسيلة اتصال قديمة (إشارات السيمافور) ووسيلة اتصال حديثة (الهاتف الذكي والإنترنت) من حيث السرعة والدقة والوضوح وسلامة المعلومات:';
+        setGuideMood('normal', 'اختر بطاقة من الأسفل ثم انقر على الخانة المناسبة لها في جدول المقارنة!');
+
+        const criteria = [
+          { key: 'speed', label: 'السرعة', oldAns: 'بطيئة وتستغرق وقتاً', newAns: 'فائقة السرعة وتصل فوراً' },
+          { key: 'accuracy', label: 'الدقة', oldAns: 'قد تتعرض للخطأ أو النقص', newAns: 'عالية الدقة' },
+          { key: 'clarity', label: 'الوضوح', oldAns: 'تتأثر بالمسافة أو العوامل الجوية', newAns: 'واضحة بالصوت والصورة والنص' },
+          { key: 'safety', label: 'سلامة المعلومات', oldAns: 'معرضة للضياع أو سوء الفهم', newAns: 'محفوظة وآمنة بدرجة أكبر' }
+        ];
+
+        const bankItems = [
+          'بطيئة وتستغرق وقتاً',
+          'فائقة السرعة وتصل فوراً',
+          'قد تتعرض للخطأ أو النقص',
+          'عالية الدقة',
+          'تتأثر بالمسافة أو العوامل الجوية',
+          'واضحة بالصوت والصورة والنص',
+          'معرضة للضياع أو سوء الفهم',
+          'محفوظة وآمنة بدرجة أكبر'
+        ];
+
+        function drawS2() {
+          const usedValues = Object.values(state.s2Answers);
+
+          const rowsHtml = criteria.map(c => {
+            const oldVal = state.s2Answers[c.key + '_old'] || '';
+            const newVal = state.s2Answers[c.key + '_new'] || '';
+            return `
+              <tr>
+                <td>${c.label}</td>
+                <td>
+                  <button type="button" class="comp-cell-btn ${oldVal ? 'filled' : ''}" data-cell="${c.key}_old">
+                    ${oldVal || 'انقر لوضع الوصف المناسب'}
+                  </button>
+                </td>
+                <td>
+                  <button type="button" class="comp-cell-btn ${newVal ? 'filled' : ''}" data-cell="${c.key}_new">
+                    ${newVal || 'انقر لوضع الوصف المناسب'}
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          const bankHtml = bankItems.map(txt => {
+            const isUsed = usedValues.includes(txt);
+            const isActive = state.s2ActiveChip === txt;
+            return `
+              <button type="button" class="bank-chip ${isActive ? 'active' : ''} ${isUsed ? 'used' : ''}" data-chip="${txt}">
+                ${txt}
+              </button>
+            `;
+          }).join('');
+
+          stageBody.innerHTML = `
+            <div class="comp-table-wrap">
+              <table class="comp-table">
+                <thead>
+                  <tr>
+                    <th>المعيار</th>
+                    <th>وسيلة قديمة (إشارات السيمافور)</th>
+                    <th>وسيلة حديثة (الهاتف الذكي والإنترنت)</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            <div class="choice-bank">${bankHtml}</div>
+          `;
+
+          stageBody.querySelectorAll('.bank-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClick();
+              const val = btn.dataset.chip;
+              state.s2ActiveChip = (state.s2ActiveChip === val) ? null : val;
+              drawS2();
+            });
+          });
+
+          stageBody.querySelectorAll('.comp-cell-btn').forEach(cell => {
+            cell.addEventListener('click', () => {
+              playClick();
+              const key = cell.dataset.cell;
+              if (state.s2ActiveChip) {
+                Object.keys(state.s2Answers).forEach(k => {
+                  if (state.s2Answers[k] === state.s2ActiveChip) delete state.s2Answers[k];
+                });
+                state.s2Answers[key] = state.s2ActiveChip;
+                state.s2ActiveChip = null;
+                drawS2();
+              } else if (state.s2Answers[key]) {
+                delete state.s2Answers[key];
+                drawS2();
+              }
+            });
+          });
+
+          const filledCount = Object.keys(state.s2Answers).length;
+          stageActions.innerHTML = '';
+
+          const clearBtn = document.createElement('button');
+          clearBtn.className = 'btn-outline';
+          clearBtn.type = 'button';
+          clearBtn.textContent = 'إفراغ الجدول ↺';
+          clearBtn.addEventListener('click', () => {
+            playClick();
+            state.s2Answers = {};
+            state.s2ActiveChip = null;
+            clearFeedback();
+            drawS2();
+          });
+
+          const checkBtn = document.createElement('button');
+          checkBtn.className = 'btn-secondary';
+          checkBtn.type = 'button';
+          checkBtn.textContent = 'تحقق من المقارنة ✓';
+          checkBtn.disabled = filledCount < 8;
+          checkBtn.addEventListener('click', () => {
+            const allOk = criteria.every(c =>
+              state.s2Answers[c.key + '_old'] === c.oldAns &&
+              state.s2Answers[c.key + '_new'] === c.newAns
+            );
+            if (allOk) {
+              setGuideMood('happy', encouragements[1]);
+              showFeedback(true, '✅ <strong>أحسنت!</strong> وسائل الاتصال الحديثة مثل الهاتف الذكي والإنترنت تتميز بالسرعة الفائقة والدقة والوضوح العالي وحفظ سلامة المعلومات مقارنة بالوسائل القديمة.');
+              completeCurrentStage(2);
+            } else {
+              playError();
+              setGuideMood('oops', 'راجع الجدول: تذكّر أن الوسائل الحديثة أسرع وأدق وأوضح وأكثر أماناً للمعلومات!');
+              showFeedback(false, '💡 <strong>بعض الخانات تحتاج إلى تعديل!</strong> انقر على أي خانة لإزالتها، ثم ضع بطاقات السرعة البطيئة والتأثر بالجو في عمود الوسيلة القديمة، والسرعة الفائقة والدقة والوضوح العالي في عمود الوسيلة الحديثة.');
+            }
+          });
+
+          stageActions.appendChild(clearBtn);
+          stageActions.appendChild(checkBtn);
+        }
+
+        drawS2();
+      }
+
+      // ==========================================================
+      // STAGE 3: اختر وسيلة الإنقاذ 🚩
+      // ==========================================================
+      function renderStage3() {
+        stageBadge.textContent = 'المحطة الثالثة • 10 نقاط';
+        stageTitle.textContent = 'اختر وسيلة الإنقاذ 🚩';
+        questionBox.textContent = 'يقف شخصان في مكانين تفصل بينهما مسافة، ولا يستطيعان التواصل بالصوت. اقترح طريقة اتصال مناسبة، ووضّح لماذا تصلح لهذا الموقف:';
+        setGuideMood('normal', 'شاهد الموقف في الصورة، ثم اختر وسيلة الاتصال المناسبة وحدد سبب اختيارها!');
+
+        const methods = [
+          { id: 'semaphore', text: 'استخدام إشارات مرئية متفق عليها مثل لغة السيمافور' },
+          { id: 'shout', text: 'الصراخ بأعلى صوت ممكن رغم بُعد المسافة' },
+          { id: 'whisper', text: 'الهمس بصوت منخفض في المكان نفسه' }
+        ];
+
+        const reasons = [
+          { id: 'visual', text: 'لأنها تساعد على التخاطب عن بُعد عبر الإشارات المرئية دون الحاجة للصوت' },
+          { id: 'sound', text: 'لأن الصوت يصل أوضح كلما زادت المسافة' },
+          { id: 'none', text: 'لأنها لا تنقل أي رسائل بين الطرفين' }
+        ];
+
+        function drawS3() {
+          const sceneSvg = `
+            <div class="scene-box">
+              <svg viewBox="0 0 420 135" width="100%" style="max-width:440px;" aria-label="شخصان تفصل بينهما مسافة">
+                <path d="M0 110 Q90 85 150 115 L0 135 Z" fill="#86efac"/>
+                <path d="M270 115 Q340 85 420 110 L420 135 Z" fill="#86efac"/>
+                <path d="M135 125 Q210 115 285 125 L285 135 L135 135 Z" fill="#38bdf8"/>
+                <!-- Person 1 -->
+                <circle cx="72" cy="68" r="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+                <rect x="64" y="79" width="16" height="24" rx="5" fill="#2563eb"/>
+                <line x1="64" y1="84" x2="46" y2="68" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+                <polygon points="46,68 32,60 32,76" fill="#facc15" stroke="#ea580c" stroke-width="1.5"/>
+                <!-- Person 2 -->
+                <circle cx="348" cy="68" r="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+                <rect x="340" y="79" width="16" height="24" rx="5" fill="#7c3aed"/>
+                <!-- Distance indicator -->
+                <line x1="115" y1="62" x2="305" y2="62" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 5"/>
+                <text x="210" y="52" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">مسافة بعيدة — لا يصل الصوت</text>
+              </svg>
+            </div>
+          `;
+
+          const mHtml = methods.map(m => `
+            <button type="button" class="option-card ${state.s3Method === m.id ? 'selected' : ''}" data-m="${m.id}">
+              <span class="opt-icon">🚩</span>
+              <span>${m.text}</span>
+            </button>
+          `).join('');
+
+          const rHtml = state.s3Method ? `
+            <div style="font-weight:800;color:var(--royal);margin:12px 0 8px;">الخطوة الثانية: لماذا تصلح هذه الطريقة لهذا الموقف؟</div>
+            <div class="options-grid">
+              ${reasons.map(r => `
+                <button type="button" class="option-card ${state.s3Reason === r.id ? 'selected' : ''}" data-r="${r.id}">
+                  <span class="opt-icon">💡</span>
+                  <span>${r.text}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : '';
+
+          stageBody.innerHTML = `
+            ${sceneSvg}
+            <div style="font-weight:800;color:var(--royal);margin-bottom:8px;">الخطوة الأولى: اختر طريقة الاتصال المناسبة:</div>
+            <div class="options-grid">${mHtml}</div>
+            ${rHtml}
+          `;
+
+          stageBody.querySelectorAll('[data-m]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClick();
+              state.s3Method = btn.dataset.m;
+              clearFeedback();
+              drawS3();
+            });
+          });
+
+          stageBody.querySelectorAll('[data-r]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClick();
+              state.s3Reason = btn.dataset.r;
+              clearFeedback();
+              drawS3();
+            });
+          });
+
+          stageActions.innerHTML = '';
+          const checkBtn = document.createElement('button');
+          checkBtn.className = 'btn-secondary';
+          checkBtn.type = 'button';
+          checkBtn.textContent = 'تأكيد الإجابة ✓';
+          checkBtn.disabled = !(state.s3Method && state.s3Reason);
+          checkBtn.addEventListener('click', () => {
+            if (state.s3Method === 'semaphore' && state.s3Reason === 'visual') {
+              setGuideMood('happy', encouragements[2]);
+              showFeedback(true, '✅ <strong>أحسنت!</strong> استخدام إشارات مرئية متفق عليها مثل <strong>لغة السيمافور</strong> هو الحل الأنسب؛ لأنها تساعد على التخاطب عن بُعد بالرؤية عندما لا يصل الصوت.');
+              completeCurrentStage(3);
+            } else {
+              playError();
+              setGuideMood('oops', 'تذكّر: الشخصان لا يستطيعان سماع الصوت بسبب المسافة، لكنهما يستطيعان الرؤية!');
+              showFeedback(false, '💡 <strong>حاول مرة أخرى!</strong> عندما لا يصل الصوت بسبب المسافة، نستخدم إشارات مرئية متفق عليها مثل لغة السيمافور لأنها تساعد على التخاطب عن بُعد.');
+            }
+          });
+          stageActions.appendChild(checkBtn);
+        }
+
+        drawS3();
+      }
+
+      // ==========================================================
+      // STAGE 4: اكتشف الخطأ 🔍
+      // ==========================================================
+      function renderStage4() {
+        stageBadge.textContent = 'المحطة الرابعة • 10 نقاط';
+        stageTitle.textContent = 'اكتشف الخطأ 🔍';
+        questionBox.textContent = 'هل كلام الطالب صحيح؟ اختر الإجابة الصحيحة لاكتشاف تصحيح العبارة:';
+        setGuideMood('normal', 'اقرأ عبارة الطالب جيداً داخل البطاقة، ثم حدد هل هي صحيحة أم غير صحيحة!');
+
+        function drawS4() {
+          stageBody.innerHTML = `
+            <div class="statement-card">
+              <div class="qmark-badge">؟</div>
+              <div>
+                <div style="font-size:0.88rem;color:var(--text-muted);font-weight:700;margin-bottom:4px;">قال طالب:</div>
+                <div class="statement-text">«لغة السيمافور تعتمد على لون العلم فقط، ولا يتغير معنى الإشارة بتغير وضع العلم».</div>
+              </div>
+            </div>
+            <div class="options-grid">
+              <button type="button" class="option-card ${state.s4Choice === 'true' ? 'selected' : ''}" data-s4="true">
+                <span class="opt-icon">✓</span>
+                <span>العبارة صحيحة.</span>
+              </button>
+              <button type="button" class="option-card ${state.s4Choice === 'false' ? 'selected' : ''}" data-s4="false">
+                <span class="opt-icon">✗</span>
+                <span>العبارة غير صحيحة.</span>
+              </button>
+            </div>
+          `;
+
+          stageBody.querySelectorAll('[data-s4]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClick();
+              state.s4Choice = btn.dataset.s4;
+              clearFeedback();
+              drawS4();
+            });
+          });
+
+          stageActions.innerHTML = '';
+          const checkBtn = document.createElement('button');
+          checkBtn.className = 'btn-secondary';
+          checkBtn.type = 'button';
+          checkBtn.textContent = 'تحقق من الإجابة ✓';
+          checkBtn.disabled = !state.s4Choice;
+          checkBtn.addEventListener('click', () => {
+            if (state.s4Choice === 'false') {
+              setGuideMood('happy', encouragements[3]);
+              showFeedback(true, '✅ <strong>أحسنت!</strong> <strong>العبارة غير صحيحة</strong>؛ فالتصحيح هو: <strong>اختلاف أوضاع الأعلام يعبّر عن حروف أو أرقام مختلفة</strong>، وليس لون العلم فقط.');
+              completeCurrentStage(4);
+            } else {
+              playError();
+              setGuideMood('oops', 'فكّر كيف يرسل الشخص الحروف المختلفة في لغة السيمافور: هل يغيّر لون العلم أم يغيّر اتجاه ووضع ذراعيه؟');
+              showFeedback(false, '💡 <strong>حاول مرة أخرى!</strong> في لغة السيمافور، نستخدم العلمين نفسهما، ولكن بتحريك الذراعين في أوضاع وزوايا مختلفة لنعبّر عن حروف أو أرقام مختلفة.');
+            }
+          });
+          stageActions.appendChild(checkBtn);
+        }
+
+        drawS4();
+      }
+
+      // ==========================================================
+      // STAGE 5: خبير قواعد السيمافور 🚩
+      // ==========================================================
+      function renderStage5() {
+        stageBadge.textContent = 'المحطة الخامسة • 10 نقاط';
+        stageTitle.textContent = 'خبير قواعد السيمافور 🚩';
+        questionBox.textContent = 'كتب طالب في دفتره: «عند استخدام السيمافور، لا يحتاج المرسل إلى العودة لوضع البداية بين الكلمات». اكتشف الخطأ واختر القاعدة الصحيحة:';
+        setGuideMood('normal', 'لاحظ الرسم التوضيحي لوضع البداية، ثم اختر البطاقة التي تصحح القاعدة بشكل سليم!');
+
+        const cards = [
+          { id: 'c1', text: 'يعود المرسل إلى وضع البداية بعد الانتهاء من كل كلمة.' },
+          { id: 'c2', text: 'يرفع المرسل العلمين للأعلى فقط عند انتهاء الرسالة كلها.' },
+          { id: 'c3', text: 'يبدّل المرسل ألوان الأعلام بعد كل حرف يرسله.' }
+        ];
+
+        function drawS5() {
+          stageBody.innerHTML = `
+            <div class="scene-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;">
+              <svg viewBox="0 0 140 130" width="120" height="110" aria-label="رسم توضيحي لوضع البداية في السيمافور">
+                <circle cx="70" cy="24" r="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+                <rect x="56" y="38" width="28" height="44" rx="8" fill="#2563eb"/>
+                <line x1="56" y1="45" x2="42" y2="90" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+                <line x1="84" y1="45" x2="98" y2="90" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+                <polygon points="42,90 28,104 42,108" fill="#facc15" stroke="#ea580c" stroke-width="1.5"/>
+                <polygon points="98,90 112,104 98,108" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+                <text x="70" y="124" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="bold">وضع البداية (الراحة)</text>
+              </svg>
+              <div style="max-width:440px;text-align:right;font-weight:800;color:#9a3412;background:#fff7ed;padding:12px 16px;border-radius:12px;border:2px solid #fdba74;">
+                📓 ما كتبه الطالب: «عند استخدام السيمافور، لا يحتاج المرسل إلى العودة لوضع البداية بين الكلمات».
+              </div>
+            </div>
+            <div class="options-grid">
+              ${cards.map((c, idx) => `
+                <button type="button" class="option-card ${state.s5Choice === c.id ? 'selected' : ''}" data-s5="${c.id}">
+                  <span class="opt-icon">${idx + 1}</span>
+                  <span>${c.text}</span>
+                </button>
+              `).join('')}
+            </div>
+          `;
+
+          stageBody.querySelectorAll('[data-s5]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClick();
+              state.s5Choice = btn.dataset.s5;
+              clearFeedback();
+              drawS5();
+            });
+          });
+
+          stageActions.innerHTML = '';
+          const checkBtn = document.createElement('button');
+          checkBtn.className = 'btn-secondary';
+          checkBtn.type = 'button';
+          checkBtn.textContent = 'تأكيد القاعدة الصحيحة ✓';
+          checkBtn.disabled = !state.s5Choice;
+          checkBtn.addEventListener('click', () => {
+            if (state.s5Choice === 'c1') {
+              setGuideMood('happy', encouragements[0]);
+              showFeedback(true, '✅ <strong>أحسنت يا خبير السيمافور!</strong> القاعدة الصحيحة هي: <strong>يعود المرسل إلى وضع البداية بعد الانتهاء من كل كلمة</strong> حتى يفصل بين الكلمات بوضوح.');
+              completeCurrentStage(5);
+            } else {
+              playError();
+              setGuideMood('oops', 'تخيّل أنك تقرأ رسالة دون مسافات بين الكلمات! كيف يعرف المستقبل أن الكلمة قد انتهت؟');
+              showFeedback(false, '💡 <strong>حاول مرة أخرى!</strong> لكي يفهم المستقبل متى تنتهي الكلمة وتبدأ الكلمة التالية، يجب أن يعود المرسل إلى وضع البداية بعد الانتهاء من كل كلمة.');
+            }
+          });
+          stageActions.appendChild(checkBtn);
+        }
+
+        drawS5();
+      }
+
+      // ==========================================================
+      // STAGE 6: مستقبل الاتصال 🌐
+      // ==========================================================
+      function renderStage6() {
+        stageBadge.textContent = 'المحطة السادسة • 10 نقاط';
+        stageTitle.textContent = 'مستقبل الاتصال 🌐';
+        questionBox.textContent = 'كيف أسهمت شبكة الإنترنت والهواتف الذكية في تطور تكنولوجيا الاتصال؟ اختر أثرين صحيحين:';
+        setGuideMood('normal', 'المحطة الأخيرة لإنقاذ الرسالة! اختر بطاقتين صحيحتين توضحان أثر الإنترنت والهواتف الذكية.');
+
+        const impacts = [
+          { id: 'fast', text: 'ساعدت على سرعة تبادل المعلومات.', correct: true },
+          { id: 'places', text: 'أتاحت المعلومات في أماكن كثيرة.', correct: true },
+          { id: 'stop', text: 'منعت الناس من التواصل عن بُعد.', correct: false },
+          { id: 'slow', text: 'جعلت إرسال الرسائل أبطأ من السابق.', correct: false }
+        ];
+
+        function drawS6() {
+          stageBody.innerHTML = `
+            <div class="scene-box">
+              <svg viewBox="0 0 380 120" width="100%" style="max-width:400px;" aria-label="الإنترنت والهاتف الذكي">
+                <!-- Globe -->
+                <circle cx="110" cy="60" r="38" fill="#06b6d4" stroke="#1e3a8a" stroke-width="3"/>
+                <ellipse cx="110" cy="60" rx="18" ry="38" fill="none" stroke="#cffafe" stroke-width="2"/>
+                <line x1="72" y1="60" x2="148" y2="60" stroke="#cffafe" stroke-width="2"/>
+                <!-- Connection Wave -->
+                <path d="M160 60 Q190 40 220 60" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-dasharray="6 4"/>
+                <circle cx="190" cy="50" r="6" fill="#facc15"/>
+                <!-- Smartphone -->
+                <rect x="235" y="18" width="52" height="86" rx="10" fill="#1e293b" stroke="#2563eb" stroke-width="3"/>
+                <rect x="241" y="27" width="40" height="62" rx="4" fill="#eff6ff"/>
+                <circle cx="261" cy="58" r="10" fill="#10b981"/>
+                <polyline points="256,58 260,62 267,54" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div style="font-weight:800;color:var(--purple);margin-bottom:8px;">تم اختيار: ${state.s6Choices.length} من 2</div>
+            <div class="options-grid">
+              ${impacts.map(imp => {
+                const isSel = state.s6Choices.includes(imp.id);
+                return `
+                  <button type="button" class="option-card ${isSel ? 'selected' : ''}" data-s6="${imp.id}">
+                    <span class="opt-icon">${isSel ? '✓' : '🌐'}</span>
+                    <span>${imp.text}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+          stageBody.querySelectorAll('[data-s6]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClick();
+              const id = btn.dataset.s6;
+              if (state.s6Choices.includes(id)) {
+                state.s6Choices = state.s6Choices.filter(x => x !== id);
+              } else if (state.s6Choices.length < 2) {
+                state.s6Choices.push(id);
+              } else {
+                state.s6Choices.shift();
+                state.s6Choices.push(id);
+              }
+              clearFeedback();
+              drawS6();
+            });
+          });
+
+          stageActions.innerHTML = '';
+          const checkBtn = document.createElement('button');
+          checkBtn.className = 'btn-secondary';
+          checkBtn.type = 'button';
+          checkBtn.textContent = 'تأكيد الأثرين ✓';
+          checkBtn.disabled = state.s6Choices.length !== 2;
+          checkBtn.addEventListener('click', () => {
+            const ok = state.s6Choices.includes('fast') && state.s6Choices.includes('places');
+            if (ok) {
+              setGuideMood('happy', 'مدهش! لقد أنقذت الرسالة وأكملت جميع المحطات الست بنجاح!');
+              showFeedback(true, '✅ <strong>أحسنت!</strong> أسهمت شبكة الإنترنت والهواتف الذكية في <strong>سرعة تبادل المعلومات</strong> و<strong>إتاحة المعلومات في أماكن كثيرة</strong>.');
+              completeCurrentStage(6);
+            } else {
+              playError();
+              setGuideMood('oops', 'فكّر في الفوائد الإيجابية للإنترنت والهواتف الذكية: هل تسرّع تبادل المعلومات وتتيحها في أماكن كثيرة؟');
+              showFeedback(false, '💡 <strong>حاول مرة أخرى!</strong> الإنترنت والهواتف الذكية جعلت الاتصال أسرع وأسهل، فهما ساعدا على سرعة تبادل المعلومات وإتاحتها في أماكن كثيرة.');
+            }
+          });
+          stageActions.appendChild(checkBtn);
+        }
+
+        drawS6();
+      }
+
+      // --- Start & Restart & Sound ---
+      document.getElementById('startBtn').addEventListener('click', () => {
+        playClick();
+        goToStage(1);
+      });
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        playClick();
+        state.currentStage = 0;
+        state.score = 0;
+        state.completedStages = [false, false, false, false, false, false];
+        state.badges = [];
+        state.s1Slots = [null, null, null, null];
+        state.s1SelectedItem = null;
+        state.s2Answers = {};
+        state.s2ActiveChip = null;
+        state.s3Method = null;
+        state.s3Reason = null;
+        state.s4Choice = null;
+        state.s5Choice = null;
+        state.s6Choices = [];
+
+        victoryScreen.classList.add('hidden');
+        stageScreen.classList.add('hidden');
+        hudBar.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? '🔊 الصوت: يعمل' : '🔇 الصوت: صامت';
+        if (soundEnabled) playClick();
+      });
+    })();
+  </script>
+</body>
+</html>

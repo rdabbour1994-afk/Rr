@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهمة إنقاذ الرسالة - الصف الخامس الأساسي</title>
+<style>
+  :root {
+    --bg-sky: #e0f2fe;
+    --bg-sand: #fef3c7;
+    --card-bg: #ffffff;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --part1-color: #d97706;
+    --part1-bg: #fffbeb;
+    --part2-color: #dc2626;
+    --part2-bg: #fef2f2;
+    --p1-color: #059669;
+    --p2-color: #2563eb;
+    --p3-color: #7c3aed;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --radius: 22px;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(155deg, #e0f2fe 0%, #f0fdf4 50%, #fef3c7 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.7;
+    padding-bottom: 44px;
+    overflow-x: hidden;
+  }
+
+  /* الشريط العلوي */
+  .top-bar {
+    background: linear-gradient(120deg, #0369a1 0%, #0284c7 60%, #b45309 100%);
+    color: #fff;
+    padding: 14px 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .top-bar-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 1.2rem;
+  }
+
+  .stats-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeSlide 0.35s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* الشخصية المرشدة */
+  .guide-card {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    border: 2px solid #bae6fd;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .guide-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #0369a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    flex-shrink: 0;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+  }
+
+  .guide-body h3 {
+    color: var(--primary-dark);
+    font-size: 1.12rem;
+    margin-bottom: 3px;
+  }
+
+  .guide-body p {
+    font-size: 1.08rem;
+    color: var(--text-main);
+  }
+
+  /* المشهد البصري التفاعلي للوادي والمرسل والمستقبل */
+  .valley-scene-box {
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #bbf7d0 59%, #86efac 100%);
+    border-radius: 24px;
+    padding: 18px 16px;
+    border: 3px solid #7dd3fc;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scene-svg {
+    width: 100%;
+    max-height: 215px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* خريطة المغامرة الرئيسية */
+  .hero-box {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e0f2fe;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .lesson-tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: 1.95rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  /* تقسيم الدرس الواضح إلى جزأين */
+  .two-parts-banner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    max-width: 820px;
+    margin: 16px auto 6px;
+  }
+
+  .part-pill-card {
+    border-radius: 18px;
+    padding: 14px 16px;
+    text-align: center;
+    font-weight: 800;
+  }
+
+  .part-pill-card.part1 {
+    background: var(--part1-bg);
+    border: 2px solid #f59e0b;
+    color: #92400e;
+  }
+
+  .part-pill-card.part2 {
+    background: var(--part2-bg);
+    border: 2px solid #ef4444;
+    color: #991b1b;
+  }
+
+  /* المسارات المتمايزة الثلاثة */
+  .tracks-title {
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 20px;
+  }
+
+  .track-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: var(--shadow);
+    border: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.25s;
+  }
+
+  .track-card:hover { transform: translateY(-6px); }
+  .track-card.t1 { border-color: #6ee7b7; background: linear-gradient(180deg, #fff 0%, #ecfdf5 100%); }
+  .track-card.t2 { border-color: #93c5fd; background: linear-gradient(180deg, #fff 0%, #eff6ff 100%); }
+  .track-card.t3 { border-color: #c4b5fd; background: linear-gradient(180deg, #fff 0%, #f5f3ff 100%); }
+
+  .track-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.7rem;
+  }
+
+  .t1 .track-icon { background: #d1fae5; }
+  .t2 .track-icon { background: #dbeafe; }
+  .t3 .track-icon { background: #ede9fe; }
+
+  .track-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .track-name {
+    font-size: 1.42rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .t1 .track-name { color: #065f46; }
+  .t2 .track-name { color: #1e40af; }
+  .t3 .track-name { color: #5b21b6; }
+
+  .track-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  /* الأزرار */
+  .btn {
+    border: none;
+    border-radius: 15px;
+    padding: 13px 22px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+
+  .btn:hover:not(:disabled) { opacity: 0.92; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-t1 { background: #059669; color: #fff; }
+  .btn-t2 { background: #2563eb; color: #fff; }
+  .btn-t3 { background: #7c3aed; color: #fff; }
+  .btn-primary { background: #0284c7; color: #fff; }
+  .btn-amber { background: #d97706; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+  .btn-outline { background: #f1f5f9; color: var(--text-main); border: 2px solid #cbd5e1; }
+
+  /* رأس المحطة وشريط التقدم والجزأين */
+  .mission-header {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .part-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .part-tab {
+    padding: 7px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.96rem;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .part-tab.active-part1 {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  .part-tab.active-part2 {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 210px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 0.98rem;
+    margin-bottom: 5px;
+  }
+
+  .progress-bar {
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* بطاقة المحطة */
+  .station-box {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e2e8f0;
+  }
+
+  .station-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .part-badge {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.96rem;
+  }
+
+  .part-badge.p1-style { background: #fef3c7; color: #92400e; }
+  .part-badge.p2-style { background: #fee2e2; color: #991b1b; }
+
+  .story-banner {
+    background: #f8fafc;
+    border-right: 5px solid #0284c7;
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+
+  .hint-banner {
+    background: #fefce8;
+    border: 2px dashed #facc15;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    color: #854d0e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .question-title {
+    font-size: 1.26rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  /* بطاقة تعريف السيمافور التوضيحية (أعلام حمراء وصفراء مرسومة بوضوح دون رموز غير موثقة) */
+  .semaphore-intro-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%);
+    border: 2px solid #fca5a5;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .flag-visual-wrap {
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px;
+    border: 2px solid #fecaca;
+    text-align: center;
+  }
+
+  /* خيارات متعددة وصح/خطأ */
+  .choices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .choice-btn {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 15px 18px;
+    text-align: right;
+    font-size: 1.12rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    border-color: #0284c7;
+    background: #f0f9ff;
+  }
+
+  .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+  .choice-btn.wrong { background: var(--error-bg); border-color: var(--error); color: #7f1d1d; }
+
+  .tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .tf-btn {
+    background: #f8fafc;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 18px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .tf-btn:hover:not(:disabled) { border-color: #0284c7; background: #f0f9ff; }
+  .tf-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+  .tf-btn.wrong { background: var(--error-bg); border-color: var(--error); color: #7f1d1d; }
+
+  /* السحب والإفلات / التصنيف */
+  .pool-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f1f5f9;
+    border: 2px dashed #94a3b8;
+    border-radius: 16px;
+    padding: 15px;
+    min-height: 76px;
+    margin-bottom: 16px;
+  }
+
+  .chip-card {
+    background: #ffffff;
+    border: 2px solid #0284c7;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: grab;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .chip-card.selected {
+    background: #fef08a;
+    border-color: #ca8a04;
+    transform: scale(1.04);
+  }
+
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .drop-bucket {
+    background: #f8fafc;
+    border: 3px dashed #94a3b8;
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 150px;
+  }
+
+  .drop-bucket.drag-over {
+    background: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+  .bucket-title {
+    text-align: center;
+    font-weight: 900;
+    font-size: 1.12rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .bucket-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* التوصيل / المطابقة */
+  .match-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .match-item-row {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .match-label {
+    font-size: 1.1rem;
+    font-weight: 800;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .match-dropdown {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid #0284c7;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    background: #ffffff;
+    min-width: 220px;
+  }
+
+  /* الترتيب */
+  .order-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .order-card {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.08rem;
+    font-weight: 800;
+  }
+
+  .order-controls {
+    display: flex;
+    gap: 6px;
+  }
+
+  .step-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    background: #e2e8f0;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .step-arrow:hover:not(:disabled) { background: #cbd5e1; }
+
+  /* التغذية الراجعة */
+  .feedback-area {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: none;
+  }
+
+  .feedback-area.show { display: block; animation: fadeSlide 0.25s ease; }
+  .feedback-area.success { background: var(--success-bg); border: 2px solid #4ade80; color: #14532d; }
+  .feedback-area.hint { background: var(--warning-bg); border: 2px solid #fbbf24; color: #78350f; }
+
+  .station-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  /* الشاشة الختامية */
+  .victory-card {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 3px solid #bae6fd;
+  }
+
+  .trophy-bounce {
+    font-size: 4.5rem;
+    display: inline-block;
+    animation: bounceUp 1.2s infinite alternate;
+    margin-bottom: 10px;
+  }
+
+  @keyframes bounceUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+  }
+
+  .stars-row {
+    font-size: 2.2rem;
+    margin: 12px 0;
+    letter-spacing: 4px;
+  }
+
+  /* احتفال النجوم */
+  .confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .confetti-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: dropDot 1.4s ease-out forwards;
+  }
+
+  @keyframes dropDot {
+    0% { transform: translateY(-20px) scale(1); opacity: 1; }
+    100% { transform: translateY(85vh) scale(0.4); opacity: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-title { font-size: 1.5rem; }
+    .two-parts-banner { grid-template-columns: 1fr; }
+    .guide-card { flex-direction: column; text-align: center; }
+    .tf-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand">
+      <span>🚩</span>
+      <span>مهمة إنقاذ الرسالة</span>
+    </div>
+    <div class="stats-pill">
+      <span>⭐ النجوم: <strong id="totalStarsLabel">0</strong></span>
+      <span>|</span>
+      <span>الصف الخامس الأساسي</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- الشخصية المرشدة الدائمة -->
+  <div class="guide-card">
+    <div class="guide-avatar" id="guideEmoji">🧭</div>
+    <div class="guide-body">
+      <h3>المرشد «رَاشِد» يرافقك في المهمة:</h3>
+      <p id="guideText">أهلاً بك يا بطل الصف الخامس! لدينا رسالة مهمة يجب إيصالها عبر وادٍ واسع. سنخوض مغامرتنا على مرحلتين: (أولاً: ما قبل السيمافور) ثم (ثانيًا: اكتشاف السيمافور). اختر مسارك لتبدأ!</p>
+    </div>
+  </div>
+
+  <!-- الشاشة ١: خريطة المغامرة والمسارات الثلاثة -->
+  <section class="screen active" id="screen-home">
+    <div class="hero-box">
+      <div class="lesson-tag">الوحدة الثالثة: تكنولوجيا الاتصال • الدرس الثالث: الاتصال عبر المسافات</div>
+      <h1 class="hero-title">مهمة إنقاذ الرسالة</h1>
+
+      <!-- مشهد بصري يوضح المسافة والتضاريس بين المرسل والمستقبل -->
+      <div class="valley-scene-box">
+        <svg class="scene-svg" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" aria-label="مشهد وادٍ يفصل بين المرسل والمستقبل">
+          <!-- شمس وسحب -->
+          <circle cx="710" cy="42" r="24" fill="#facc15"/>
+          <ellipse cx="180" cy="40" rx="42" ry="16" fill="#ffffff" opacity="0.9"/>
+          <ellipse cx="210" cy="36" rx="30" ry="14" fill="#ffffff" opacity="0.9"/>
+          <!-- الجبل الأيمن (المرسل) -->
+          <polygon points="560,210 660,75 800,75 800,210" fill="#a16207"/>
+          <polygon points="660,75 800,75 800,92 648,92" fill="#22c55e"/>
+          <!-- الجبل الأيسر (المستقبل) -->
+          <polygon points="0,210 0,75 150,75 250,210" fill="#a16207"/>
+          <polygon points="0,75 150,75 162,92 0,92" fill="#22c55e"/>
+          <!-- الوادي العميق في المنتصف -->
+          <polygon points="240,210 340,145 470,145 570,210" fill="#78350f"/>
+          <ellipse cx="405" cy="195" rx="95" ry="12" fill="#0284c7"/>
+          <!-- خط المسافة البصرية -->
+          <line x1="210" y1="62" x2="600" y2="62" stroke="#dc2626" stroke-width="3" stroke-dasharray="10,8"/>
+          <rect x="330" y="42" width="150" height="32" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+          <text x="405" y="63" text-anchor="middle" font-size="15" font-weight="bold" fill="#991b1b">مسافة كبيرة ووادٍ عميق</text>
+          <!-- المرسل مع علمين أحمر وأصفر -->
+          <circle cx="670" cy="45" r="11" fill="#1e293b"/>
+          <rect x="662" y="57" width="16" height="22" rx="4" fill="#0284c7"/>
+          <line x1="655" y1="62" x2="635" y2="34" stroke="#78350f" stroke-width="3"/>
+          <polygon points="635,34 612,34 635,52" fill="#ef4444"/>
+          <polygon points="612,34 612,52 635,52" fill="#facc15"/>
+          <text x="670" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">المرسل</text>
+          <!-- المستقبل -->
+          <circle cx="130" cy="45" r="11" fill="#1e293b"/>
+          <rect x="122" y="57" width="16" height="22" rx="4" fill="#059669"/>
+          <line x1="145" y1="62" x2="165" y2="34" stroke="#78350f" stroke-width="3"/>
+          <polygon points="165,34 188,34 165,52" fill="#ef4444"/>
+          <polygon points="188,34 188,52 165,52" fill="#facc15"/>
+          <text x="130" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">المستقبل</text>
+        </svg>
+      </div>
+
+      <!-- تقسيم الدرس إلى جزأين مستقلين -->
+      <div class="two-parts-banner">
+        <div class="part-pill-card part1">
+          <div style="font-size:1.5rem;">🏔️ الجزء الأول</div>
+          <div>ما قبل السيمافور</div>
+          <div style="font-size:0.94rem; font-weight:600;">مشكلة المسافات وعناصر الاتصال</div>
+        </div>
+        <div style="font-size:1.8rem; font-weight:900; color:#0284c7;">⬅️</div>
+        <div class="part-pill-card part2">
+          <div style="font-size:1.5rem;">🚩 الجزء الثاني</div>
+          <div>اكتشاف السيمافور</div>
+          <div style="font-size:0.94rem; font-weight:600;">سر الأعلام ومدرسة القواعد</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="tracks-title">🗺️ خريطة المغامرة: اختر مسارك للبدء</h2>
+
+    <div class="tracks-grid">
+      <!-- المسار الأول -->
+      <div class="track-card t1">
+        <div>
+          <div class="track-icon">🔍</div>
+          <div class="track-badge" style="background:#d1fae5; color:#065f46;" id="badge-t1">جزآن • ٨ محطات</div>
+          <h3 class="track-name">المسار الأول: أكتشف الرسالة</h3>
+          <p class="track-desc">
+            رحلة مصورة بخطوات صغيرة وتلميحات مساعدة لفهم الاتصال عبر المسافات وتعلم قواعد السيمافور.
+          </p>
+        </div>
+        <button class="btn btn-t1" onclick="startTrack(1)">ابدأ المسار الأول ⬅️</button>
+      </div>
+
+      <!-- المسار الثاني -->
+      <div class="track-card t2">
+        <div>
+          <div class="track-icon">🧩</div>
+          <div class="track-badge" style="background:#dbeafe; color:#1e40af;" id="badge-t2">جزآن • ٨ محطات</div>
+          <h3 class="track-name">المسار الثاني: أحلل الرسالة</h3>
+          <p class="track-desc">
+            تحليل مواقف الاتصال، وتحديد العناصر الأربعة، وترتيب خطوات قواعد السيمافور واكتشاف الأخطاء.
+          </p>
+        </div>
+        <button class="btn btn-t2" onclick="startTrack(2)">ابدأ المسار الثاني ⬅️</button>
+      </div>
+
+      <!-- المسار الثالث -->
+      <div class="track-card t3">
+        <div>
+          <div class="track-icon">🚀</div>
+          <div class="track-badge" style="background:#ede9fe; color:#5b21b6;" id="badge-t3">جزآن • ٨ تحديات</div>
+          <h3 class="track-name">المسار الثالث: أنقذ الرسالة</h3>
+          <p class="track-desc">
+            تحديات مركبة تجمع أكثر من قاعدة في السيمافور، مع معالجة الحروف المكررة والأعداد المركبة.
+          </p>
+        </div>
+        <button class="btn btn-t3" onclick="startTrack(3)">ابدأ المسار الثالث ⬅️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- الشاشة ٢: مساحة تنفيذ المهمة بجزأيها -->
+  <section class="screen" id="screen-play">
+    <div class="mission-header">
+      <button class="btn btn-outline" onclick="goMap()">🗺️ الخريطة</button>
+
+      <div class="part-tabs">
+        <button class="part-tab" id="tabPart1" onclick="jumpToPart(1)">🏔️ الجزء الأول: ما قبل السيمافور</button>
+        <button class="part-tab" id="tabPart2" onclick="jumpToPart(2)">🚩 الجزء الثاني: اكتشاف السيمافور</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="trackTitleLabel">المسار</span>
+          <span id="stepCounterLabel">محطة 1 من 8</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="station-box" id="stationContainer"></div>
+  </section>
+
+  <!-- الشاشة ٣: شاشة الانتقال بين الجزء الأول والجزء الثاني -->
+  <section class="screen" id="screen-bridge">
+    <div class="victory-card" style="border-color:#fca5a5;">
+      <div style="font-size:4rem; margin-bottom:8px;">🚩</div>
+      <h2 style="font-size:1.8rem; color:#991b1b; margin-bottom:10px;">أتممت الجزء الأول: ما قبل السيمافور!</h2>
+      <p style="font-size:1.15rem; color:var(--text-muted); max-width:650px; margin:0 auto 18px;">
+        لقد اكتشفت لماذا يصعب استخدام الصوت عبر المسافات البعيدة والتضاريس، وتعرّفت إلى عناصر الاتصال الأربعة (المرسل، الرسالة، وسيلة الاتصال، المستقبل). الآن ننتقل إلى المحطة الجديدة: <strong>«سر الأعلام – اكتشاف السيمافور»</strong>!
+      </p>
+      <button class="btn btn-red" onclick="enterPart2()">انطلق إلى الجزء الثاني: اكتشاف السيمافور ⬅️</button>
+    </div>
+  </section>
+
+  <!-- الشاشة ٤: الشاشة الختامية -->
+  <section class="screen" id="screen-victory">
+    <div class="victory-card">
+      <div class="trophy-bounce">🏆</div>
+      <h2 style="font-size:1.85rem; color:#0369a1; margin-bottom:8px;" id="victoryHeading">تم إنقاذ الرسالة بنجاح!</h2>
+      <p style="font-size:1.15rem; color:var(--text-muted); max-width:650px; margin:0 auto;" id="victoryMessage"></p>
+      <div class="stars-row" id="victoryStars">⭐⭐⭐⭐⭐⭐⭐⭐</div>
+      <p style="font-size:1.15rem; font-weight:800; margin-bottom:22px;" id="victoryStats"></p>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <button class="btn btn-primary" onclick="restartTrack()">🔄 إعادة هذا المسار</button>
+        <button class="btn btn-outline" onclick="goMap()">🗺️ استكشاف مسار آخر</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // رسم توضيحي لعلم السيمافور الأحمر والأصفر المثبت على عمود (دون نسب أي رموز حروف غير موثقة)
+  const semaphoreFlagIllustration = `
+    <div class="semaphore-intro-card">
+      <div class="flag-visual-wrap">
+        <svg width="115" height="105" viewBox="0 0 115 105" xmlns="http://www.w3.org/2000/svg" aria-label="علم سيمافور باللونين الأحمر والأصفر">
+          <!-- عمود العلم -->
+          <rect x="20" y="10" width="6" height="88" rx="3" fill="#78350f"/>
+          <!-- العلم المربع مقسوم قطريًا إلى أحمر وأصفر -->
+          <polygon points="26,14 96,14 26,74" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+          <polygon points="96,14 96,74 26,74" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+        </svg>
+        <div style="font-size:0.88rem; font-weight:800; color:#991b1b;">علم السيمافور (أحمر وأصفر)</div>
+      </div>
+      <div style="flex:1; min-width:220px;">
+        <h4 style="color:#991b1b; font-size:1.15rem; margin-bottom:4px;">🚩 محطة سر الأعلام – لغة السيمافور:</h4>
+        <p style="font-size:1.05rem; color:#1e293b;">
+          <strong>السيمافور:</strong> وسيلة للتخاطب عن بُعد باستخدام أعلام صغيرة من النسيج بلونين <strong>أحمر وأصفر</strong> مثبتة على عمود، وتعبّر أوضاع الأعلام عن حروف أو أرقام متفق عليها.
+        </p>
+      </div>
+    </div>
+  `;
+
+  // البيانات التعليمية لكل مسار مقسمة بوضوح إلى جزأين:
+  // Part 1: محطات (0..3) ما قبل السيمافور
+  // Part 2: محطات (4..7) اكتشاف السيمافور + مدرسة القواعد + لعبة السيمافور
+  const tracksData = {
+    1: {
+      title: "المسار الأول: أكتشف الرسالة 🔍",
+      color: "#059669",
+      intro: "مرحبًا بك في المسار الأول! سنمشي خطوة بخطوة مع الصور والتلميحات لنحل مشكلة إيصال الرسالة عبر الوادي.",
+      stations: [
+        // الجزء الأول: ما قبل السيمافور
+        {
+          part: 1,
+          type: "mcq",
+          goal: "اكتشاف مشكلة الاتصال عبر المسافات والتضاريس.",
+          story: "موقف قصصي: يقف «سامي» على قمة جبل، ويقف صديقه «طارق» على قمة جبل آخر، ويفصل بينهما وادٍ عميق ومسافة بعيدة، وهناك رسالة مهمة يجب إيصالها بسرعة.",
+          hint: "تلميح بصري: انظر إلى المسافة الكبيرة والوادي بين الجبلين؛ هل يصل صوت الإنسان العادي عبر هذه المسافة؟",
+          question: "المحطة ١: ما المشكلة التي تمنع سامي من مناداة طارق بصوته مباشرة؟",
+          options: [
+            { emoji: "🏔️", label: "المسافة الكبيرة والوادي (التضاريس) تمنع وصول الصوت بوضوح", correct: true },
+            { emoji: "📒", label: "لأن سامي لا يملك دفترًا للرسم", correct: false },
+            { emoji: "👟", label: "لأن حذاء طارق لونه أزرق", correct: false }
+          ],
+          correctFeedback: "رائع! المسافات البعيدة والتضاريس كالوديان والعوامل الجوية تعيق وصول صوت الإنسان بوضوح.",
+          wrongHint: "تأمّل الموقف: بينهما مسافة كبيرة ووادٍ عميق، وصوت الإنسان ضعيف ولا يصل للمسافات البعيدة."
+        },
+        {
+          part: 1,
+          type: "mcq",
+          goal: "إدراك أهمية حاسة البصر في المناطق المفتوحة.",
+          hint: "تلميح: عندما يعجز الصوت عن الوصول لمسافة بعيدة في منطقة مفتوحة، نستخدم إشارات كبيرة نراها بالعين.",
+          question: "المحطة ٢: أي حاسة تساعد المستقبل على مشاهدة الإشارات الكبيرة في المناطق المفتوحة من مسافة بعيدة؟",
+          options: [
+            { emoji: "👁️", label: "حاسة البصر", correct: true },
+            { emoji: "👅", label: "حاسة التذوق", correct: false },
+            { emoji: "👃", label: "حاسة الشم", correct: false }
+          ],
+          correctFeedback: "إجابة صحيحة! استخدام حاسة البصر لمشاهدة الإشارات الكبيرة في المناطق المفتوحة يتيح التواصل لمسافات أبعد من الصوت.",
+          wrongHint: "فكّر: كيف يشاهد المستقبل الإشارات أو الأعلام من بعيد؟ بأي حاسة؟"
+        },
+        {
+          part: 1,
+          type: "classify",
+          goal: "تصنيف العوامل التي تعيق الاتصال عبر المسافات.",
+          hint: "تلميح: هناك عوامل طبيعية وجغرافية تعيق الصوت والرؤية عبر المسافات البعيدة.",
+          question: "المحطة ٣: صنّف العبارات الآتية إلى (عوامل تعيق الاتصال عبر المسافات) و(عوامل تساعد على وضوح الاتصال):",
+          items: [
+            { id: "a1", text: "🌫️ الضباب والأمطار (العوامل الجوية)", bucket: "block" },
+            { id: "a2", text: "⛰️ الجبال والوديان (التضاريس)", bucket: "block" },
+            { id: "a3", text: "☀️ منطقة مفتوحة ورؤية واضحة", bucket: "help" },
+            { id: "a4", text: "🚩 استخدام إشارات كبيرة وواضحة الألوان", bucket: "help" }
+          ],
+          buckets: [
+            { key: "block", label: "⛔ عوامل تعيق الاتصال" },
+            { key: "help", label: "✅ عوامل تساعد على الاتصال" }
+          ],
+          correctFeedback: "ممتاز! المسافات والتضاريس والعوامل الجوية تعيق الاتصال، بينما الرؤية الواضحة والإشارات الكبيرة تساعد عليه.",
+          wrongHint: "راجع البطاقات: الضباب والتضاريس تعيق الاتصال، أما الرؤية الواضحة والإشارات الكبيرة فتساعد عليه."
+        },
+        {
+          part: 1,
+          type: "match",
+          goal: "التعرف إلى عناصر الاتصال الأربعة الواردة في الدرس ودور كل عنصر.",
+          hint: "تلميح: عناصر الاتصال الأربعة هي: المرسل، الرسالة، وسيلة الاتصال، المستقبل.",
+          question: "المحطة ٤: صل كل عنصر من عناصر الاتصال الأربعة بدوره الصحيح في موقفنا:",
+          rows: [
+            { prompt: "📤 المرسل", answer: "الشخص الذي يبدأ بإرسال المعلومات (سامي)" },
+            { prompt: "✉️ الرسالة", answer: "المعلومات أو الخبر المهم المراد إيصاله" },
+            { prompt: "🚩 وسيلة الاتصال", answer: "الطريقة أو الأداة التي تنقل الرسالة" },
+            { prompt: "📥 المستقبل", answer: "الشخص الذي يستقبل الرسالة ويفهمها (طارق)" }
+          ],
+          choices: [
+            "الشخص الذي يبدأ بإرسال المعلومات (سامي)",
+            "المعلومات أو الخبر المهم المراد إيصاله",
+            "الطريقة أو الأداة التي تنقل الرسالة",
+            "الشخص الذي يستقبل الرسالة ويفهمها (طارق)"
+          ],
+          correctFeedback: "أحسنت! عناصر الاتصال الأربعة هي: المرسل، الرسالة، وسيلة الاتصال، المستقبل.",
+          wrongHint: "تأكد من ربط كل عنصر بتعريفه البسيط: المرسل يرسل، والمستقبل يستقبل، والرسالة هي المعلومة، والوسيلة تنقلها."
+        },
+
+        // الجزء الثاني: اكتشاف السيمافور
+        {
+          part: 2,
+          showSemaphoreCard: true,
+          type: "tf",
+          goal: "التعرف إلى مكونات أعلام السيمافور وألوانها.",
+          hint: "تلميح: انظر إلى بطاقة سر الأعلام في الأعلى؛ ما لونا العلم؟",
+          question: "المحطة ٥ (اكتشف السيمافور): تُصنع أعلام السيمافور من النسيج بلونين أحمر وأصفر مثبتة على عمود.",
+          correctBool: true,
+          correctFeedback: "صحيح! أعلام السيمافور مصنوعة من النسيج بلونين أحمر وأصفر مثبتة على عمود، وتعبر أوضاعها عن حروف أو أرقام متفق عليها.",
+          wrongHint: "انظر إلى رسم العلم في بطاقة سر الأعلام: لونه أحمر وأصفر ومثبت على عمود."
+        },
+        {
+          part: 2,
+          type: "match",
+          goal: "تعلم قواعد السيمافور الأساسية (مدرسة قواعد السيمافور).",
+          hint: "تلميح: تذكّر الحروف الدالة في قواعد السيمافور: «ف» للفهم، «ل» لعدم الفهم، «ع» للعدد، «ك» للعودة للكلمات.",
+          question: "المحطة ٦ (مدرسة قواعد السيمافور): صل كل إشارة أو قاعدة بمعناها الصحيح في لغة السيمافور:",
+          rows: [
+            { prompt: "إرسال الحرف «ف»", answer: "فهمت الرسالة" },
+            { prompt: "إرسال الحرف «ل»", answer: "لم أفهم الرسالة" },
+            { prompt: "إرسال الحرف «ع»", answer: "الانتقال لإرسال الأعداد" },
+            { prompt: "إرسال الحرف «ك»", answer: "العودة إلى إرسال الحروف (كلمة)" }
+          ],
+          choices: [
+            "فهمت الرسالة",
+            "لم أفهم الرسالة",
+            "الانتقال لإرسال الأعداد",
+            "العودة إلى إرسال الحروف (كلمة)"
+          ],
+          correctFeedback: "رائع! «ف» تعني فهمت، «ل» تعني لم أفهم، «ع» تعني عدد، و«ك» تعني العودة إلى الكلمات والحروف.",
+          wrongHint: "اربط الحرف بأول حرف من الكلمة: ف = فهمت، ل = لم أفهم، ع = عدد، ك = كلمة."
+        },
+        {
+          part: 2,
+          type: "mcq",
+          goal: "تطبيق قاعدة وضع البداية والحرف المكرر في لعبة السيمافور.",
+          hint: "تلميح: عند إرسال حرف مكرر، يرسل المرسل الحرف ثم يعود إلى وضع البداية ثم يرسله مرة أخرى.",
+          question: "المحطة ٧ (لعبة السيمافور): يريد المرسل إرسال كلمة فيها حرف مكرر مرتين متتاليتين. ماذا يفعل بعد إرسال الحرف الأول؟",
+          options: [
+            { emoji: "🧍", label: "يعود إلى وضع البداية ثم يرسل الحرف مرة أخرى", correct: true },
+            { emoji: "🏃", label: "ينهي المحادثة فورًا دون إرسال الحرف الثاني", correct: false },
+            { emoji: "🔢", label: "يرسل الحرف «ع» الخاص بالأعداد", correct: false }
+          ],
+          correctFeedback: "ممتاز! عند إرسال حرف مكرر، يرسل الحرف ثم يعود إلى وضع البداية ويرسله مرة أخرى حتى لا يظن المستقبل أنه حرف واحد.",
+          wrongHint: "تذكّر قاعدة الحرف المكرر في مدرسة السيمافور: يجب العودة إلى وضع البداية بين الحرفين المتماثلين."
+        },
+        {
+          part: 2,
+          type: "order",
+          goal: "تطبيق قاعدة إرسال الأعداد المركبة من اليسار إلى اليمين.",
+          hint: "تلميح: الأعداد المركبة تُرسل من اليسار إلى اليمين (مثل العدد 512: نبدأ بالرقم 5 ثم 1 ثم 2).",
+          question: "المحطة ٨ (لعبة السيمافور): رتّب خطوات إرسال العدد المركب (512) من اليسار إلى اليمين بالترتيب الصحيح:",
+          items: [
+            { id: 3, text: "يرسل الرقم (1)" },
+            { id: 1, text: "يرسل الحرف «ع» ليدل على بدء إرسال عدد" },
+            { id: 4, text: "يرسل الرقم (2)" },
+            { id: 2, text: "يرسل الرقم (5)" }
+          ],
+          correctFeedback: "مبارك! لقد أنقذت الرسالة بنجاح! يبدأ المرسل بالحرف «ع» ثم يرسل العدد 512 من اليسار إلى اليمين: 5 ثم 1 ثم 2.",
+          wrongHint: "ابدأ أولاً بإشارة العدد «ع»، ثم رتب أرقام 512 من اليسار إلى اليمين (5 ثم 1 ثم 2)."
+        }
+      ]
+    },
+
+    2: {
+      title: "المسار الثاني: أحلل الرسالة 🧩",
+      color: "#2563eb",
+      intro: "أهلاً بك في المسار الثاني! سنحلل مواقف الاتصال، ونحدد عناصرها، ونرتب خطوات قواعد السيمافور ونكتشف الأخطاء.",
+      stations: [
+        // الجزء الأول: ما قبل السيمافور
+        {
+          part: 1,
+          type: "mcq",
+          goal: "تحليل سبب عدم ملاءمة الصوت للاتصال عبر المسافات البعيدة.",
+          story: "موقف: حاول حارسان التواصل بين برجين متباعدين يفصل بينهما وادٍ ورياح قوية، فاستخدما النداء بالصوت لكن الرسالة لم تصل.",
+          question: "المحطة ١: ما التفسير العلمي لعدم نجاح التواصل بالصوت في هذا الموقف؟",
+          options: [
+            { emoji: "🌬️", label: "صوت الإنسان مداه محدود ويتأثر بالمسافة والتضاريس والعوامل الجوية كالرياح", correct: true },
+            { emoji: "👂", label: "لأن حاسة السمع لا تعمل في الأماكن المرتفعة", correct: false },
+            { emoji: "📜", label: "لأن الرسالة كانت مكتوبة على ورق أبيض", correct: false }
+          ],
+          correctFeedback: "تحليل سليم! صوت الإنسان لا يصل لمسافات بعيدة ويتأثر بالمسافة والتضاريس والعوامل الجوية.",
+          wrongHint: "ركز على العوامل التي أعاقت الصوت في القصة: المسافة، الوادي (التضاريس)، والرياح (العوامل الجوية)."
+        },
+        {
+          part: 1,
+          type: "mcq",
+          goal: "تحديد عناصر الاتصال الأربعة في موقف حياتي محدد.",
+          story: "موقف: رفعت «ليلى» علمًا أحمر وأصفر من فوق التلة لترسل إشارة تنبيه لزميلتها «نور» الواقفة عند مدخل القرية.",
+          question: "المحطة ٢: أي اختيار يحدد عناصر الاتصال الأربعة في هذا الموقف بالترتيب (المرسل – الرسالة – وسيلة الاتصال – المستقبل)؟",
+          options: [
+            { emoji: "📋", label: "ليلى – إشارة التنبيه – العلم الأحمر والأصفر – نور", correct: true },
+            { emoji: "📋", label: "نور – العلم الأحمر والأصفر – ليلى – إشارة التنبيه", correct: false },
+            { emoji: "📋", label: "التلة – القرية – الرياح – ليلى", correct: false }
+          ],
+          correctFeedback: "تحديد دقيق! المرسل: ليلى، الرسالة: إشارة التنبيه، وسيلة الاتصال: العلم، والمستقبل: نور.",
+          wrongHint: "اسأل نفسك: من أرسل؟ (ليلى)، ماذا أرسلت؟ (إشارة التنبيه)، بماذا أرسلت؟ (العلم)، من استقبل؟ (نور)."
+        },
+        {
+          part: 1,
+          type: "mcq",
+          goal: "اختيار الوسيلة الأنسب لنقل المعلومات بسرعة ودقة في الظروف المهمة.",
+          story: "موقف: هناك خبر عاجل يجب نقله عبر منطقة مفتوحة تفصلها مسافة كبيرة، ولا تتوفر أجهزة هاتف أو إنترنت في المكان.",
+          question: "المحطة ٣: ما المبدأ الصحيح لاختيار وسيلة الاتصال المناسبة في هذا الموقف؟",
+          options: [
+            { emoji: "👁️", label: "استخدام إشارات بصرية كبيرة وواضحة تُرى بالعين عبر المسافة المفتوحة بسرعة ودقة", correct: true },
+            { emoji: "🗣️", label: "الصراخ بأعلى صوت حتى يسمعه الطرف الآخر عبر الوادي", correct: false },
+            { emoji: "⏳", label: "انتظار عدة أيام حتى يهدأ الجو ثم المشي على الأقدام", correct: false }
+          ],
+          correctFeedback: "أحسنت! في المناطق المفتوحة وعند الحاجة للسرعة والدقة دون أجهزة حديثة، نعتمد على حاسة البصر والإشارات الكبيرة.",
+          wrongHint: "الظرف عاجل والمكان منطقة مفتوحة؛ تذكّر أهمية حاسة البصر والإشارات الكبيرة."
+        },
+        {
+          part: 1,
+          type: "tf",
+          goal: "التمييز بين وظيفة الرسالة ووسيلة الاتصال.",
+          question: "المحطة ٤: العبارة الآتية صحيحة أم خاطئة: «في عملية الاتصال، وسيلة الاتصال هي المعلومات نفسها التي يريد المرسل إيصالها للمستقبل».",
+          correctBool: false,
+          correctFeedback: "إجابة صحيحة (العبارة خاطئة)! المعلومات المراد إيصالها هي «الرسالة»، أما «وسيلة الاتصال» فهي الأداة أو الطريقة التي تنقل الرسالة.",
+          wrongHint: "انتبه للفرق بين العنصرين: المعلومات هي «الرسالة»، وليست «وسيلة الاتصال»."
+        },
+
+        // الجزء الثاني: اكتشاف السيمافور
+        {
+          part: 2,
+          showSemaphoreCard: true,
+          type: "mcq",
+          goal: "التمييز بين إرسال الحروف وإرسال الأعداد في لغة السيمافور.",
+          question: "المحطة ٥ (اكتشف السيمافور): كيف يميّز المستقبل بين أوضاع الأعلام عندما تعبّر عن حروف وعندما تعبّر عن أرقام؟",
+          options: [
+            { emoji: "🔤", label: "يرسل المرسل الحرف «ع» قبل الأعداد، ويرسل الحرف «ك» للعودة إلى الحروف", correct: true },
+            { emoji: "🎨", label: "يغيّر لون العلم إلى الأخضر والأزرق عند إرسال الأعداد", correct: false },
+            { emoji: "🔇", label: "لا يوجد أي فرق أو إشارة بين الحروف والأعداد في السيمافور", correct: false }
+          ],
+          correctFeedback: "دقة ممتازة! نستخدم الحرف «ع» (عدد) للانتقال إلى الأعداد، والحرف «ك» (كلمة) للعودة إلى الحروف.",
+          wrongHint: "أعلام السيمافور تبقى باللونين الأحمر والأصفر دائمًا، لكن المرسل يسبق الأعداد بالحرف «ع» ويعود للحروف بالحرف «ك»."
+        },
+        {
+          part: 2,
+          type: "order",
+          goal: "ترتيب خطوات تطبيق قواعد السيمافور عند إرسال كلمة.",
+          question: "المحطة ٦ (مدرسة قواعد السيمافور): رتّب خطوات إرسال كلمة كاملة وتأكيد فهمها بالترتيب الصحيح:",
+          items: [
+            { id: 3, text: "بعد الانتهاء من الكلمة يعود المرسل إلى وضع البداية" },
+            { id: 1, text: "يقف المرسل والمستقبل في وضع البداية قبل بدء المحادثة" },
+            { id: 4, text: "يرسل المستقبل الحرف «ف» ليؤكد أنه فهم الكلمة" },
+            { id: 2, text: "يرسل المرسل حروف الكلمة باستخدام أوضاع الأعلام" }
+          ],
+          correctFeedback: "ترتيب رائع! نبدأ بوضع البداية، ثم نرسل الحروف، ثم نعود لوضع البداية بعد الكلمة، ثم يؤكد المستقبل الفهم بالحرف «ف».",
+          wrongHint: "تذكّر القاعدة الأولى: قبل بدء المحادثة يقف المرسل والمستقبل في وضع البداية."
+        },
+        {
+          part: 2,
+          type: "mcq",
+          goal: "اكتشاف الخطأ في موقف افتراضي يطبق قواعد السيمافور.",
+          story: "موقف افتراضي: أرسل «أحمد» كلمة بالسيمافور، ولم يفهمها «خالد» بسبب ضباب خفيف، فأرسل خالد الحرف «ف» ثم انتظر الكلمة التالية.",
+          question: "المحطة ٧ (لعبة السيمافور): ما الخطأ الذي ارتكبه المستقبل «خالد» في هذا الموقف؟",
+          options: [
+            { emoji: "❌", label: "أرسل الحرف «ف» (فهمت) بدل إرسال الحرف «ل» (لم أفهم)", correct: true },
+            { emoji: "❌", label: "أرسل الحرف «ك» بدل الحرف «ع»", correct: false },
+            { emoji: "❌", label: "وقف في وضع البداية قبل المحادثة", correct: false }
+          ],
+          correctFeedback: "اكتشاف ذكي! عندما لا يفهم المستقبل الرسالة يجب أن يرسل الحرف «ل» (لم أفهم) ليعيد المرسل إرسالها.",
+          wrongHint: "راجع قاعدة الفهم وعدم الفهم: «ف» = فهمت، «ل» = لم أفهم."
+        },
+        {
+          part: 2,
+          type: "classify",
+          goal: "تصنيف إشارات وقواعد السيمافور حسب وظيفتها.",
+          question: "المحطة ٨ (لعبة السيمافور): صنّف الإجراءات الآتية إلى (إجراءات يقوم بها المرسل) و(إجراءات يقوم بها المستقبل):",
+          items: [
+            { id: "s1", text: "يرسل الحرف «ع» قبل إرسال الأعداد", bucket: "sender" },
+            { id: "s2", text: "يعود إلى وضع البداية بعد الانتهاء من كل كلمة", bucket: "sender" },
+            { id: "s3", text: "يرسل الحرف «ف» إذا فهم الرسالة", bucket: "receiver" },
+            { id: "s4", text: "يرسل الحرف «ل» إذا لم يفهم الرسالة", bucket: "receiver" }
+          ],
+          buckets: [
+            { key: "sender", label: "📤 إجراءات المرسل" },
+            { key: "receiver", label: "📥 إجراءات المستقبل" }
+          ],
+          correctFeedback: "ممتاز يا محلل الرسائل! أتممت جميع محطات المسار الثاني بنجاح باهر.",
+          wrongHint: "تذكّر: المرسل هو من يتحكم بإرسال الكلمات والأعداد والعودة لوضع البداية، والمستقبل يرد بإشارة الفهم «ف» أو عدم الفهم «ل»."
+        }
+      ]
+    },
+
+    3: {
+      title: "المسار الثالث: أنقذ الرسالة 🚀",
+      color: "#7c3aed",
+      intro: "مرحبًا بك في المسار الثالث! ستواجه هنا مواقف وتحديات مركبة تتطلب منك الاستنتاج واكتشاف الأخطاء وتصحيحها لإنقاذ الرسالة.",
+      stations: [
+        // الجزء الأول: ما قبل السيمافور
+        {
+          part: 1,
+          type: "mcq",
+          goal: "تحليل مشكلة اتصال واختيار الحل الأنسب مع الاستنتاج.",
+          story: "موقف: فريق كشفي مقسوم إلى مجموعتين على تلتين متقابلتين بينهما وادٍ عميق، ويحتاج الفريق الأول لإبلاغ الفريق الثاني بتغيير المسار فورًا قبل حلول الظلام.",
+          question: "التحدي ١: لماذا تفشل الوسائل الصوتية وتنجح الوسائل البصرية الكبيرة في هذا الموقف؟",
+          options: [
+            { emoji: "🔭", label: "لأن الصوت يتبدد عبر المسافة والوادي، بينما الإشارات البصرية الكبيرة تُرى بسرعة ودقة في المناطق المفتوحة", correct: true },
+            { emoji: "🌙", label: "لأن الصوت لا ينتقل في الهواء إلا في الليل فقط", correct: false },
+            { emoji: "🧭", label: "لأن عناصر الاتصال لا تحتاج إلى مستقبل في المناطق المفتوحة", correct: false }
+          ],
+          correctFeedback: "استنتاج عبقري! في المناطق المفتوحة والمسافات البعيدة، تتفوق حاسة البصر والإشارات الكبيرة على الصوت في السرعة والدقة.",
+          wrongHint: "قارن بين محدودية الصوت عبر الوادي وقدرة حاسة البصر على التقاط الإشارات الكبيرة من بعيد."
+        },
+        {
+          part: 1,
+          type: "mcq",
+          goal: "استنتاج أثر غياب أو تعطل أحد عناصر الاتصال الأربعة.",
+          story: "موقف: أعدّ المرسل رسالة مهمة واستخدم أعلامًا واضحة الألوان، لكن المستقبل لم يكن ينظر نحو المرسل بسبب انشغاله.",
+          question: "التحدي ٢: ما الاستنتاج الصحيح حول عملية الاتصال في هذا الموقف؟",
+          options: [
+            { emoji: "🔗", label: "لا تكتمل عملية الاتصال بنجاح إلا بتكامل عناصرها الأربعة (المرسل، الرسالة، وسيلة الاتصال، المستقبل)", correct: true },
+            { emoji: "🚩", label: "نجحت عملية الاتصال لأن وسيلة الاتصال كانت واضحة وملونة", correct: false },
+            { emoji: "✉️", label: "الرسالة تصل وتُفهم تلقائيًا حتى دون وجود مستقبل", correct: false }
+          ],
+          correctFeedback: "تحليل دقيق! اكتمال عملية الاتصال يتطلب وجود العناصر الأربعة وتفاعلها معًا.",
+          wrongHint: "انظر إلى العناصر الأربعة: المرسل موجود، الرسالة موجودة، الوسيلة موجودة، لكن المستقبل لم يستقبل الرسالة."
+        },
+        {
+          part: 1,
+          type: "match",
+          goal: "ربط كل عائق من عوائق الاتصال بالحل المناسب له من الدرس.",
+          question: "التحدي ٣: اختر الحل المناسب للتغلب على كل عائق في عملية الاتصال عبر المسافات:",
+          rows: [
+            { prompt: "مسافة كبيرة تمنع وصول صوت الإنسان", answer: "الاعتماد على حاسة البصر وإشارات كبيرة واضحة" },
+            { prompt: "ظرف مهم يتطلب سرعة ودقة في نقل المعلومات", answer: "استخدام رموز وأوضاع أعلام متفق عليها مسبقًا" },
+            { prompt: "تداخل الحروف والكلمات أثناء الإرسال البصري", answer: "العودة إلى وضع البداية بعد كل كلمة" }
+          ],
+          choices: [
+            "الاعتماد على حاسة البصر وإشارات كبيرة واضحة",
+            "استخدام رموز وأوضاع أعلام متفق عليها مسبقًا",
+            "العودة إلى وضع البداية بعد كل كلمة"
+          ],
+          correctFeedback: "ربط منطقي ممتاز! كل قاعدة في الاتصال وُضعت لحل مشكلة حقيقية في التواصل عبر المسافات.",
+          wrongHint: "اقرأ المشكلة في كل صف وابحث عن الإجراء الذي يعالجها مباشرة."
+        },
+        {
+          part: 1,
+          type: "tf",
+          goal: "تقويم صحة عبارة مركبة حول شروط الاتصال البصري عبر المسافات.",
+          question: "التحدي ٤: العبارة الآتية صحيحة أم خاطئة: «نجاح الاتصال البصري عبر المسافات يتطلب منطقة مفتوحة للرؤية، وإشارات كبيرة واضحة، واتفاقًا مسبقًا بين المرسل والمستقبل على معنى الإشارات».",
+          correctBool: true,
+          correctFeedback: "إجابة صحيحة! الرؤية المفتوحة والإشارات الكبيرة والاتفاق المسبق على الرموز هي أساس نجاح الاتصال البصري.",
+          wrongHint: "أعد قراءة الشروط الثلاثة في العبارة: رؤية مفتوحة + إشارات كبيرة + اتفاق مسبق على معناها."
+        },
+
+        // الجزء الثاني: اكتشاف السيمافور
+        {
+          part: 2,
+          showSemaphoreCard: true,
+          type: "mcq",
+          goal: "اكتشاف خطأ مركب في تطبيق قواعد الحروف المكررة والكلمات وتصحيحه.",
+          story: "موقف: أراد المرسل إرسال كلمتين متتاليتين، وفي الكلمة الأولى يوجد حرف مكرر مرتين. فأرسل الحرف المكرر مرتين متواصلتين دون توقف، ثم انتقل للكلمة الثانية مباشرة دون العودة لوضع البداية.",
+          question: "التحدي ٥ (تحدي اكتشاف الأخطاء): كم خطأ ارتكبه المرسل في هذا الموقف، وما التصحيح الصحيح؟",
+          options: [
+            { emoji: "🛠️", label: "خطآن: يجب العودة لوضع البداية بين الحرفين المكررين، والعودة لوضع البداية بعد انتهاء الكلمة الأولى", correct: true },
+            { emoji: "🛠️", label: "خطأ واحد فقط: كان عليه إرسال الحرف «ع» بعد الكلمة الأولى", correct: false },
+            { emoji: "✅", label: "لا يوجد أي خطأ؛ إرسال المرسل صحيح تمامًا", correct: false }
+          ],
+          correctFeedback: "عبقري! اكتشفت الخطأين معًا: وضع البداية ضروري بين الحرفين المكررين، وكذلك بعد انتهاء كل كلمة.",
+          wrongHint: "تتبع القاعدتين: (١) عند الحرف المكرر نعود لوضع البداية، و(٢) بعد انتهاء كل كلمة نعود لوضع البداية."
+        },
+        {
+          part: 2,
+          type: "order",
+          goal: "تطبيق تحدٍ مركب يجمع الانتقال للأعداد وإرسال عدد مركب ثم العودة للحروف.",
+          story: "موقف: يريد المرسل إرسال العدد المركب (308) ثم العودة لإرسال كلمة جديدة بالسيمافور.",
+          question: "التحدي ٦ (تحدي القواعد المركبة): رتّب تسلسل إشارات المرسل من البداية إلى النهاية:",
+          items: [
+            { id: 3, text: "يرسل الرقم (0)" },
+            { id: 1, text: "يرسل الحرف «ع» للانتقال إلى الأعداد" },
+            { id: 5, text: "يرسل الحرف «ك» للعودة إلى إرسال الحروف" },
+            { id: 2, text: "يرسل الرقم (3)" },
+            { id: 4, text: "يرسل الرقم (8)" }
+          ],
+          correctFeedback: "إنجاز مذهل! «ع» لبدء العدد، ثم 3 ثم 0 ثم 8 (من اليسار إلى اليمين)، ثم «ك» للعودة إلى الكلمات.",
+          wrongHint: "ابدأ بـ «ع»، ثم أرقام 308 من اليسار إلى اليمين (3 ثم 0 ثم 8)، واختم بـ «ك» للعودة للحروف."
+        },
+        {
+          part: 2,
+          type: "mcq",
+          goal: "معالجة موقف تفاعلي بين المرسل والمستقبل عند عدم الفهم.",
+          story: "موقف: أرسل المرسل كلمة بالسيمافور وعاد إلى وضع البداية، فردّ المستقبل بإرسال الحرف «ل».",
+          question: "التحدي ٧ (لعبة السيمافور): ما الإجراء الصحيح الذي يجب أن يقوم به المرسل فور رؤية الحرف «ل»؟",
+          options: [
+            { emoji: "🔁", label: "يعيد إرسال الكلمة السابقة مرة أخرى لأن المستقبل لم يفهمها", correct: true },
+            { emoji: "➡️", label: "ينتقل فورًا إلى الكلمة التالية دون إعادة", correct: false },
+            { emoji: "🔢", label: "يرسل الحرف «ع» ثم يغادر المكان", correct: false }
+          ],
+          correctFeedback: "تصرف سليم! الحرف «ل» يعني «لم أفهم»، لذا يعيد المرسل إرسال الكلمة لإنقاذ الرسالة وضمان وصولها بدقة.",
+          wrongHint: "تذكّر معنى الحرف «ل»: «لم أفهم». ماذا يفعل المرسل عندما يخبره المستقبل أنه لم يفهم؟"
+        },
+        {
+          part: 2,
+          type: "mcq",
+          goal: "تحدٍ ختامي يجمع قواعد البداية والحرف المكرر والعدد المركب وتأكيد الفهم.",
+          story: "موقف الإنقاذ الأخير: أرسل المرسل كلمة تحتوي حرفًا مكررًا، ثم أرسل العدد 512، ثم ردّ المستقبل بالحرف «ف».",
+          question: "التحدي ٨ (إنقاذ الرسالة): أي وصف يلخّص التطبيق الصحيح لجميع القواعد في هذه الرسالة؟",
+          options: [
+            { emoji: "🏆", label: "العودة لوضع البداية بين الحرف المكرر وبعد الكلمة، ثم «ع»، ثم 5 ثم 1 ثم 2، ثم يرد المستقبل بـ «ف»", correct: true },
+            { emoji: "⚠️", label: "إرسال الحرف المكرر دون توقف، ثم «ك»، ثم 2 ثم 1 ثم 5، ثم يرد المستقبل بـ «ل»", correct: false },
+            { emoji: "⚠️", label: "إرسال 512 من اليمين إلى اليسار (2 ثم 1 ثم 5) دون إرسال الحرف «ع»", correct: false }
+          ],
+          correctFeedback: "بطل إنقاذ الرسالة! طبّقت جميع قواعد السيمافور بدقة متناهية وأنقذت الرسالة بنجاح!",
+          wrongHint: "تأكد من: وضع البداية للحرف المكرر، الحرف «ع» قبل العدد، ترتيب 512 من اليسار لليمين (5 ثم 1 ثم 2)، و«ف» للفهم."
+        }
+      ]
+    }
+  };
+
+  // متغيرات حالة اللعبة
+  let currentTrack = 1;
+  let currentStation = 0;
+  let totalStars = 0;
+  let trackStars = { 1: 0, 2: 0, 3: 0 };
+  let solvedCurrent = false;
+  let bridgeShownForTrack = { 1: false, 2: false, 3: false };
+  let pickedChipId = null;
+  let orderArray = [];
+
+  function setGuide(text, emoji = "🧭") {
+    document.getElementById("guideText").textContent = text;
+    document.getElementById("guideEmoji").textContent = emoji;
+  }
+
+  function launchConfetti() {
+    const layer = document.getElementById("confettiLayer");
+    layer.innerHTML = "";
+    const colors = ["#059669", "#2563eb", "#d97706", "#dc2626", "#7c3aed"];
+    for (let i = 0; i < 24; i++) {
+      const d = document.createElement("div");
+      d.className = "confetti-dot";
+      d.style.left = Math.random() * 100 + "%";
+      d.style.backgroundColor = colors[i % colors.length];
+      d.style.animationDelay = (Math.random() * 0.25) + "s";
+      layer.appendChild(d);
+    }
+    setTimeout(() => { layer.innerHTML = ""; }, 1700);
+  }
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goMap() {
+    [1, 2, 3].forEach(id => {
+      if (trackStars[id] > 0) {
+        document.getElementById(`badge-t${id}`).textContent = `مكتسب: ${trackStars[id]} / 8 ⭐`;
+      }
+    });
+    setGuide("اختر أي مسار من خريطة المغامرة! يمكنك التنقل بين المسارات في أي وقت.", "🗺️");
+    showScreen("screen-home");
+  }
+
+  function startTrack(trackId) {
+    currentTrack = trackId;
+    currentStation = 0;
+    trackStars[trackId] = 0;
+    bridgeShownForTrack[trackId] = false;
+    updateTotalStars();
+    const tr = tracksData[trackId];
+    document.getElementById("trackTitleLabel").textContent = tr.title;
+    document.getElementById("progressBarFill").style.backgroundColor = tr.color;
+    setGuide(tr.intro, trackId === 1 ? "🔍" : trackId === 2 ? "🧩" : "🚀");
+    showScreen("screen-play");
+    renderStation();
+  }
+
+  function restartTrack() {
+    startTrack(currentTrack);
+  }
+
+  function jumpToPart(partNum) {
+    currentStation = partNum === 1 ? 0 : 4;
+    showScreen("screen-play");
+    renderStation();
+  }
+
+  function enterPart2() {
+    currentStation = 4;
+    showScreen("screen-play");
+    renderStation();
+  }
+
+  function updateTotalStars() {
+    totalStars = trackStars[1] + trackStars[2] + trackStars[3];
+    document.getElementById("totalStarsLabel").textContent = totalStars;
+  }
+
+  function updatePartTabs(partNum) {
+    const t1 = document.getElementById("tabPart1");
+    const t2 = document.getElementById("tabPart2");
+    t1.className = "part-tab" + (partNum === 1 ? " active-part1" : "");
+    t2.className = "part-tab" + (partNum === 2 ? " active-part2" : "");
+  }
+
+  function renderStation() {
+    const tr = tracksData[currentTrack];
+    if (currentStation >= tr.stations.length) {
+      showVictory();
+      return;
+    }
+
+    solvedCurrent = false;
+    pickedChipId = null;
+    const st = tr.stations[currentStation];
+
+    updatePartTabs(st.part);
+    document.getElementById("stepCounterLabel").textContent = `محطة ${currentStation + 1} من ${tr.stations.length}`;
+    document.getElementById("progressBarFill").style.width = `${((currentStation + 1) / tr.stations.length) * 100}%`;
+
+    const partLabel = st.part === 1
+      ? "🏔️ الجزء الأول: ما قبل السيمافور"
+      : "🚩 الجزء الثاني: اكتشاف السيمافور";
+    const partClass = st.part === 1 ? "p1-style" : "p2-style";
+
+    let html = `
+      <div class="station-meta">
+        <span class="part-badge ${partClass}">${partLabel}</span>
+        <span style="font-size:0.95rem; color:#475569; font-weight:700;">🎯 الهدف: ${st.goal}</span>
+      </div>
+    `;
+
+    if (st.showSemaphoreCard) {
+      html += semaphoreFlagIllustration;
+    }
+
+    if (st.story) {
+      html += `<div class="story-banner">${st.story}</div>`;
+    }
+
+    if (st.hint) {
+      html += `<div class="hint-banner"><span>💡</span><span>${st.hint}</span></div>`;
+    }
+
+    html += `<div class="question-title">${st.question}</div>`;
+
+    if (st.type === "mcq") {
+      html += `<div class="choices-list">`;
+      st.options.forEach((opt, idx) => {
+        html += `
+          <button class="choice-btn" onclick="handleMcq(${idx}, this)">
+            <span style="font-size:1.5rem;">${opt.emoji}</span>
+            <span>${opt.label}</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (st.type === "tf") {
+      html += `
+        <div class="tf-grid">
+          <button class="tf-btn" onclick="handleTf(true, this)">✔️ عبارة صحيحة</button>
+          <button class="tf-btn" onclick="handleTf(false, this)">✖️ عبارة خاطئة</button>
+        </div>
+      `;
+    } else if (st.type === "classify") {
+      html += `<p style="font-size:1rem; color:#475569; margin-bottom:10px;">اسحب كل بطاقة إلى الصندوق المناسب، أو اضغط على البطاقة ثم اضغط على الصندوق:</p>`;
+      html += `<div class="pool-box" id="poolBox" ondragover="allowDrag(event)" ondrop="dropToPool(event)">`;
+      st.items.forEach(it => {
+        html += `
+          <div class="chip-card" id="${it.id}" draggable="true"
+               ondragstart="dragStart(event)" onclick="selectChip('${it.id}')">
+            ${it.text}
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      html += `<div class="zones-grid">`;
+      st.buckets.forEach((b, bIdx) => {
+        html += `
+          <div class="drop-bucket" id="bucket-${bIdx}" data-key="${b.key}"
+               ondragover="allowDrag(event)" ondragleave="dragLeave(event)"
+               ondrop="dropToBucket(event, 'bucket-${bIdx}')" onclick="tapBucket('bucket-${bIdx}')">
+            <div class="bucket-title">${b.label}</div>
+            <div class="bucket-items" id="bucket-items-${bIdx}"></div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      html += `<button class="btn btn-primary" id="checkBtn" onclick="verifyClassify()">تحقق من التصنيف ✔️</button>`;
+    } else if (st.type === "match") {
+      html += `<div class="match-rows">`;
+      st.rows.forEach((r, idx) => {
+        html += `
+          <div class="match-item-row">
+            <span class="match-label">${r.prompt}</span>
+            <select class="match-dropdown" id="match-sel-${idx}">
+              <option value="">-- اختر الإجابة المناسبة --</option>
+              ${st.choices.map(c => `<option value="${c}">${c}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      html += `<button class="btn btn-primary" id="checkBtn" onclick="verifyMatch()">تحقق من التوصيل ✔️</button>`;
+    } else if (st.type === "order") {
+      orderArray = st.items.map(i => ({ ...i }));
+      html += `<p style="font-size:1rem; color:#475569; margin-bottom:10px;">استخدم الأسهم (⬆️ / ⬇️) لترتيب الخطوات من الأول إلى الأخير:</p>`;
+      html += `<div class="order-stack" id="orderContainer"></div>`;
+      html += `<button class="btn btn-primary" id="checkBtn" onclick="verifyOrder()">تحقق من الترتيب ✔️</button>`;
+    }
+
+    html += `
+      <div class="feedback-area" id="stationFeedback"></div>
+      <div class="station-actions">
+        <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="goNextStation()">
+          ${currentStation === 3 ? "الانتقال إلى الجزء الثاني: اكتشاف السيمافور 🚩" : (currentStation === tr.stations.length - 1 ? "إنهاء المهمة وعرض الإنجاز 🏆" : "المحطة التالية ⬅️")}
+        </button>
+      </div>
+    `;
+
+    document.getElementById("stationContainer").innerHTML = html;
+
+    if (st.type === "order") {
+      renderOrderCards();
+    }
+  }
+
+  function markSuccess(text) {
+    if (!solvedCurrent) {
+      solvedCurrent = true;
+      trackStars[currentTrack]++;
+      updateTotalStars();
+      launchConfetti();
+    }
+    const fb = document.getElementById("stationFeedback");
+    fb.textContent = "⭐ " + text;
+    fb.className = "feedback-area show success";
+    setGuide("أحسنت يا بطل! حصلت على نجمة إنجاز جديدة.", "🥳");
+    document.getElementById("nextBtn").style.display = "inline-flex";
+  }
+
+  function showHint(hintText) {
+    const fb = document.getElementById("stationFeedback");
+    fb.textContent = "💡 " + hintText;
+    fb.className = "feedback-area show hint";
+    setGuide("فكّر مرة أخرى! اقرأ التلميح المرتبط بالقاعدة وحاول من جديد.", "🤔");
+  }
+
+  function handleMcq(idx, btn) {
+    if (solvedCurrent) return;
+    const st = tracksData[currentTrack].stations[currentStation];
+    document.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("wrong"));
+    if (st.options[idx].correct) {
+      btn.classList.add("correct");
+      document.querySelectorAll(".choice-btn").forEach(b => b.disabled = true);
+      markSuccess(st.correctFeedback);
+    } else {
+      btn.classList.add("wrong");
+      showHint(st.wrongHint);
+    }
+  }
+
+  function handleTf(val, btn) {
+    if (solvedCurrent) return;
+    const st = tracksData[currentTrack].stations[currentStation];
+    document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("wrong"));
+    if (val === st.correctBool) {
+      btn.classList.add("correct");
+      document.querySelectorAll(".tf-btn").forEach(b => b.disabled = true);
+      markSuccess(st.correctFeedback);
+    } else {
+      btn.classList.add("wrong");
+      showHint(st.wrongHint);
+    }
+  }
+
+  // السحب والإفلات + النقر للهواتف
+  function allowDrag(ev) {
+    ev.preventDefault();
+    if (ev.currentTarget.classList.contains("drop-bucket")) {
+      ev.currentTarget.classList.add("drag-over");
+    }
+  }
+
+  function dragLeave(ev) {
+    if (ev.currentTarget.classList.contains("drop-bucket")) {
+      ev.currentTarget.classList.remove("drag-over");
+    }
+  }
+
+  function dragStart(ev) {
+    ev.dataTransfer.setData("text/plain", ev.target.id);
+    selectChip(ev.target.id);
+  }
+
+  function selectChip(id) {
+    if (solvedCurrent) return;
+    document.querySelectorAll(".chip-card").forEach(c => c.classList.remove("selected"));
+    if (pickedChipId === id) {
+      pickedChipId = null;
+      return;
+    }
+    pickedChipId = id;
+    const el = document.getElementById(id);
+    if (el) el.classList.add("selected");
+  }
+
+  function dropToBucket(ev, bucketId) {
+    ev.preventDefault();
+    const b = document.getElementById(bucketId);
+    b.classList.remove("drag-over");
+    const id = ev.dataTransfer.getData("text/plain") || pickedChipId;
+    moveChip(id, bucketId);
+  }
+
+  function tapBucket(bucketId) {
+    if (solvedCurrent || !pickedChipId) return;
+    moveChip(pickedChipId, bucketId);
+  }
+
+  function moveChip(chipId, bucketId) {
+    if (!chipId || solvedCurrent) return;
+    const chip = document.getElementById(chipId);
+    const list = document.getElementById(bucketId).querySelector(".bucket-items");
+    if (chip && list) {
+      chip.classList.remove("selected");
+      list.appendChild(chip);
+      pickedChipId = null;
+    }
+  }
+
+  function dropToPool(ev) {
+    ev.preventDefault();
+    const id = ev.dataTransfer.getData("text/plain") || pickedChipId;
+    const chip = document.getElementById(id);
+    const pool = document.getElementById("poolBox");
+    if (chip && pool && !solvedCurrent) {
+      chip.classList.remove("selected");
+      pool.appendChild(chip);
+      pickedChipId = null;
+    }
+  }
+
+  function verifyClassify() {
+    if (solvedCurrent) return;
+    const st = tracksData[currentTrack].stations[currentStation];
+    if (document.getElementById("poolBox").children.length > 0) {
+      showHint("وزّع جميع البطاقات على الصناديق أولاً ثم اضغط على زر التحقق.");
+      return;
+    }
+    const ok = st.items.every(it => {
+      const b = document.getElementById(it.id).closest(".drop-bucket");
+      return b && b.dataset.key === it.bucket;
+    });
+    if (ok) {
+      document.getElementById("checkBtn").disabled = true;
+      markSuccess(st.correctFeedback);
+    } else {
+      showHint(st.wrongHint);
+    }
+  }
+
+  function verifyMatch() {
+    if (solvedCurrent) return;
+    const st = tracksData[currentTrack].stations[currentStation];
+    const chosen = st.rows.map((_, i) => document.getElementById(`match-sel-${i}`).value);
+    if (chosen.some(v => !v)) {
+      showHint("اختر إجابة لكل صف أولاً ثم اضغط على زر التحقق.");
+      return;
+    }
+    const ok = st.rows.every((r, i) => chosen[i] === r.answer);
+    if (ok) {
+      st.rows.forEach((_, i) => document.getElementById(`match-sel-${i}`).disabled = true);
+      document.getElementById("checkBtn").disabled = true;
+      markSuccess(st.correctFeedback);
+    } else {
+      showHint(st.wrongHint);
+    }
+  }
+
+  function renderOrderCards() {
+    const box = document.getElementById("orderContainer");
+    box.innerHTML = "";
+    orderArray.forEach((item, idx) => {
+      const div = document.createElement("div");
+      div.className = "order-card";
+      div.innerHTML = `
+        <span><strong>${idx + 1}.</strong> ${item.text}</span>
+        <div class="order-controls">
+          <button class="step-arrow" onclick="shiftOrder(${idx}, -1)" ${idx === 0 || solvedCurrent ? "disabled" : ""}>⬆️</button>
+          <button class="step-arrow" onclick="shiftOrder(${idx}, 1)" ${idx === orderArray.length - 1 || solvedCurrent ? "disabled" : ""}>⬇️</button>
+        </div>
+      `;
+      box.appendChild(div);
+    });
+  }
+
+  function shiftOrder(idx, dir) {
+    if (solvedCurrent) return;
+    const target = idx + dir;
+    if (target < 0 || target >= orderArray.length) return;
+    const temp = orderArray[idx];
+    orderArray[idx] = orderArray[target];
+    orderArray[target] = temp;
+    renderOrderCards();
+  }
+
+  function verifyOrder() {
+    if (solvedCurrent) return;
+    const st = tracksData[currentTrack].stations[currentStation];
+    const ok = orderArray.every((it, idx) => it.id === idx + 1);
+    if (ok) {
+      document.getElementById("checkBtn").disabled = true;
+      renderOrderCards();
+      markSuccess(st.correctFeedback);
+    } else {
+      showHint(st.wrongHint);
+    }
+  }
+
+  function goNextStation() {
+    if (currentStation === 3 && !bridgeShownForTrack[currentTrack]) {
+      bridgeShownForTrack[currentTrack] = true;
+      setGuide("رائع! أنهيت الجزء الأول بنجاح، والآن حان وقت اكتشاف سر الأعلام في لغة السيمافور.", "🚩");
+      showScreen("screen-bridge");
+      return;
+    }
+    currentStation++;
+    renderStation();
+  }
+
+  function showVictory() {
+    const tr = tracksData[currentTrack];
+    const earned = trackStars[currentTrack];
+    document.getElementById("victoryHeading").textContent = `أتممت ${tr.title} وأنقذت الرسالة!`;
+    document.getElementById("victoryMessage").textContent = "لقد أتقنت جزأي الدرس: فهمت تحديات الاتصال عبر المسافات وعناصره الأربعة، وتعلّمت لغة السيمافور وقواعدها في البداية والكلمات والحروف المكررة والأعداد المركبة.";
+    document.getElementById("victoryStars").textContent = "⭐".repeat(earned);
+    document.getElementById("victoryStats").textContent = `نجوم هذا المسار: ${earned} من 8 | مجموع نجومك الكلي: ${totalStars} ⭐`;
+    setGuide("مبارك لك إنقاذ الرسالة! يمكنك الآن خوض مسار آخر أو إعادة المغامرة.", "🏆");
+    launchConfetti();
+    showScreen("screen-victory");
+  }
+</script>
+</body>
+</html>

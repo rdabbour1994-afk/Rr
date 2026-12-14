@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تكنولوجيا الاتصال | الصف الخامس</title>
+<style>
+:root{--ink:#18324b;--muted:#61758a;--blue:#2867c7;--teal:#159b91;--gold:#f2b544;--pink:#ef7d91;--paper:#f4f8ff;--white:#fff;--good:#168653;--bad:#c34454}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#eaf3ff,#f7f2ff 55%,#e9fbf6);color:var(--ink);line-height:1.8}
+header{padding:22px 18px 18px;background:linear-gradient(115deg,#2459ad,#397ed4 55%,#159b91);color:white}
+.wrap{max-width:980px;margin:auto;padding:0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker{font-size:.9rem;opacity:.9}.hero h1{font-size:clamp(1.7rem,5vw,2.7rem);margin:5px 0}.hero p{margin:4px 0 12px;max-width:720px}
+.pill{display:inline-block;background:#ffffff25;border:1px solid #ffffff55;border-radius:30px;padding:5px 13px;font-size:.85rem}
+main{padding:20px 0 42px}.progressbox{background:#fff;border-radius:16px;padding:12px 15px;box-shadow:0 5px 18px #24446b12;margin:0 auto 16px}
+.progressline{height:9px;background:#e8eef8;border-radius:20px;overflow:hidden;margin-top:7px}.progressfill{height:100%;width:12.5%;background:linear-gradient(90deg,var(--teal),#62c9ae);transition:.3s}
+.steps{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.stepdot{flex:0 0 auto;border:0;border-radius:22px;padding:7px 12px;background:#fff;color:#456078;font-weight:bold;cursor:pointer}.stepdot.active{background:#245fba;color:white}.stepdot.done{background:#d9f4eb;color:#12694f}
+.panel{display:none;background:#fff;border-radius:22px;padding:clamp(17px,4vw,30px);box-shadow:0 10px 30px #24446b12;min-height:390px}.panel.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{margin:0 0 12px;font-size:1.55rem;color:#2058a4}h3{margin:16px 0 7px;color:#147e7b}.lead{font-size:1.08rem;color:#405a72}
+.callout{background:#eef6ff;border-right:5px solid var(--blue);padding:13px 16px;border-radius:13px;margin:14px 0}.tip{background:#eaf9f4;border-right-color:var(--teal)}.warning{background:#fff7e6;border-right-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.tile{background:#f5f8ff;border:1px solid #e1eafa;border-radius:15px;padding:14px}.tile strong{color:#2058a4}.emoji{font-size:1.8rem}
+button,select{font:inherit}button{cursor:pointer}.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:12px;padding:10px 19px;background:var(--blue);color:white;font-weight:bold}.btn.secondary{background:#eaf0fa;color:#28517d}.btn.teal{background:var(--teal)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.question{border:1px solid #e2eaf4;border-radius:15px;padding:14px;margin:13px 0;background:#fcfdff}.question p{font-weight:bold;margin:0 0 10px}
+.options{display:grid;gap:8px}.opt{border:1px solid #d7e2ef;background:white;color:#27445f;border-radius:11px;text-align:right;padding:9px 12px}.opt:hover{border-color:#6d9fe0;background:#f4f8ff}.opt.selected{border-color:var(--blue);background:#edf4ff}.opt.correct{border-color:var(--good);background:#eaf8f0}.opt.wrong{border-color:var(--bad);background:#fff0f1}
+.feedback{display:none;margin-top:9px;border-radius:10px;padding:9px 12px;font-size:.94rem}.feedback.show{display:block}.feedback.good{background:#eaf8f0;color:#12633f}.feedback.bad{background:#fff0f1;color:#9b2e3b}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center;margin:9px 0}.matchrow select{width:100%;padding:9px;border:1px solid #cbd9e8;border-radius:10px;background:#fff;color:#234}.mini{font-size:.9rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;border-radius:12px;overflow:hidden}th,td{padding:9px;border:1px solid #dce6f1;text-align:center}th{background:#eaf2ff;color:#23558e}
+.score{font-size:1.2rem;font-weight:bold;color:#126b53}.hidden{display:none!important}.flagrow{display:flex;gap:10px;flex-wrap:wrap}.flag{background:#fff7e9;border:1px solid #f1d9a9;border-radius:12px;padding:10px 14px}
+footer{text-align:center;color:#71849a;padding:16px;font-size:.85rem}
+@media(max-width:540px){.panel{min-height:0}.matchrow{grid-template-columns:1fr}.actions .btn{flex:1}header{padding-top:17px}}
+</style>
+</head>
+<body><div id="lesson-goals" dir="rtl" style="max-width:640px;margin:14px auto;padding:14px 18px;background:#fff;border:2px solid #1a9fa0;border-radius:16px;font-family:Segoe UI,Tahoma,Arial,sans-serif;color:#0d2f35;line-height:1.8"><h2 style="margin:0 0 6px;color:#0c3b5e;font-size:20px">🎯 أهداف الدرس الثالث</h2><ol style="padding-inline-start:22px;margin:0"><li style="margin:6px 0">أن يحدد عناصر عملية الاتصال الأربعة.</li><li style="margin:6px 0">أن يقارن بين وسائل الاتصال قديمًا وحديثًا.</li><li style="margin:6px 0">أن يصف لغة السيمافور وطريقة استخدامها.</li><li style="margin:6px 0">أن يذكر قواعد استخدام لغة السيمافور.</li><li style="margin:6px 0">أن يطبّق قواعد السيمافور في مواقف محددة.</li><li style="margin:6px 0">أن يوضح أثر تطور الإنترنت والهواتف الذكية في تكنولوجيا الاتصال.</li></ol></div>
+<header><div class="wrap hero">
+ <div class="top"><span class="pill">الوحدة الأولى: نفكر بالتكنولوجيا</span><span class="pill">الصف الخامس الأساسي</span></div>
+ <div class="kicker">رحلة تعليمية تفاعلية</div><h1>📡 تكنولوجيا الاتصال</h1>
+ <p>كيف تصل الرسالة من شخص إلى آخر؟ وكيف استطاع الإنسان التواصل عبر المسافات؟ هيا نكتشف ذلك خطوة خطوة.</p>
+</div></header>
+<main class="wrap">
+ <div class="progressbox"><div class="top"><strong id="progressText">المحطة 1 من 8</strong><span class="mini" id="progressPct">12%</span></div><div class="progressline"><div class="progressfill" id="progressFill"></div></div></div>
+ <nav class="steps" id="steps"></nav>
+
+ <section class="panel active" data-title="بوابة الرحلة">
+  <h2>🚀 بوابة الرحلة</h2>
+  <p class="lead">تخيّل أن صديقك يسكن في مكان بعيد، وتريد أن تخبره بخبر مهم. كيف ستوصل إليه المعلومة؟</p>
+  <div class="callout"><strong>سؤال تمهيدي:</strong> لماذا احتاج الإنسان إلى تطوير وسائل الاتصال؟</div>
+  <p>احتاج الإنسان إلى وسائل تساعده على إيصال المعلومات بسرعة ودقة، خاصة عندما تفصل بين الناس مسافات أو تضاريس أو ظروف جوية، وكذلك في أوقات الحروب والكوارث الطبيعية.</p>
+  <div class="grid"><div class="tile"><div class="emoji">📍</div><strong>المسافات</strong><br>قد يكون المرسل والمستقبل في مكانين متباعدين.</div><div class="tile"><div class="emoji">⛰️</div><strong>التضاريس</strong><br>قد تفصل بينهما جبال أو أودية.</div><div class="tile"><div class="emoji">⏱️</div><strong>الحاجة إلى السرعة</strong><br>قد تحتاج الرسالة إلى الوصول بسرعة ودقة.</div></div>
+  <div class="callout tip">هدفنا في هذه الرحلة: أن تتعرف عناصر الاتصال، وتقارن وسائل الاتصال، وتفهم طريقة التخاطب بلغة السيمافور.</div>
+  <div class="actions"><span></span><button class="btn" onclick="go(1)">ابدأ الرحلة ←</button></div>
+ </section>
+
+ <section class="panel" data-title="عناصر الاتصال">
+  <h2>📨 المحطة الثانية: عملية الاتصال وعناصرها</h2>
+  <p>لإجراء عملية اتصال بين طرفين نحتاج إلى أربعة عناصر أساسية:</p>
+  <div class="grid">
+   <div class="tile"><div class="emoji">🧑‍💬</div><strong>المرسل</strong><br>الشخص الذي يبدأ بإرسال المعلومات.</div>
+   <div class="tile"><div class="emoji">📩</div><strong>المعلومات</strong><br>الرسالة أو الفكرة التي نريد إيصالها.</div>
+   <div class="tile"><div class="emoji">📣</div><strong>وسيلة الاتصال</strong><br>الأداة أو الطريقة التي تنتقل من خلالها المعلومات.</div>
+   <div class="tile"><div class="emoji">👂</div><strong>المستقبل</strong><br>الشخص الذي يستقبل المعلومات.</div>
+  </div>
+  <div class="callout tip"><strong>تذكّر:</strong> تبدأ العملية بمرسل لديه معلومات، ويستخدم وسيلة اتصال لإيصالها إلى المستقبل.</div>
+  <h3>نشاط سريع: اختر وظيفة العنصر</h3>
+  <div class="question" id="q-elements"><p>الشخص الذي يتلقى الرسالة يسمى:</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'المستقبل هو الشخص الذي يتلقى المعلومات.')">المرسل</button>
+   <button class="opt" onclick="checkOne(this,true,'أحسنت! المستقبل هو من يتلقى المعلومات.')">المستقبل</button>
+   <button class="opt" onclick="checkOne(this,false,'وسيلة الاتصال هي الطريقة أو الأداة التي تنقل المعلومات.')">وسيلة الاتصال</button>
+  </div><div class="feedback"></div></div>
+  <div class="actions"><button class="btn secondary" onclick="go(0)">السابق</button><button class="btn" onclick="go(2)">التالي ←</button></div>
+ </section>
+
+ <section class="panel" data-title="مقارنة الوسائل">
+  <h2>⚖️ المحطة الثالثة: مقارنة وسائل الاتصال</h2>
+  <p>يمكن مقارنة وسيلة اتصال بوسيلة سبقتها من خلال ثلاثة معايير وردت في الكتاب:</p>
+  <table><thead><tr><th>معيار المقارنة</th><th>ما الذي نلاحظه؟</th></tr></thead><tbody>
+   <tr><td>السرعة</td><td>هل الوسيلة بطيئة أم سريعة؟</td></tr>
+   <tr><td>الدقة والوضوح</td><td>هل تصل المعلومات بوضوح عالٍ أم منخفض؟</td></tr>
+   <tr><td>سلامة المعلومات</td><td>هل تصل المعلومات كاملة أم منقوصة؟</td></tr>
+  </tbody></table>
+  <div class="callout warning">لا يكفي أن نقول إن وسيلة ما أفضل؛ بل نحدد المعيار الذي نقارن وفقه.</div>
+  <div class="question"><p>تريد معرفة ما إذا كانت الرسالة تصل كاملة دون فقدان أجزاء منها. أي معيار تستخدم؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'السرعة تتعلق بالوقت الذي تستغرقه الرسالة.')">السرعة</button>
+   <button class="opt" onclick="checkOne(this,false,'الدقة والوضوح يتعلقان بوضوح المعلومات.')">الدقة والوضوح</button>
+   <button class="opt" onclick="checkOne(this,true,'صحيح؛ سلامة المعلومات تعني وصولها كاملة أو منقوصة.')">سلامة المعلومات</button>
+  </div><div class="feedback"></div></div>
+  <div class="actions"><button class="btn secondary" onclick="go(1)">السابق</button><button class="btn" onclick="go(3)">التالي ←</button></div>
+ </section>
+
+ <section class="panel" data-title="الاتصال عن بعد">
+  <h2>⛰️ المحطة الرابعة: الاتصال في الأماكن المختلفة</h2>
+  <p>استخدم الإنسان حواسه في استقبال المعلومات وإرسالها. ففي المناطق المفتوحة استخدم حاسة البصر؛ لأن صوت الإنسان لا يصل إلى مسافات بعيدة، بينما يمكن مشاهدة إشارات كبيرة من مكان بعيد.</p>
+  <div class="grid"><div class="tile"><div class="emoji">👀</div><strong>حاسة البصر</strong><br>مشاهدة إشارات كبيرة من مسافة بعيدة.</div><div class="tile"><div class="emoji">🏔️</div><strong>مشكلة المسافة</strong><br>وجود وادٍ بين مجموعتين يسكنان قمتي جبلين.</div></div>
+  <h3>موقف تطبيقي</h3><p>تسكن قبيلتان على قمتي جبلين متقابلين، ويفصل بينهما وادٍ سحيق. لا يستطيع أفراد القبيلتين الوصول بسهولة إلى بعضهم.</p>
+  <div class="question"><p>أي طريقة تتفق مع الفكرة التي يعرضها الدرس لإيصال رسالة بين القبيلتين؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'الدرس يوضح استخدام البصر لمشاهدة إشارات من مسافة بعيدة.')">الاعتماد على صوت منخفض لا يصل إلى المكان الآخر</button>
+   <button class="opt" onclick="checkOne(this,true,'صحيح؛ يمكن الاتفاق على إشارات مرئية يفهم الطرفان معناها.')">استخدام إشارات مرئية متفق على معناها</button>
+   <button class="opt" onclick="checkOne(this,false,'إخفاء الرسالة لا يساعد على إيصالها إلى الطرف الآخر.')">إخفاء الرسالة وعدم إرسال أي إشارة</button>
+  </div><div class="feedback"></div></div>
+  <div class="actions"><button class="btn secondary" onclick="go(2)">السابق</button><button class="btn" onclick="go(4)">التالي ←</button></div>
+ </section>
+
+ <section class="panel" data-title="لغة السيمافور">
+  <h2>🚩 المحطة الخامسة: لغة السيمافور</h2>
+  <p>السيمافور لغة للتخاطب عن بُعد بواسطة أعلام صغيرة من النسيج، لونها أحمر وأصفر، ومثبتة على عمود. تعبّر أوضاع الأعلام المختلفة عن حروف أو أرقام متفق عليها.</p>
+  <div class="flagrow"><span class="flag">🟥 علم أحمر</span><span class="flag">🟨 علم أصفر</span><span class="flag">↔️ أوضاع مختلفة</span></div>
+  <h3>قواعد نظام الاتصال في الكتاب</h3>
+  <ol>
+   <li>قبل بدء المحادثة يقف المرسل والمستقبل في وضع البداية.</li>
+   <li>بعد الانتهاء من كل كلمة يعود المرسل إلى وضع البداية.</li>
+   <li>إذا أراد إرسال حرف مكرر، يرسل الحرف ثم يعود إلى وضع البداية ويرسله مرة أخرى.</li>
+   <li>إذا فهم المستقبل يرسل الحرف «ف» بمعنى «فهمت»، وإذا لم يفهم يرسل الحرف «ل» بمعنى «لم أفهم».</li>
+   <li>عند إرسال الأعداد يرسل المرسل الحرف «ع» بمعنى «عدد»، وللعودة إلى الحروف يرسل الحرف «ك» بمعنى «كلمة».</li>
+   <li>ترسل الأعداد المركبة من اليسار إلى اليمين؛ فالعدد 512 يرسل: 5 ثم 1 ثم 2.</li>
+  </ol>
+  <div class="callout tip"><strong>مثال من الكتاب:</strong> العدد 512 يُرسل بالترتيب: 5 ← 1 ← 2.</div>
+  <h3>تحقق من فهمك</h3>
+  <div class="question"><p>ماذا يرسل المستقبل إذا فهم الرسالة؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'الحرف ل يعني: لم أفهم.')">الحرف ل</button>
+   <button class="opt" onclick="checkOne(this,true,'صحيح؛ الحرف ف يعني فهمت.')">الحرف ف</button>
+   <button class="opt" onclick="checkOne(this,false,'الحرف ع يستخدم عند إرسال الأعداد.')">الحرف ع</button>
+  </div><div class="feedback"></div></div>
+  <div class="actions"><button class="btn secondary" onclick="go(3)">السابق</button><button class="btn" onclick="go(5)">التالي ←</button></div>
+ </section>
+
+ <section class="panel" data-title="طبّق السيمافور">
+  <h2>🎯 المحطة السادسة: طبّق قواعد السيمافور</h2>
+  <p>اقرأ كل موقف، ثم اختر الإجراء الصحيح وفق قواعد نظام الاتصال الواردة في الدرس.</p>
+  <div class="question"><p>1. انتهى المرسل من إرسال كلمة. ماذا يفعل بعد ذلك؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,true,'أحسنت؛ يعود إلى وضع البداية بعد انتهاء كل كلمة.')">يعود إلى وضع البداية</button>
+   <button class="opt" onclick="checkOne(this,false,'قاعدة الدرس تنص على العودة إلى وضع البداية بعد كل كلمة.')">يبدأ بإرسال كلمة جديدة دون العودة</button>
+   <button class="opt" onclick="checkOne(this,false,'لا يوقف الاتصال؛ بل يعود إلى وضع البداية.')">ينهي الاتصال نهائيًا</button>
+  </div><div class="feedback"></div></div>
+  <div class="question"><p>2. يريد المرسل إرسال حرف مكرر. ما الإجراء الصحيح؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'يجب العودة إلى وضع البداية بين إرسال الحرف المكرر.')">يرسل الحرف مرتين متتاليتين دون توقف</button>
+   <button class="opt" onclick="checkOne(this,true,'صحيح؛ يرسل الحرف ثم يعود إلى وضع البداية ويرسله مرة أخرى.')">يرسل الحرف، ثم يعود إلى وضع البداية، ثم يرسله مرة أخرى</button>
+   <button class="opt" onclick="checkOne(this,false,'لا تستبدل قاعدة الحرف المكرر بإشارة العدد.')">يرسل إشارة العدد</button>
+  </div><div class="feedback"></div></div>
+  <div class="question"><p>3. يريد المرسل الانتقال من إرسال الحروف إلى إرسال الأعداد. أي إشارة يستخدم؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,true,'صحيح؛ الحرف ع يعني عدد.')">الحرف ع</button>
+   <button class="opt" onclick="checkOne(this,false,'الحرف ك يعني كلمة، ويستخدم للعودة إلى الحروف.')">الحرف ك</button>
+   <button class="opt" onclick="checkOne(this,false,'الحرف ف يعني فهمت.')">الحرف ف</button>
+  </div><div class="feedback"></div></div>
+  <div class="question"><p>4. يريد المرسل إرسال العدد 512. ما الترتيب الصحيح؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'الأعداد المركبة ترسل من اليسار إلى اليمين.')">2 ثم 1 ثم 5</button>
+   <button class="opt" onclick="checkOne(this,true,'ممتاز؛ يبدأ بالرقم الموجود يسار العدد: 5 ثم 1 ثم 2.')">5 ثم 1 ثم 2</button>
+   <button class="opt" onclick="checkOne(this,false,'ابدأ من اليسار إلى اليمين: 5 ثم 1 ثم 2.')">1 ثم 5 ثم 2</button>
+  </div><div class="feedback"></div></div>
+  <div class="actions"><button class="btn secondary" onclick="go(4)">السابق</button><button class="btn" onclick="go(6)">التالي ←</button></div>
+ </section>
+
+ <section class="panel" data-title="الاتصال اليوم">
+  <h2>📱 المحطة السابعة: تطور تكنولوجيا الاتصال</h2>
+  <p>تطورت تكنولوجيا الاتصال بشكل كبير خلال العقدين الماضيين، وأصبحت المعلومات متوافرة في أماكن كثيرة من خلال شبكة الإنترنت والهواتف الذكية المحمولة وغيرها من أدوات الاتصال الحديثة.</p>
+  <div class="grid"><div class="tile"><div class="emoji">🚩</div><strong>وسائل الإشارة</strong><br>تساعد على التخاطب عن بُعد باستخدام إشارات متفق عليها.</div><div class="tile"><div class="emoji">🌐</div><strong>الإنترنت</strong><br>أصبحت المعلومات متوافرة من خلال الشبكة.</div><div class="tile"><div class="emoji">📱</div><strong>الهواتف الذكية</strong><br>من أدوات الاتصال الحديثة التي أشار إليها الكتاب.</div></div>
+  <div class="callout"><strong>فكرة أساسية:</strong> يطوّر الإنسان وسائل الاتصال لتسهيل إيصال المعلومات بين الأطراف المختلفة.</div>
+  <div class="question"><p>أي مما يأتي ذكره الكتاب ضمن أدوات الاتصال الحديثة؟</p><div class="options">
+   <button class="opt" onclick="checkOne(this,false,'الأعلام وسيلة إشارة وردت ضمن وسائل التخاطب عن بعد.')">الأعلام الصغيرة فقط</button>
+   <button class="opt" onclick="checkOne(this,true,'صحيح؛ ذكر الكتاب الإنترنت والهواتف الذكية المحمولة.')">الإنترنت والهواتف الذكية المحمولة</button>
+   <button class="opt" onclick="checkOne(this,false,'الأعلام وسيلة إشارة، وليست من أدوات الاتصال الحديثة المذكورة هنا.')">الأعلام المثبتة على عمود فقط</button>
+  </div><div class="feedback"></div></div>
+  <div class="actions"><button class="btn secondary" onclick="go(5)">السابق</button><button class="btn" onclick="go(7)">إلى التقويم الختامي ←</button></div>
+ </section>
+
+ <section class="panel" data-title="التقويم الختامي">
+  <h2>🏆 المحطة الثامنة: تحدّي خبراء الاتصال</h2>
+  <p>أجب عن الأسئلة الثمانية الآتية. لكل سؤال درجة واحدة، وستظهر نتيجتك بعد إنهاء التقويم.</p>
+  <div id="finalQuiz">
+   <div class="question" data-answer="1" data-explain="المستقبل هو الشخص الذي يستقبل المعلومات، أما المرسل فيبدأ بإرسالها."><p>1. في عملية الاتصال، ما العنصر الذي يستقبل المعلومات؟</p><div class="options"><button class="opt">المرسل</button><button class="opt">المستقبل</button><button class="opt">وسيلة الاتصال</button></div></div>
+   <div class="question" data-answer="2" data-explain="سلامة المعلومات تحدد ما إذا كانت المعلومات قد وصلت كاملة أم منقوصة."><p>2. أي معيار نستخدمه لمعرفة ما إذا كانت المعلومات وصلت كاملة؟</p><div class="options"><button class="opt">السرعة</button><button class="opt">الدقة والوضوح</button><button class="opt">سلامة المعلومات</button></div></div>
+   <div class="question" data-answer="0" data-explain="استخدم الإنسان حاسة البصر لمشاهدة إشارات كبيرة من مسافات بعيدة في المناطق المفتوحة."><p>3. لماذا استخدم الإنسان الإشارات المرئية في المناطق المفتوحة؟</p><div class="options"><button class="opt">لأن الإشارات الكبيرة يمكن مشاهدتها من مسافات بعيدة</button><button class="opt">لأنها تمنع وصول المعلومات</button><button class="opt">لأن صوت الإنسان يصل دائمًا إلى أبعد المسافات</button></div></div>
+   <div class="question" data-answer="1" data-explain="السيمافور لغة للتخاطب عن بعد بواسطة أعلام صغيرة ذات أوضاع متفق عليها."><p>4. ما المقصود بلغة السيمافور كما ورد في الدرس؟</p><div class="options"><button class="opt">لغة تعتمد على كتابة الرسائل في الدفاتر</button><button class="opt">لغة للتخاطب عن بعد بواسطة الأعلام</button><button class="opt">وسيلة لقياس سرعة انتقال الصوت</button></div></div>
+   <div class="question" data-answer="2" data-explain="بعد انتهاء كل كلمة يعود المرسل إلى وضع البداية."><p>5. ماذا يفعل المرسل بعد الانتهاء من إرسال كلمة في نظام السيمافور؟</p><div class="options"><button class="opt">يرسل إشارة العدد</button><button class="opt">ينهي الاتصال مباشرة</button><button class="opt">يعود إلى وضع البداية</button></div></div>
+   <div class="question" data-answer="0" data-explain="الحرف ع يعني عدد، ويستخدم عند الانتقال إلى إرسال الأعداد."><p>6. أي حرف يرسله المرسل عند الانتقال إلى إرسال الأعداد؟</p><div class="options"><button class="opt">ع</button><button class="opt">ك</button><button class="opt">ف</button></div></div>
+   <div class="question" data-answer="1" data-explain="ترسل الأعداد المركبة من اليسار إلى اليمين؛ لذلك يرسل 512 بالترتيب 5 ثم 1 ثم 2."><p>7. وفق قاعدة السيمافور، كيف يرسل العدد 512؟</p><div class="options"><button class="opt">2 ثم 1 ثم 5</button><button class="opt">5 ثم 1 ثم 2</button><button class="opt">1 ثم 2 ثم 5</button></div></div>
+   <div class="question" data-answer="2" data-explain="ذكر الكتاب الإنترنت والهواتف الذكية المحمولة ضمن أدوات الاتصال الحديثة."><p>8. أي مجموعة تضم أدوات اتصال حديثة ذكرها الكتاب؟</p><div class="options"><button class="opt">الأعلام والعمود فقط</button><button class="opt">الإشارات المرئية وحدها</button><button class="opt">الإنترنت والهواتف الذكية المحمولة</button></div></div>
+  </div>
+  <div class="actions"><button class="btn secondary" onclick="go(6)">السابق</button><button class="btn teal" id="gradeBtn" onclick="gradeQuiz()">اعرض نتيجتي</button><button class="btn secondary" onclick="resetQuiz()">إعادة التقويم</button></div>
+  <div id="result" class="callout tip hidden" aria-live="polite"></div>
+ </section>
+</main>
+<footer>درس تفاعلي تعليمي | التكنولوجيا – الصف الخامس الأساسي</footer>
+<script>
+const panels=[...document.querySelectorAll('.panel')],steps=document.getElementById('steps');let current=0;
+panels.forEach((p,i)=>{let b=document.createElement('button');b.className='stepdot'+(i===0?' active':'');b.textContent=(i+1)+' · '+p.dataset.title;b.onclick=()=>go(i);steps.appendChild(b)});
+function go(i){current=Math.max(0,Math.min(panels.length-1,i));panels.forEach((p,j)=>p.classList.toggle('active',j===current));[...steps.children].forEach((b,j)=>{b.classList.toggle('active',j===current);b.classList.toggle('done',j<current)});let pct=Math.round((current+1)/panels.length*100);document.getElementById('progressText').textContent=`المحطة ${current+1} من ${panels.length}`;document.getElementById('progressPct').textContent=pct+'%';document.getElementById('progressFill').style.width=pct+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function checkOne(btn,correct,msg){let q=btn.closest('.question');q.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.remove('selected')});btn.classList.add(correct?'correct':'wrong');let f=q.querySelector('.feedback');if(f){f.textContent=msg;f.className='feedback show '+(correct?'good':'bad')}}
+document.querySelectorAll('#finalQuiz .question').forEach(q=>{q.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{q.dataset.chosen=i;q.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected','correct','wrong'));b.classList.add('selected')})});
+function gradeQuiz(){let qs=[...document.querySelectorAll('#finalQuiz .question')],score=0;qs.forEach(q=>{let ans=Number(q.dataset.answer),chosen=q.dataset.chosen;q.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===ans)b.classList.add('correct');if(chosen!==undefined&&Number(chosen)===i&&i!==ans)b.classList.add('wrong')});let f=q.querySelector('.feedback');if(!f){f=document.createElement('div');f.className='feedback';q.appendChild(f)}f.textContent=q.dataset.explain;f.classList.add('show',chosen!==undefined&&Number(chosen)===ans?'good':'bad');if(chosen!==undefined&&Number(chosen)===ans)score++});let r=document.getElementById('result');r.classList.remove('hidden');r.innerHTML=`<strong>نتيجتك: ${score} من 8</strong><br>${score===8?'ممتاز! أتقنت مفاهيم الدرس.':score>=6?'أحسنت! راجع التغذية الراجعة لتثبيت ما تعلمته.':score>=4?'بداية جيدة. أعد مراجعة المحطات التي تحتاج إلى تدريب.':'لا بأس، راجع الدرس ثم حاول مرة أخرى.'}`;document.getElementById('gradeBtn').disabled=true;r.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function resetQuiz(){let qs=[...document.querySelectorAll('#finalQuiz .question')];qs.forEach(q=>{delete q.dataset.chosen;q.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('selected','correct','wrong')});let f=q.querySelector('.feedback');if(f)f.remove()});document.getElementById('result').classList.add('hidden');document.getElementById('gradeBtn').disabled=false}
+</script>
+</body></html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أبطال التكنولوجيا · لعبة الدرس الأول</title>
+<style>
+:root{--navy:#0c3b5e;--teal:#1a9fa0;--gold:#e0a526;--bg:#eef7f8;--ink:#0d2f35;--muted:#4f6b70;--ok:#14764a;--bad:#b42318;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#dff3f4,#f7fbfc);color:var(--ink);min-height:100vh;padding:14px}
+.wrap{max-width:640px;margin:0 auto}
+.top{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;border-radius:18px;padding:14px 16px;text-align:center}
+.top h1{margin:.1em 0;font-size:1.35rem}
+.hud{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-weight:700}
+.bar{height:10px;border-radius:99px;background:#d6ecee;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s}
+.station{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(12,59,94,.08);margin-top:12px;display:none;animation:in .45s ease}
+.station.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;background:var(--gold);color:#2a1a00;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.9rem}
+h2{margin:.5em 0 .3em;color:var(--navy);font-size:1.15rem}
+.q{font-weight:700;margin:.4em 0 .6em;font-size:1.02rem}
+button.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1rem;padding:12px 14px;margin:8px 0;border:2px solid #cfe6e9;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;min-height:48px;transition:transform .15s,border-color .2s,background .2s}
+button.opt:hover{border-color:var(--teal);transform:translateY(-1px)}
+button.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.opt.ok{border-color:var(--ok);background:#e7f6ee;color:var(--ok);font-weight:700}
+button.opt.no{border-color:var(--bad);background:#fdecea;color:var(--bad)}
+button.opt:disabled{cursor:default;transform:none}
+.pair-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px}
+.chip{border:2px solid #cfe6e9;border-radius:12px;padding:10px;background:#fff;font:inherit;cursor:pointer;min-height:48px}
+.chip.sel{border-color:var(--gold);background:#fff7e2}
+.chip.done{border-color:var(--ok);background:#e7f6ee;color:var(--ok);cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-weight:600;display:none;line-height:1.7}
+.fb.show{display:block;animation:in .4s ease}
+.fb.ok{background:#e7f6ee;color:var(--ok)}
+.fb.no{background:#fdecea;color:var(--bad)}
+.next{margin-top:12px;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%;min-height:48px;display:none}
+.next.show{display:block}
+.end{text-align:center}
+.trophy{font-size:64px;margin:6px 0}
+.score{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.restart{margin-top:12px;background:var(--gold);color:#2a1a00;border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="badge">الدرس الأول · التكنولوجيا في كل زمان</div><h1>🚀 أبطال التكنولوجيا</h1><div>5 محطات · تحدٍّ لكل محطة</div></div>
+  <div class="hud"><span id="stLabel">المحطة 1 من 5</span><span id="pts">⭐ 0 نقطة</span></div>
+  <div class="bar"><i id="prog"></i></div>
+
+  <section class="station" data-s="1">
+    <h2>المحطة 1: أداة الإنسان القديم</h2>
+    <div class="q">أي الأدوات التالية استخدمها الإنسان قديمًا في إعداد طعامه؟</div>
+    <div id="s1"></div>
+    <div class="fb" id="f1"></div><button class="next" data-next="1">المحطة التالية ←</button>
+  </section>
+
+  <section class="station" data-s="2">
+    <h2>المحطة 2: وصّل الأداة بمجالها</h2>
+    <div class="q">اختر الأداة ثم اختر المجال المناسب لها. وصّل الثلاث أدوات بمجالاتها:</div>
+    <div class="pair-wrap"><div class="col" id="tools"></div><div class="col" id="fields"></div></div>
+    <div class="fb" id="f2"></div><button class="next" data-next="2">المحطة التالية ←</button>
+  </section>
+
+  <section class="station" data-s="3">
+    <h2>المحطة 3: أكمل الجملة</h2>
+    <div class="q">نظام آلي يجمّع قطع السيارات دون تدخل الإنسان في كل خطوة، وهذا مثال على ........</div>
+    <div id="s3"></div>
+    <div class="fb" id="f3"></div><button class="next" data-next="3">المحطة التالية ←</button>
+  </section>
+
+  <section class="station" data-s="4">
+    <h2>المحطة 4: صح أم خطأ؟</h2>
+    <div class="q">حدد لكل عبارة صح أو خطأ:</div>
+    <div id="s4"></div>
+    <div class="fb" id="f4"></div><button class="next" data-next="4">المحطة الأخيرة ←</button>
+  </section>
+
+  <section class="station" data-s="5">
+    <h2>المحطة 5: موقف الملك</h2>
+    <div class="q">تورّمت قدما الملك في الطرق الوعرة. أيّ حل تختاره؟</div>
+    <div id="s5"></div>
+    <div class="fb" id="f5"></div><button class="next" data-next="5">انتهى التحدي ←</button>
+  </section>
+
+  <section class="station end" data-s="6">
+    <div class="trophy">🏆</div>
+    <h2>بطل التكنولوجيا!</h2>
+    <div class="score" id="final"></div>
+    <p id="msg"></p>
+    <button class="restart" id="again">العب مرة ثانية</button>
+  </section>
+</div>
+
+<script>
+(function(){
+  var TOTAL_STATIONS = 5, cur = 1, points = 0, MAX = 100;
+  var PER = 20; // نقاط المحطة كاملة عند الإجابة الصحيحة من المرة الأولى، ونصفها بعد المحاولة الثانية
+
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  function addPts(n){ points += n; $('pts').textContent = '⭐ ' + points + ' نقطة'; }
+  function feedback(id, ok, text){ var f = $(id); f.className = 'fb show ' + (ok ? 'ok' : 'no'); f.textContent = text; }
+  function showNext(s){ document.querySelector('.station[data-s="'+s+'"] .next').classList.add('show'); }
+  function setProgress(){ $('prog').style.width = ((cur-1)/TOTAL_STATIONS*100) + '%'; }
+
+  // ---- المحطة 1: اختيار من متعدد ----
+  function st1(){
+    var box = $('s1'); box.textContent = '';
+    var opts = [['الصحون الفخارية',true,'الصحون الفخارية استخدمها الإنسان قديمًا في إعداد طعامه.'],['الجرار الزراعي',false,'الجرار أداة حديثة ظهرت بعد تطور الزراعة.'],['الحاسوب',false,'الحاسوب من الأجهزة الحديثة، ولم يعرفه الإنسان قديمًا.'],['الهاتف الذكي',false,'الهاتف الذكي اختراع حديث، والإنسان القديم لم يعرفه.']];
+    var tries = 0;
+    opts.forEach(function(o){
+      var b = el('button','opt',o[0]);
+      b.addEventListener('click', function(){
+        if(b.disabled) return;
+        if(o[1]){ b.classList.add('ok'); box.querySelectorAll('button').forEach(function(x){x.disabled=true;}); feedback('f1', true, '✓ أحسنت! ' + o[2]); addPts(tries ? PER/2 : PER); showNext(1); }
+        else { tries++; b.classList.add('no'); b.disabled = true; feedback('f1', false, '✗ ليست الإجابة. ' + o[2] + (tries>=2 ? ' الإجابة الصحيحة: الصحون الفخارية.' : ' حاول مرة ثانية.')); if(tries>=2){ box.querySelectorAll('button').forEach(function(x){x.disabled=true;}); box.querySelectorAll('button').forEach(function(x){ if(x.textContent==='الصحون الفخارية') x.classList.add('ok'); }); showNext(1); } }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // ---- المحطة 2: توصيل ----
+  function st2(){
+    var tools = [['ميزان الحرارة الرقمي','الطب'],['الجرار الزراعي','الزراعة'],['الهاتف الذكي','الاتصالات']];
+    var tb = $('tools'), fb = $('fields'); tb.textContent = ''; fb.textContent = '';
+    var selTool = null, matched = 0, tries = 0;
+    var toolChips = tools.map(function(t){ var c = el('button','chip',t[0]); c.addEventListener('click', function(){ if(c.classList.contains('done')) return; toolChips.forEach(function(x){x.classList.remove('sel');}); c.classList.add('sel'); selTool = t; }); tb.appendChild(c); return c; });
+    var order = shuffle(tools.map(function(t){return t[1];}));
+    order.forEach(function(field){
+      var c = el('button','chip',field);
+      c.addEventListener('click', function(){
+        if(!selTool || c.classList.contains('done')) return;
+        if(selTool[1] === field){
+          var tc = toolChips.filter(function(x){return x.classList.contains('sel');})[0];
+          tc.classList.remove('sel'); tc.classList.add('done'); c.classList.add('done'); matched++;
+          feedback('f2', true, '✓ صحيح: ' + selTool[0] + ' يخدم مجال ' + field + '.');
+          addPts(matched===3 && tries===0 ? PER : Math.round(PER/3));
+          selTool = null;
+          if(matched===3){ feedback('f2', true, '✓ أحسنت! وصلت الأدوات الثلاث بمجالاتها.'); showNext(2); }
+        } else {
+          tries++; feedback('f2', false, '✗ غير مناسب: ' + selTool[0] + ' لا يخدم مجال ' + field + '. فكّر في الاستخدام الرئيسي للأداة.');
+        }
+      });
+      fb.appendChild(c);
+    });
+  }
+
+  // ---- المحطة 3: إكمال الجملة ----
+  function st3(){
+    var box = $('s3'); box.textContent = '';
+    var opts = [['الأتمتة',true],['الزراعة',false],['الطب',false]];
+    shuffle(opts.slice()).forEach(function(o){
+      var b = el('button','opt',o[0]);
+      b.addEventListener('click', function(){
+        if(b.disabled) return;
+        if(o[1]){ b.classList.add('ok'); box.querySelectorAll('button').forEach(function(x){x.disabled=true;}); feedback('f3', true, '✓ أحسنت! الأتمتة هي تنفيذ الأعمال بشكل تلقائي باستخدام الأجهزة والأنظمة.'); addPts(PER); showNext(3); }
+        else { b.classList.add('no'); b.disabled = true; feedback('f3', false, '✗ ليست الإجابة. فكّر في: ما الذي ينفذ العمل تلقائيًا بدون تدخل الإنسان؟ حاول مرة ثانية.'); }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // ---- المحطة 4: صح وخطأ ----
+  function st4(){
+    var box = $('s4'); box.textContent = '';
+    var items = [
+      ['التكنولوجيا تساعد الإنسان على توفير الوقت والجهد.', true, 'صحيح، لأن الأدوات الحديثة تسرّع الإنجاز وتخفف الجهد البدني.'],
+      ['الأدوات القديمة كانت أسرع في إنجاز الأعمال من الأدوات الحديثة.', false, 'خطأ، فالأدوات الحديثة أسرع بكثير في إنجاز الأعمال.'],
+      ['الجرار الزراعي يخفف الجهد البدني على المزارع.', true, 'صحيح، لأنه يقوم بحراثة الأرض بدلًا من الجهد اليدوي الشاق.']
+    ];
+    var done = 0, wrong = 0;
+    items.forEach(function(it, idx){
+      var row = el('div','');
+      row.style.margin = '10px 0';
+      row.appendChild(el('div','q',it[0]));
+      var yes = el('button','opt','صح'), no = el('button','opt','خطأ');
+      [yes,no].forEach(function(b){ b.style.display='inline-block'; b.style.width='48%'; b.style.margin='4px 1%'; });
+      var answered = false;
+      function pick(val, btn){
+        if(answered) return; answered = true;
+        var ok = (val === it[1]);
+        btn.classList.add(ok ? 'ok' : 'no');
+        yes.disabled = no.disabled = true;
+        if(!ok){ (val ? no : yes).classList.add('ok'); wrong++; }
+        if(ok) addPts(Math.round(PER/3));
+        feedback('f4', ok, (ok ? '✓ ' : '✗ ') + it[2]);
+        done++;
+        if(done===items.length){ showNext(4); }
+      }
+      yes.addEventListener('click', function(){ pick(true, yes); });
+      no.addEventListener('click', function(){ pick(false, no); });
+      row.appendChild(yes); row.appendChild(no);
+      box.appendChild(row);
+    });
+  }
+
+  // ---- المحطة 5: موقف ----
+  function st5(){
+    var box = $('s5'); box.textContent = '';
+    var opts = [['تغطية شوارع المدينة كلها بالجلد',false,'هذا حل مكلف ويحتاج مواد كثيرة، ولا يعالج المشكلة بشكل مباشر.'],['قطعة جلد صغيرة تحت قدمي الملك فقط',true,'أحسنت! هذا الحل يعالج المشكلة مباشرة ويحتاج مواد أقل.'],['ترك الطرق كما هي دون أي حل',false,'هذا لا يحل المشكلة، فالملك يحتاج إلى حل يخفف ألم قدميه.']];
+    shuffle(opts.slice()).forEach(function(o){
+      var b = el('button','opt',o[0]);
+      b.addEventListener('click', function(){
+        if(b.disabled) return;
+        if(o[1]){ b.classList.add('ok'); box.querySelectorAll('button').forEach(function(x){x.disabled=true;}); feedback('f5', true, '✓ ' + o[2]); addPts(PER); showNext(5); }
+        else { b.classList.add('no'); b.disabled = true; feedback('f5', false, '✗ ' + o[2] + ' حاول مرة ثانية.'); }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  var inits = {1:st1, 2:st2, 3:st3, 4:st4, 5:st5};
+  function go(n){
+    document.querySelectorAll('.station').forEach(function(s){ s.classList.remove('on'); });
+    document.querySelectorAll('.fb').forEach(function(f){ f.className='fb'; f.textContent=''; });
+    cur = n;
+    var sec = document.querySelector('.station[data-s="'+n+'"]');
+    sec.classList.add('on');
+    if(inits[n]) inits[n]();
+    $('stLabel').textContent = n<=TOTAL_STATIONS ? 'المحطة ' + n + ' من ' + TOTAL_STATIONS : 'النتيجة';
+    setProgress();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.next').forEach(function(b){
+    b.addEventListener('click', function(){
+      var n = parseInt(b.getAttribute('data-next'),10);
+      if(n === TOTAL_STATIONS){ showEnd(); } else { go(n+1); }
+    });
+  });
+  function showEnd(){
+    document.querySelectorAll('.station').forEach(function(s){ s.classList.remove('on'); });
+    var sec = document.querySelector('.station[data-s="6"]'); sec.classList.add('on');
+    $('prog').style.width = '100%';
+    $('stLabel').textContent = 'النتيجة';
+    $('final').textContent = points + ' من ' + MAX + ' نقطة';
+    var m = points >= 90 ? 'مذهل! أنت خبير في تكنولوجيا الحياة.' : points >= 60 ? 'رائع! فهمت أغلب أفكار الدرس.' : 'محاولة جيدة! راجع الشرح وحاول مرة ثانية.';
+    $('msg').textContent = m;
+  }
+  $('again').addEventListener('click', function(){ points = 0; $('pts').textContent = '⭐ 0 نقطة'; go(1); });
+  go(1);
+})();
+</script>
+</body>
+</html>

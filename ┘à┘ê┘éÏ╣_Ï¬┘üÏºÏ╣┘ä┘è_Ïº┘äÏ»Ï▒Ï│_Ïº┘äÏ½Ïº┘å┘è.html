@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f6c78">
+<title>تأثير التكنولوجيا في الحياة | الصف الخامس الأساسي</title>
+<style>
+:root {
+  --ink: #163042;
+  --muted: #526b7a;
+  --teal: #0f6c78;
+  --teal-light: #17969e;
+  --amber: #e89b2d;
+  --amber-bg: #fff6e5;
+  --mint: #e6f7f5;
+  --paper: #ffffff;
+  --bg-top: #e8f5f7;
+  --bg-bot: #f6f3ea;
+  --line: #d6e6eb;
+  --good: #158052;
+  --good-bg: #e7f8ef;
+  --bad: #b84239;
+  --bad-bg: #ffefed;
+  --shadow: 0 12px 32px rgba(15, 76, 89, 0.10);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(155deg, var(--bg-top) 0%, #f4f9fa 50%, var(--bg-bot) 100%);
+  color: var(--ink);
+  line-height: 1.75;
+  min-height: 100vh;
+}
+/* Splash Screen */
+#splash {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top right, #c7ecee 0%, #eef7f8 45%, #f9efe0 100%);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+#splash.leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+.splash-card {
+  max-width: 780px;
+  width: 100%;
+  background: var(--paper);
+  border-radius: 28px;
+  padding: clamp(24px, 5vw, 44px);
+  box-shadow: 0 18px 48px rgba(15, 85, 98, 0.16);
+  text-align: center;
+  border: 2px solid #d5ecee;
+  position: relative;
+  overflow: hidden;
+}
+.badge-unit {
+  display: inline-block;
+  background: var(--mint);
+  color: var(--teal);
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  border: 1px solid #bce4e0;
+}
+.splash-card h1 {
+  font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+  color: var(--teal);
+  margin: 8px 0 12px;
+}
+.splash-sub {
+  font-size: clamp(1.08rem, 2.5vw, 1.3rem);
+  color: #345266;
+  margin: 0 auto 22px;
+  max-width: 600px;
+}
+.time-bridge {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #f3fbfb, #fff8eb);
+  border: 1px solid #e1ecee;
+  border-radius: 22px;
+  padding: 18px;
+  margin: 18px 0 26px;
+}
+.era-box {
+  padding: 12px;
+  border-radius: 16px;
+}
+.era-past { background: #fff3dc; border: 1px dashed #e2b86b; }
+.era-present { background: #e3f6f7; border: 1px solid #9ad9de; }
+.era-icons { font-size: 2.1rem; letter-spacing: 4px; margin-bottom: 6px; }
+.era-title { font-weight: bold; font-size: 1.05rem; color: var(--ink); }
+.bridge-arrow { font-size: 2rem; color: var(--amber); font-weight: bold; }
+.btn-start {
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  color: #fff;
+  border: 0;
+  border-radius: 18px;
+  padding: 15px 38px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(15, 108, 120, 0.32);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 108, 120, 0.4); }
+
+/* Main App */
+#app { display: none; }
+#app.visible { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+header.topbar {
+  background: linear-gradient(115deg, #0f6c78, #19959c);
+  color: #fff;
+  padding: 16px 18px 20px;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 6px 20px rgba(15, 85, 98, 0.16);
+}
+.wrap { max-width: 1020px; margin: auto; padding: 0 14px; }
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.header-title { font-size: 1.25rem; font-weight: bold; margin: 0; }
+.help-trigger {
+  background: #ffd166;
+  color: #2b2100;
+  border: 0;
+  border-radius: 14px;
+  padding: 9px 16px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.help-trigger:hover { background: #ffda80; }
+.prog-wrap {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.28);
+  height: 11px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  width: 14%;
+  background: #ffd166;
+  transition: width 0.35s ease;
+}
+.prog-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-top: 5px;
+  color: #e6ffff;
+}
+
+/* Guide Character Banner */
+.guide-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 2px solid #cbe7ea;
+  border-radius: 20px;
+  padding: 13px 18px;
+  margin: 16px auto 12px;
+  box-shadow: 0 6px 18px rgba(15, 85, 98, 0.07);
+}
+.guide-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd166, #f4a261);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+.guide-name { font-size: 0.85rem; font-weight: bold; color: var(--teal); }
+.guide-msg { margin: 2px 0 0; font-size: 1.02rem; color: var(--ink); font-weight: 500; }
+
+/* Station Tabs */
+.nav-pills {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 6px 2px 12px;
+}
+.pill-btn {
+  flex: 0 0 auto;
+  border: 1px solid #cde0e5;
+  background: #fff;
+  color: #365669;
+  border-radius: 22px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.pill-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.pill-btn.done { background: #e3f7ef; color: var(--good); border-color: #b4e4ce; }
+
+/* Main Panel */
+.panel {
+  display: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 32px);
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.panel.active { display: block; animation: fadeIn 0.3s ease; }
+.kicker { color: var(--teal-light); font-weight: bold; font-size: 0.92rem; }
+h2 { margin: 4px 0 14px; font-size: clamp(1.35rem, 3.2vw, 1.85rem); color: var(--teal); }
+h3 { margin: 16px 0 8px; font-size: 1.15rem; color: #1b4e63; }
+
+/* Cards & Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 14px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 13px; margin: 14px 0; }
+
+.scene-card {
+  border-radius: 18px;
+  padding: 16px;
+  border: 2px solid #dcebef;
+  background: #f9fcfd;
+}
+.scene-card.past { background: #fff9ed; border-color: #eed39e; }
+.scene-card.present { background: #eef9fa; border-color: #a9dde2; }
+.scene-emoji { font-size: 2.5rem; margin-bottom: 6px; }
+
+/* Interactive Clickable Cards */
+.flip-card {
+  background: #f7fbfc;
+  border: 2px solid #d3e7ec;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.flip-card:hover { transform: translateY(-3px); border-color: var(--teal-light); }
+.flip-card.revealed { background: #fff9eb; border-color: var(--amber); }
+.flip-card.revealed-present { background: #e8f8f9; border-color: var(--teal); }
+.flip-ico { font-size: 2.6rem; margin-bottom: 6px; }
+.flip-title { font-weight: bold; font-size: 1.08rem; color: var(--ink); }
+.flip-hint { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+.flip-detail {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #d3c39e;
+  font-size: 0.96rem;
+  color: #243e4d;
+  text-align: right;
+}
+.flip-card.revealed .flip-detail,
+.flip-card.revealed-present .flip-detail { display: block; }
+
+/* Callouts & Objectives */
+.callout {
+  background: #eef8f9;
+  border-right: 5px solid var(--teal);
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+.callout.amber { background: var(--amber-bg); border-right-color: var(--amber); }
+.obj-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.obj-list li {
+  background: #f5fbfb;
+  border: 1px solid #d5ecee;
+  border-radius: 14px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+/* Interactive Questions */
+.q-box {
+  background: #f6f9fc;
+  border: 1px solid #d7e5ee;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 18px 0;
+}
+.q-title { font-weight: bold; font-size: 1.05rem; margin: 0 0 12px; color: #163b50; }
+.opts { display: grid; gap: 9px; }
+.opt-btn {
+  width: 100%;
+  text-align: right;
+  background: #fff;
+  border: 2px solid #d3e1ea;
+  border-radius: 13px;
+  padding: 11px 15px;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: 0.18s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--teal-light); background: #f0f9fa; }
+.opt-btn.correct { background: var(--good-bg); border-color: var(--good); color: #0e5c3a; font-weight: bold; }
+.opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #8c2b23; }
+.fb {
+  display: none;
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.96rem;
+}
+.fb.show { display: block; animation: fadeIn 0.25s ease; }
+.fb.good { background: var(--good-bg); color: #0e5c3a; border: 1px solid #a9dfc5; }
+.fb.bad { background: var(--bad-bg); color: #8c2b23; border: 1px solid #f0b8b3; }
+
+/* Matching Activity */
+.match-grid { display: grid; gap: 10px; margin: 14px 0; }
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  background: #f8fbfc;
+  border: 1px solid #d9e8ed;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+.match-row select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 11px;
+  border: 2px solid #c6dce3;
+  font-size: 0.98rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Comparison Interactive Cards */
+.comp-pair {
+  background: #fdfdfd;
+  border: 2px solid #dce9ee;
+  border-radius: 18px;
+  padding: 16px;
+  margin: 14px 0;
+}
+.comp-visuals {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.comp-side { padding: 12px; border-radius: 14px; }
+.comp-side.old { background: #fff5e1; border: 1px solid #ebd09e; }
+.comp-side.new { background: #e6f7f8; border: 1px solid #a5dbe0; }
+.comp-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 4px;
+}
+.old .comp-badge { background: #f3d79b; color: #5c3d00; }
+.new .comp-badge { background: #b2e4e8; color: #094c54; }
+.comp-reveal {
+  display: none;
+  margin-top: 10px;
+  background: #eef9f4;
+  border: 1px solid #b6e3ce;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #11593a;
+  font-weight: 500;
+}
+.comp-reveal.show { display: block; }
+
+/* Differentiated Challenge */
+.level-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.lvl-btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 13px;
+  border-radius: 16px;
+  border: 2px solid #d1e3e9;
+  background: #f7fbfc;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+.lvl-btn.active { border-color: var(--teal); background: #e3f5f6; color: var(--teal); }
+.lvl-pane { display: none; }
+.lvl-pane.active { display: block; animation: fadeIn 0.25s ease; }
+
+/* Buttons & Navigation */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: #0c5862; }
+.btn-sec { background: #e6eff2; color: #284859; }
+.btn-amber { background: var(--amber); color: #2a1d00; }
+
+/* Support Modal */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 42, 54, 0.55);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  border-radius: 24px;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  border: 3px solid #ffd166;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e3eef2;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.close-modal {
+  background: #f0f4f7;
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Summary Diagram */
+.summary-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.flow-step {
+  background: linear-gradient(160deg, #f3fbfb, #fff9ec);
+  border: 2px solid #cde4e8;
+  border-radius: 18px;
+  padding: 15px;
+  text-align: center;
+}
+.flow-step .ico { font-size: 2.2rem; }
+.flow-step h4 { margin: 6px 0 4px; color: var(--teal); }
+
+@media (max-width: 640px) {
+  .time-bridge, .comp-visuals, .match-row { grid-template-columns: 1fr; }
+  .bridge-arrow { transform: rotate(90deg); }
+  .actions .btn { flex: 1; }
+}
+</style>
+</head>
+<body><div id="lesson-goals" dir="rtl" style="max-width:640px;margin:14px auto;padding:14px 18px;background:#fff;border:2px solid #1a9fa0;border-radius:16px;font-family:Segoe UI,Tahoma,Arial,sans-serif;color:#0d2f35;line-height:1.8"><h2 style="margin:0 0 6px;color:#0c3b5e;font-size:20px">🎯 أهداف الدرس الثاني</h2><ol style="padding-inline-start:22px;margin:0"><li style="margin:6px 0">أن يقارن بين الأدوات التكنولوجية القديمة والحديثة.</li><li style="margin:6px 0">أن يحدد أثر تطور التكنولوجيا في سرعة إنجاز الأعمال.</li><li style="margin:6px 0">أن يستنتج أثر تطور التكنولوجيا في تقليل الجهد المبذول.</li><li style="margin:6px 0">أن يستنتج دور التكنولوجيا في تسهيل حياة الإنسان.</li></ol></div>
+
+<!-- شاشة البداية -->
+<section id="splash">
+  <div class="splash-card">
+    <span class="badge-unit">وحدة «التكنولوجيا في حياتنا» · الصف الخامس الأساسي</span>
+    <h1>🌍 تأثير التكنولوجيا في الحياة</h1>
+    <p class="splash-sub">هل تتخيل كيف كانت حياة الإنسان قديمًا؟ وكيف أصبحت اليوم؟</p>
+    <div class="time-bridge" aria-label="الانتقال من الماضي إلى الحاضر">
+      <div class="era-box era-past">
+        <div class="era-icons">🐂 🐪 ☎️ 🌡️</div>
+        <div class="era-title">أدوات الماضي</div>
+        <div style="font-size:0.9rem;color:#6c5328;">جهد كبير ووقت أطول</div>
+      </div>
+      <div class="bridge-arrow">⬅️</div>
+      <div class="era-box era-present">
+        <div class="era-icons">🚜 ✈️ 📱 🩺</div>
+        <div class="era-title">أدوات الحاضر</div>
+        <div style="font-size:0.9rem;color:#125b63;">سرعة في التنفيذ وجهد أقل</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startJourney()">ابدأ رحلتي 🚀</button>
+  </div>
+</section>
+
+<!-- التطبيق التفاعلي الرئيسي -->
+<div id="app">
+  <header class="topbar">
+    <div class="wrap">
+      <div class="header-row">
+        <p class="header-title">🧭 رحلة عبر الزمن: تأثير التكنولوجيا في الحياة</p>
+        <button class="help-trigger" onclick="openHelp()">💡 أحتاج إلى مساعدة</button>
+      </div>
+      <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-meta">
+        <span id="progLabel">المحطة 1 من 7</span>
+        <span id="progPct">14%</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- المرشد الكرتوني -->
+    <div class="guide-box" aria-live="polite">
+      <div class="guide-avatar" id="guideAvatar">🤖</div>
+      <div>
+        <div class="guide-name">المرشد الذكي «مُكتشف»</div>
+        <p class="guide-msg" id="guideMsg">مرحبًا بك يا بطل! سنبدأ رحلتنا بملاحظة الفرق بين أدوات الماضي والحاضر.</p>
+      </div>
+    </div>
+
+    <!-- شريط التنقل بين المحطات -->
+    <nav class="nav-pills" id="navPills" aria-label="محطات الدرس"></nav>
+
+    <!-- 0. التهيئة والأهداف التعليمية -->
+    <section class="panel active" data-title="التهيئة والأهداف" data-guide="تأمّل المشهدين جيدًا، ثم أجب عن الأسئلة التمهيدية لننطلق معًا!">
+      <span class="kicker">البداية · التهيئة والتمهيد</span>
+      <h2>👀 قارن بين مشهدين من الماضي والحاضر</h2>
+      <div class="grid-2">
+        <div class="scene-card past">
+          <div class="scene-emoji">🐂🌾</div>
+          <strong>مشهد من الماضي</strong>
+          <p>مزارع يحرث الأرض مستعينًا بالحيوانات والمحراث الخشبي البسيط تحت أشعة الشمس لساعات طويلة.</p>
+        </div>
+        <div class="scene-card present">
+          <div class="scene-emoji">🚜🌾</div>
+          <strong>مشهد من الحاضر</strong>
+          <p>مزارع يستخدم الجرّار الزراعي الحديث لحراثة مساحة واسعة من الأرض بسرعة وانتظام.</p>
+        </div>
+      </div>
+
+      <div class="q-box" id="warmupQ1">
+        <p class="q-title">1. ماذا تلاحظ في المشهدين؟ وهل ترى اختلافًا بين الأدوات المستخدمة؟</p>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleMcq(this, true, 'أحسنت الملاحظة! في الماضي استُخدمت الحيوانات والمحراث البسيط، وفي الحاضر ظهر الجرّار الزراعي الحديث.', 'لاحظ أداة الحراثة في الصورتين: هل هي نفسها في الماضي والحاضر؟ فكّر وحاول مرة أخرى.')">نعم، في الماضي استُخدمت الحيوانات والمحراث البسيط، وفي الحاضر استُخدم الجرّار الزراعي.</button>
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'انظر إلى الصورتين مرة أخرى: في الأولى حيوانات ومحراث، وفي الثانية جرّار زراعي. أعد المحاولة.')">لا يوجد أي اختلاف؛ الأداة المستخدمة في المشهدين واحدة.</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+
+      <div class="q-box" id="warmupQ2">
+        <p class="q-title">2. لماذا تتغير الأدوات مع مرور الزمن؟</p>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'فكّر في الجهد والوقت اللذين يحتاجهما الفلاح في الحراثة. جرّب إجابة أخرى.')">لجعل الأعمال أصعب وأبطأ مما كانت عليه.</button>
+          <button class="opt-btn" onclick="handleMcq(this, true, 'رائع! تتغير الأدوات لتسهيل أعمال الإنسان وتقليل الجهد المبذول وزيادة سرعة التنفيذ.', 'تذكّر هدف الإنسان من تطوير أدواته في حياته اليومية، وحاول مجددًا.')">لتسهيل أعمال الإنسان، وتقليل الجهد المبذول، وإنجازها بسرعة أكبر.</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+
+      <div class="callout amber" id="transitionBanner" style="display:none;">
+        <strong>✨ هيا بنا نكتشف كيف أثّر تطور التكنولوجيا في حياة الإنسان!</strong>
+      </div>
+
+      <h3>🎯 أهداف رحلتنا التعليمية</h3>
+      <ul class="obj-list">
+        <li><span>1️⃣</span> أن يتعرّف الطالب الأدوات القديمة والحديثة في مجالات: الزراعة، النقل والمواصلات، الاتصالات الهاتفية، والطب.</li>
+        <li><span>2️⃣</span> أن يقارن الطالب بين الأدوات القديمة والحديثة من حيث <strong>سرعة التنفيذ</strong> و<strong>الجهد المبذول</strong>.</li>
+        <li><span>3️⃣</span> أن يستنتج الطالب أثر تطور التكنولوجيا في تسهيل حياة الإنسان وتوفير وقته وجهده.</li>
+      </ul>
+
+      <div class="actions">
+        <span></span>
+        <button class="btn btn-primary" onclick="goStation(1)">انطلق إلى المحطة الأولى ←</button>
+      </div>
+    </section>
+
+    <!-- 1. المحطة الأولى: نافذة على الماضي -->
+    <section class="panel" data-title="نافذة على الماضي" data-guide="انقر على كل بطاقة من أدوات الماضي لتكتشف وظيفتها في حياة الإنسان قديمًا!">
+      <span class="kicker">المحطة الأولى</span>
+      <h2>🏛️ نافذة على الماضي</h2>
+      <p>في الماضي، اعتمد الإنسان على أدوات ووسائل بسيطة لإنجاز أعماله اليومية. <strong>انقر على كل أداة</strong> لتكتشف وظيفتها:</p>
+
+      <div class="grid-4">
+        <div class="flip-card" onclick="revealCard(this, 'revealed')">
+          <div class="flip-ico">🐂</div>
+          <div class="flip-title">المحراث والحيوانات</div>
+          <div class="flip-hint">اضغط لاكتشاف الوظيفة</div>
+          <div class="flip-detail"><strong>المجال: الزراعة</strong><br>استخدم الإنسان الحيوانات والمحراث البسيط في حراثة الأرض الزراعية، وكان ذلك يتطلب جهدًا بدنيًا كبيرًا ووقتًا طويلًا.</div>
+        </div>
+        <div class="flip-card" onclick="revealCard(this, 'revealed')">
+          <div class="flip-ico">🐪</div>
+          <div class="flip-title">الدواب والعربات</div>
+          <div class="flip-hint">اضغط لاكتشاف الوظيفة</div>
+          <div class="flip-detail"><strong>المجال: النقل والمواصلات</strong><br>اعتمد الإنسان على الحيوانات (مثل الجمال والخيول) والعربات للتنقل بين البلدان ونقل الأمتعة.</div>
+        </div>
+        <div class="flip-card" onclick="revealCard(this, 'revealed')">
+          <div class="flip-ico">☎️</div>
+          <div class="flip-title">الهاتف السلكي القديم</div>
+          <div class="flip-hint">اضغط لاكتشاف الوظيفة</div>
+          <div class="flip-detail"><strong>المجال: الاتصالات الهاتفية</strong><br>استُخدم الهاتف الثابت ذو القرص الدوّار والأسلاك للتواصل الصوتي من مكان محدد فقط.</div>
+        </div>
+        <div class="flip-card" onclick="revealCard(this, 'revealed')">
+          <div class="flip-ico">🌡️</div>
+          <div class="flip-title">ميزان الحرارة الزئبقي</div>
+          <div class="flip-hint">اضغط لاكتشاف الوظيفة</div>
+          <div class="flip-detail"><strong>المجال: الطب</strong><br>استُخدم لقياس درجة حرارة الجسم، ويحتاج إلى وقت أطول ودقة في قراءة التدريج الزجاجي.</div>
+        </div>
+      </div>
+
+      <div class="q-box">
+        <p class="q-title">سؤال الفهم: كيف كان الإنسان ينجز حراثة الأرض والتنقل بين البلدان في الماضي؟</p>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleMcq(this, true, 'ممتاز! اعتمد الإنسان في الماضي على الحيوانات والأدوات البسيطة، مما تطلب وقتًا أطول وجهدًا أكبر.', 'تذكّر ما قرأته في بطاقات الماضي حول الزراعة والنقل، وحاول مرة أخرى.')">بالاعتماد على الحيوانات والأدوات البسيطة، مما استغرق وقتًا أطول وجهدًا أكبر.</button>
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'الجرّارات والطائرات وسائل حديثة. أعد قراءة بطاقات الماضي وحاول مجددًا.')">باستخدام الجرّارات الزراعية والطائرات السريعة.</button>
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'الهاتف المحمول وسيلة اتصال حديثة. فكّر في وسائل التنقل وحراثة الأرض قديمًا.')">باستخدام الهواتف الذكية المحمولة.</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-sec" onclick="goStation(0)">السابق</button>
+        <button class="btn btn-primary" onclick="goStation(2)">انتقل إلى الحاضر ←</button>
+      </div>
+    </section>
+
+    <!-- 2. المحطة الثانية: ننتقل إلى الحاضر + نشاط توصيل -->
+    <section class="panel" data-title="ننتقل إلى الحاضر" data-guide="الآن ننتقل إلى الحاضر! انقر على كل أداة حديثة لترى كيف تطورت عن أداة الماضي.">
+      <span class="kicker">المحطة الثانية</span>
+      <h2>🚀 ننتقل إلى الحاضر</h2>
+      <p>مع تطور المعرفة والتكنولوجيا، ظهرت أدوات ووسائل حديثة في المجالات الأربعة نفسها. <strong>انقر على كل بطاقة</strong> لتتعرف إليها:</p>
+
+      <div class="grid-4">
+        <div class="flip-card" onclick="revealCard(this, 'revealed-present')">
+          <div class="flip-ico">🚜</div>
+          <div class="flip-title">الجرّار الزراعي</div>
+          <div class="flip-hint">اضغط لاكتشاف التطور</div>
+          <div class="flip-detail"><strong>في الزراعة:</strong> حلّ الجرّار الزراعي محل الحيوانات في حراثة الأرض، فأصبح العمل أسرع وأقل جهدًا.</div>
+        </div>
+        <div class="flip-card" onclick="revealCard(this, 'revealed-present')">
+          <div class="flip-ico">✈️</div>
+          <div class="flip-title">السيارات والطائرات</div>
+          <div class="flip-hint">اضغط لاكتشاف التطور</div>
+          <div class="flip-detail"><strong>في النقل والمواصلات:</strong> أصبحت السيارات والطائرات والقطارات الحديثة تنقل الناس بين البلدان بسرعة وراحة.</div>
+        </div>
+        <div class="flip-card" onclick="revealCard(this, 'revealed-present')">
+          <div class="flip-ico">📱</div>
+          <div class="flip-title">الهاتف المحمول (الذكي)</div>
+          <div class="flip-hint">اضغط لاكتشاف التطور</div>
+          <div class="flip-detail"><strong>في الاتصالات الهاتفية:</strong> تطور الهاتف من جهاز ثابت بأسلاك إلى هاتف محمول يتيح التواصل في أي مكان.</div>
+        </div>
+        <div class="flip-card" onclick="revealCard(this, 'revealed-present')">
+          <div class="flip-ico">🩺</div>
+          <div class="flip-title">ميزان الحرارة الرقمي</div>
+          <div class="flip-hint">اضغط لاكتشاف التطور</div>
+          <div class="flip-detail"><strong>في الطب:</strong> يظهر ميزان الحرارة الرقمي (الإلكتروني) قراءة درجة الحرارة بسرعة ووضوح على الشاشة.</div>
+        </div>
+      </div>
+
+      <h3>🔗 نشاط تفاعلي: صل الأداة القديمة بالأداة الحديثة المقابلة لها</h3>
+      <div class="q-box">
+        <div class="match-grid">
+          <div class="match-row">
+            <div><strong>🐂 المحراث والحيوانات (الزراعة)</strong></div>
+            <div>⬅️</div>
+            <div>
+              <select id="m1">
+                <option value="">اختر الأداة الحديثة...</option>
+                <option value="tractor">🚜 الجرّار الزراعي</option>
+                <option value="mobile">📱 الهاتف المحمول</option>
+                <option value="digital">🩺 ميزان الحرارة الرقمي</option>
+                <option value="plane">✈️ الطائرة والسيارة</option>
+              </select>
+            </div>
+          </div>
+          <div class="match-row">
+            <div><strong>🐪 الدواب والعربات (النقل)</strong></div>
+            <div>⬅️</div>
+            <div>
+              <select id="m2">
+                <option value="">اختر الأداة الحديثة...</option>
+                <option value="tractor">🚜 الجرّار الزراعي</option>
+                <option value="mobile">📱 الهاتف المحمول</option>
+                <option value="digital">🩺 ميزان الحرارة الرقمي</option>
+                <option value="plane">✈️ الطائرة والسيارة</option>
+              </select>
+            </div>
+          </div>
+          <div class="match-row">
+            <div><strong>☎️ الهاتف السلكي القديم (الاتصالات)</strong></div>
+            <div>⬅️</div>
+            <div>
+              <select id="m3">
+                <option value="">اختر الأداة الحديثة...</option>
+                <option value="tractor">🚜 الجرّار الزراعي</option>
+                <option value="mobile">📱 الهاتف المحمول</option>
+                <option value="digital">🩺 ميزان الحرارة الرقمي</option>
+                <option value="plane">✈️ الطائرة والسيارة</option>
+              </select>
+            </div>
+          </div>
+          <div class="match-row">
+            <div><strong>🌡️ ميزان الحرارة الزئبقي (الطب)</strong></div>
+            <div>⬅️</div>
+            <div>
+              <select id="m4">
+                <option value="">اختر الأداة الحديثة...</option>
+                <option value="tractor">🚜 الجرّار الزراعي</option>
+                <option value="mobile">📱 الهاتف المحمول</option>
+                <option value="digital">🩺 ميزان الحرارة الرقمي</option>
+                <option value="plane">✈️ الطائرة والسيارة</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkMatching()">تحقق من التوصيل</button>
+        <div class="fb" id="matchFb"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-sec" onclick="goStation(1)">السابق</button>
+        <button class="btn btn-primary" onclick="goStation(3)">اكتشف الفرق ←</button>
+      </div>
+    </section>
+
+    <!-- 3. المحطة الثالثة: اكتشف الفرق (نشاط الكتاب الأساسي) -->
+    <section class="panel" data-title="اكتشف الفرق" data-guide="الآن دورك يا مكتشف! قارن بين الأدوات القديمة والحديثة من حيث سرعة التنفيذ والجهد المبذول.">
+      <span class="kicker">المحطة الثالثة · نشاط الكتاب</span>
+      <h2>⚖️ اكتشف الفرق بين الماضي والحاضر</h2>
+      <p>يقارن كتابنا المدرسي بين الأدوات القديمة والحديثة في أربعة مجالات وفق معيارين أساسيين هما: <strong>سرعة التنفيذ</strong> و<strong>الجهد المبذول</strong>. اختر العبارة الصحيحة لكل مقارنة:</p>
+
+      <!-- 1. الزراعة -->
+      <div class="comp-pair">
+        <div class="comp-visuals">
+          <div class="comp-side old"><span class="comp-badge">قديمًا</span><div style="font-size:2rem;">🐂</div><strong>حراثة الأرض بالحيوانات</strong></div>
+          <div style="font-weight:bold;color:var(--teal);">مقابل</div>
+          <div class="comp-side new"><span class="comp-badge">حديثًا</span><div style="font-size:2rem;">🚜</div><strong>حراثة الأرض بالجرّار الزراعي</strong></div>
+        </div>
+        <div class="q-title">1. في مجال الزراعة (حراثة الأرض): أي عبارة تصف الفرق بدقة؟</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleComp(this, true, 'cRev1', 'أحسنت! الجرّار الزراعي ينجز حراثة الأرض بسرعة أعلى وجهد بدني أقل بكثير من الحراثة بالحيوانات.', 'قارن بين تعب الفلاح ووقته عند استخدام المحراث الحيواني مقابل الجرّار الزراعي.')">الحراثة بالجرّار الزراعي أسرع في التنفيذ وتحتاج إلى جهد أقل من الحراثة بالحيوانات.</button>
+          <button class="opt-btn" onclick="handleComp(this, false, 'cRev1', '', 'هل يحتاج الجرّار الزراعي إلى جهد أكبر من المحراث الحيواني؟ فكّر مرة أخرى.')">الحراثة بالجرّار الزراعي أبطأ وتحتاج إلى جهد بدني أكبر.</button>
+        </div>
+        <div class="fb"></div>
+        <div class="comp-reveal" id="cRev1">📊 <strong>نتيجة المقارنة:</strong> قديمًا (بطيئة وجهد كبير) ⬅️ حديثًا (سريعة وجهد أقل).</div>
+      </div>
+
+      <!-- 2. النقل والمواصلات -->
+      <div class="comp-pair">
+        <div class="comp-visuals">
+          <div class="comp-side old"><span class="comp-badge">قديمًا</span><div style="font-size:2rem;">🐪</div><strong>التنقل بالدواب والعربات</strong></div>
+          <div style="font-weight:bold;color:var(--teal);">مقابل</div>
+          <div class="comp-side new"><span class="comp-badge">حديثًا</span><div style="font-size:2rem;">✈️</div><strong>التنقل بالسيارات والطائرات</strong></div>
+        </div>
+        <div class="q-title">2. في مجال النقل والمواصلات (التنقل بين البلدان): ما الفرق الواضح؟</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleComp(this, false, 'cRev2', '', 'الرحلة بالدواب قديمًا كانت تستغرق أيامًا أو شهورًا. قارنها بالطائرة أو السيارة وحاول مجددًا.')">وسائل النقل القديمة أسرع في الوصول بين البلدان من الطائرات.</button>
+          <button class="opt-btn" onclick="handleComp(this, true, 'cRev2', 'صحيح! وسائل النقل الحديثة اختصرت الزمن وقلّلت مشقة السفر وجهده.', 'فكّر في الوقت والمشقة أثناء السفر بين بلدين قديمًا وحديثًا.')">وسائل النقل الحديثة أسرع في التنقل وتوفّر الوقت والجهد مقارنة بالدواب.</button>
+        </div>
+        <div class="fb"></div>
+        <div class="comp-reveal" id="cRev2">📊 <strong>نتيجة المقارنة:</strong> قديمًا (سفر طويل ومشقّة) ⬅️ حديثًا (سرعة عالية وراحة أكبر).</div>
+      </div>
+
+      <!-- 3. الاتصالات الهاتفية -->
+      <div class="comp-pair">
+        <div class="comp-visuals">
+          <div class="comp-side old"><span class="comp-badge">قديمًا</span><div style="font-size:2rem;">☎️</div><strong>الهاتف السلكي الثابت</strong></div>
+          <div style="font-weight:bold;color:var(--teal);">مقابل</div>
+          <div class="comp-side new"><span class="comp-badge">حديثًا</span><div style="font-size:2rem;">📱</div><strong>الهاتف المحمول (الذكي)</strong></div>
+        </div>
+        <div class="q-title">3. في مجال الاتصالات الهاتفية: كيف اختلف التواصل بين الماضي والحاضر؟</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleComp(this, true, 'cRev3', 'ممتاز! الهاتف المحمول يتيح الاتصال الفوري من أي مكان بسهولة وسرعة.', 'قارن بين هاتف مرتبط بسلك في مكان واحد وهاتف تحمله معك أينما ذهبت.')">الهاتف المحمول أسرع وأسهل استخدامًا ويمكّننا من التواصل في أي مكان دون التقيد بالأسلاك.</button>
+          <button class="opt-btn" onclick="handleComp(this, false, 'cRev3', '', 'الهاتف السلكي كان مقيدًا بمكان وجود السلك. أعد قراءة الخيارين وحاول مرة أخرى.')">الهاتف السلكي القديم يمكن حمله في الجيب واستخدامه في أي مكان.</button>
+        </div>
+        <div class="fb"></div>
+        <div class="comp-reveal" id="cRev3">📊 <strong>نتيجة المقارنة:</strong> قديمًا (مقيّد بمكان السلك) ⬅️ حديثًا (سريع، متنقل، وسهل الاستخدام).</div>
+      </div>
+
+      <!-- 4. الطب -->
+      <div class="comp-pair">
+        <div class="comp-visuals">
+          <div class="comp-side old"><span class="comp-badge">قديمًا</span><div style="font-size:2rem;">🌡️</div><strong>ميزان الحرارة الزئبقي</strong></div>
+          <div style="font-weight:bold;color:var(--teal);">مقابل</div>
+          <div class="comp-side new"><span class="comp-badge">حديثًا</span><div style="font-size:2rem;">🩺</div><strong>ميزان الحرارة الرقمي</strong></div>
+        </div>
+        <div class="q-title">4. في مجال الطب (قياس درجة الحرارة): ما ميزة ميزان الحرارة الرقمي؟</div>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleComp(this, false, 'cRev4', '', 'تذكّر أن الميزان الرقمي يعرض الرقم مباشرة على الشاشة. جرّب الخيار الآخر.')">يحتاج إلى وقت أطول وصعوبة في قراءة الرقم مقارنة بالميزان الزئبقي.</button>
+          <button class="opt-btn" onclick="handleComp(this, true, 'cRev4', 'رائع! يعطي ميزان الحرارة الرقمي النتيجة بسرعة أكبر وتظهر القراءة بوضوح وسهولة.', 'فكّر في سهولة قراءة الرقم وسرعة ظهور النتيجة في الميزان الرقمي.')">يقيس درجة الحرارة بسرعة أكبر وتُقرأ نتيجته بسهولة ووضوح على الشاشة.</button>
+        </div>
+        <div class="fb"></div>
+        <div class="comp-reveal" id="cRev4">📊 <strong>نتيجة المقارنة:</strong> قديمًا (وقت أطول وصعوبة في القراءة) ⬅️ حديثًا (سرعة في القياس ووضوح في النتيجة).</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-sec" onclick="goStation(2)">السابق</button>
+        <button class="btn btn-primary" onclick="goStation(4)">ماذا تغيّر في حياة الإنسان؟ ←</button>
+      </div>
+    </section>
+
+    <!-- 4. المحطة الرابعة: ماذا تغيّر في حياة الإنسان؟ + صح أم خطأ + إكمال عبارة -->
+    <section class="panel" data-title="ماذا تغيّر في حياتنا؟" data-guide="بعد أن قارنا بين الماضي والحاضر، هيا نستنتج معًا كيف تغيّرت حياة الإنسان!">
+      <span class="kicker">المحطة الرابعة</span>
+      <h2>💡 ماذا تغيّر في حياة الإنسان؟</h2>
+      <p>تأمّل ما اكتشفته في الزراعة والنقل والاتصالات والطب، ثم أجب لتستنتج أثر التكنولوجيا:</p>
+
+      <div class="q-box">
+        <p class="q-title">نشاط 1 (صح أم خطأ): أدى تطور الأدوات التكنولوجية إلى زيادة الجهد البدني والوقت اللازم لإنجاز الأعمال.</p>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'تذكّر مقارنة الجرّار الزراعي بالمحراث الحيواني، والطائرة بالدواب: هل زاد الجهد والوقت أم قلّ؟ حاول مجددًا.')">صح</button>
+          <button class="opt-btn" onclick="handleMcq(this, true, 'أحسنت! العبارة خطأ؛ لأن تطور التكنولوجيا قلّل الجهد المبذول وزاد من سرعة تنفيذ الأعمال.', 'فكّر في أثر الأدوات الحديثة على الجهد والوقت، وأعد المحاولة.')">خطأ</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+
+      <div class="q-box">
+        <p class="q-title">نشاط 2 (إكمال عبارة): أكمل الاستنتاج الآتي بما يناسبه من الدرس:</p>
+        <p style="background:#fff;padding:12px;border-radius:12px;border:1px dashed #b9d3dc;">
+          «غيّرت التكنولوجيا حياة الإنسان وسهّلت أعماله؛ فأصبحت تُنجز بـ ............ أعلى و............ أقل.»
+        </p>
+        <div class="opts">
+          <button class="opt-btn" onclick="handleMcq(this, true, 'ممتاز! هذا هو جوهر الدرس: سرعة تنفيذ أعلى وجهد مبذول أقل.', 'راجع معياري المقارنة اللذين اعتمدناهما في المحطة السابقة، وحاول مرة أخرى.')">سرعة — جهد</button>
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'انتبه لترتيب الكلمتين: هل تزيد التكنولوجيا الجهد أم السرعة؟ أعد المحاولة.')">جهد — سرعة</button>
+          <button class="opt-btn" onclick="handleMcq(this, false, '', 'هذا لا يتفق مع أمثلة الزراعة والنقل والطب في الكتاب. جرّب خيارًا آخر.')">صعوبة — وقت</button>
+        </div>
+        <div class="fb"></div>
+      </div>
+
+      <div class="callout">
+        <strong>📌 خلاصة المحطة:</strong><br>
+        غيّرت التكنولوجيا حياة الإنسان في مختلف القطاعات (الزراعة، النقل والمواصلات، الاتصالات، والطب)؛ حيث ساعدت الأدوات الحديثة على <strong>تسهيل الأعمال، وزيادة سرعة تنفيذها، وتقليل الجهد المبذول</strong> فيها.
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-sec" onclick="goStation(3)">السابق</button>
+        <button class="btn btn-primary" onclick="goStation(5)">تحدي خبراء التكنولوجيا ←</button>
+      </div>
+    </section>
+
+    <!-- 5. النشاط الختامي المتمايز: تحدي خبراء التكنولوجيا -->
+    <section class="panel" data-title="تحدي خبراء التكنولوجيا" data-guide="اختر المستوى الذي يناسبك في تحدي خبراء التكنولوجيا، ويمكنك تجربة المستويات الأخرى أيضًا!">
+      <span class="kicker">النشاط الختامي المتمايز</span>
+      <h2>🎯 تحدي خبراء التكنولوجيا</h2>
+      <p>اختر مستواك المفضل لبدء التحدي:</p>
+
+      <div class="level-tabs">
+        <button class="lvl-btn active" onclick="switchLevel(0, this)">🌱 المستوى الأول: أكتشف</button>
+        <button class="lvl-btn" onclick="switchLevel(1, this)">🧠 المستوى الثاني: أفكر</button>
+        <button class="lvl-btn" onclick="switchLevel(2, this)">🏆 المستوى الثالث: أتحدى</button>
+      </div>
+
+      <!-- المستوى الأول: أكتشف -->
+      <div class="lvl-pane active" id="lvl0">
+        <div class="callout amber"><strong>المستوى الأول (أكتشف):</strong> أسئلة مباشرة مدعومة بالصور للتعرف إلى الأدوات القديمة والحديثة.</div>
+        <div class="q-box">
+          <p class="q-title">1. أي صورة تمثّل أداة حديثة تُستخدم في حراثة الأرض؟</p>
+          <div class="opts">
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'تلميح: الدواب استُخدمت قديمًا. ابحث عن الآلة الزراعية الحديثة.')">🐂 المحراث والحيوانات</button>
+            <button class="opt-btn" onclick="handleMcq(this, true, 'رائع! الجرّار الزراعي أداة حديثة لحراثة الأرض.', 'تلميح: انظر إلى الآلة التي تعمل بالمحرك في الحقل.')">🚜 الجرّار الزراعي</button>
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'تلميح: هذا ميزان حرارة يُستخدم في الطب وليس الزراعة.')">🌡️ ميزان الحرارة الزئبقي</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q-box">
+          <p class="q-title">2. الأداة الحديثة التي حلّت محل الهاتف السلكي القديم هي:</p>
+          <div class="opts">
+            <button class="opt-btn" onclick="handleMcq(this, true, 'أحسنت! الهاتف المحمول هو التطور الحديث للهاتف السلكي.', 'تلميح: أداة اتصال نحملها معنا في كل مكان.')">📱 الهاتف المحمول</button>
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'تلميح: العربة وسيلة نقل قديمة. اختر وسيلة اتصال حديثة.')">🐪 العربة والدواب</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <!-- المستوى الثاني: أفكر -->
+      <div class="lvl-pane" id="lvl1">
+        <div class="callout"><strong>المستوى الثاني (أفكر):</strong> أسئلة تتطلب المقارنة وتحديد أوجه الاختلاف وأثر التطور.</div>
+        <div class="q-box">
+          <p class="q-title">1. ما وجه الاختلاف الرئيس بين ميزان الحرارة الزئبقي وميزان الحرارة الرقمي؟</p>
+          <div class="opts">
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'كلاهما يُستخدم لقياس درجة الحرارة في الطب، لكن الفرق في السرعة وسهولة القراءة.')">الميزان الرقمي يُستخدم في الزراعة بينما الزئبقي في الطب.</button>
+            <button class="opt-btn" onclick="handleMcq(this, true, 'ممتاز! الميزان الرقمي أسرع في إظهار النتيجة وأسهل في قراءة درجة الحرارة.', 'قارن بين طريقة ظهور النتيجة والوقت اللازم في كل من الميزانين.')">الميزان الرقمي أسرع في القياس وأسهل في قراءة النتيجة على الشاشة.</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q-box">
+          <p class="q-title">2. عند مقارنة السفر قديمًا بالدواب والسفر حديثًا بالطائرة، أي عبارة تصف أثر التطور التكنولوجي؟</p>
+          <div class="opts">
+            <button class="opt-btn" onclick="handleMcq(this, true, 'صحيح! قلّلت وسائل النقل الحديثة زمن السفر ومشقته بصورة كبيرة.', 'فكّر في الفرق في الوقت والجهد أثناء التنقل بين البلدان.')">أصبح التنقل بين البلدان أسرع بكثير وأقل جهدًا ومشقة.</button>
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'بالعكس، الطائرة أسرع من الدواب. أعد قراءة الخيارين.')">أصبح التنقل يستغرق وقتًا أطول وجهدًا أكبر.</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <!-- المستوى الثالث: أتحدى -->
+      <div class="lvl-pane" id="lvl2">
+        <div class="callout amber"><strong>المستوى الثالث (أتحدى):</strong> مواقف تطبيقية قصيرة لتفسير أثر تطور الأدوات واستخلاص الاستنتاج.</div>
+        <div class="q-box">
+          <p class="q-title">1. موقف: يمتلك مزارع أرضًا واسعة؛ في العام الماضي حرثها باستخدام الحيوانات، وفي هذا العام استخدم الجرّار الزراعي. ما التغيّر المتوقع في عمله؟</p>
+          <div class="opts">
+            <button class="opt-btn" onclick="handleMcq(this, true, 'تحليل رائع! استخدام الجرّار الزراعي يقلل الجهد البدني للمزارع وينجز حراثة الأرض في وقت أقصر.', 'اربط هذا الموقف بمعياري المقارنة في الدرس: سرعة التنفيذ والجهد المبذول.')">سينجز حراثة الأرض في وقت أقصر وبجهد بدني أقل مما بذله في العام الماضي.</button>
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'تذكّر أن الجرّار أداة حديثة صُممت لتوفير الوقت والجهد. حاول مجددًا.')">سيحتاج إلى أيام أطول وجهد بدني مضاعف لإتمام الحراثة.</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q-box">
+          <p class="q-title">2. استنتاج عام: من خلال دراستك لأدوات الزراعة والنقل والاتصالات والطب، ما القاعدة المشتركة لتأثير التكنولوجيا في حياة الإنسان؟</p>
+          <div class="opts">
+            <button class="opt-btn" onclick="handleMcq(this, false, '', 'التكنولوجيا لم تجعل الحياة أكثر مشقة؛ بل العكس تمامًا. فكّر في أثرها الإيجابي.')">تطور الأدوات يزيد من صعوبة الأعمال اليومية ويبطئ إنجازها.</button>
+            <button class="opt-btn" onclick="handleMcq(this, true, 'استنتاج دقيق ومتميز! هذا هو الأثر المشترك للتكنولوجيا في جميع مجالات الدرس.', 'اجمع ما لاحظته في المجالات الأربعة حول السرعة والجهد وتسهيل الحياة.')">تطور الأدوات التكنولوجية يسهّل حياة الإنسان عبر زيادة سرعة إنجاز الأعمال وتقليل الجهد المبذول.</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-sec" onclick="goStation(4)">السابق</button>
+        <button class="btn btn-primary" onclick="goStation(6)">إلى الخاتمة وبطاقة الخروج ←</button>
+      </div>
+    </section>
+
+    <!-- 6. الخاتمة وبطاقة الخروج -->
+    <section class="panel" data-title="الخاتمة وبطاقة الخروج" data-guide="وصلنا إلى محطة الختام! راجع الملخص البصري وأجب عن بطاقة الخروج لتحصل على شهادة الإنجاز.">
+      <span class="kicker">المحطة الأخيرة</span>
+      <h2>🏁 ملخص الرحلة وبطاقة الخروج</h2>
+
+      <div class="summary-flow">
+        <div class="flow-step">
+          <div class="ico">🏛️</div>
+          <h4>1. الماضي</h4>
+          <p>أدوات بسيطة (حيوانات للحراثة، دواب للنقل، هاتف سلكي، ميزان زئبقي).</p>
+        </div>
+        <div class="flow-step">
+          <div class="ico">⚙️</div>
+          <h4>2. تطور الأدوات</h4>
+          <p>ابتكار وسائل حديثة لتلبية حاجات الإنسان وتسهيل أعماله.</p>
+        </div>
+        <div class="flow-step">
+          <div class="ico">🚀</div>
+          <h4>3. الحاضر</h4>
+          <p>أدوات متطورة (جرّار زراعي، طائرات وسيارات، هاتف محمول، ميزان رقمي).</p>
+        </div>
+        <div class="flow-step">
+          <div class="ico">🌟</div>
+          <h4>4. الأثر في حياتنا</h4>
+          <p>إنجاز الأعمال بسرعة أعلى وجهد مبذول أقل في مختلف المجالات.</p>
+        </div>
+      </div>
+
+      <div class="q-box" style="border:2px solid var(--teal);background:#f3fbfb;">
+        <p class="q-title">🎫 بطاقة الخروج: ما الأثر الرئيس الذي أحدثه تطور التكنولوجيا في حياة الإنسان كما تعلمت في هذا الدرس؟</p>
+        <div class="opts">
+          <button class="opt-btn" onclick="completeExit(this, true)">سهّلت التكنولوجيا حياة الإنسان؛ فأصبحت الأعمال تُنجز بسرعة أكبر وجهد أقل في الزراعة والنقل والاتصالات والطب.</button>
+          <button class="opt-btn" onclick="completeExit(this, false)">بقيت الأدوات القديمة والحديثة متساوية تمامًا في السرعة والجهد دون أي تغيير.</button>
+        </div>
+        <div class="fb" id="exitFb"></div>
+      </div>
+
+      <div class="callout amber" id="finalCongrats" style="display:none;text-align:center;font-size:1.15rem;">
+        🎉 <strong>أحسنت! لقد اكتشفت كيف ساعد تطور التكنولوجيا على تغيير حياة الإنسان.</strong> 🎉
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-sec" onclick="goStation(5)">السابق</button>
+        <button class="btn btn-amber" onclick="restartAll()">🔄 إعادة الرحلة من البداية</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- نافذة الدعم: أحتاج إلى مساعدة -->
+<div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="helpTitle" style="margin:0;color:var(--teal);">💡 بطاقة الدعم السريع</h3>
+      <button class="close-modal" onclick="closeHelp()" aria-label="إغلاق">✕</button>
+    </div>
+    <p><strong>تذكير بصري مبسّط:</strong></p>
+    <div class="grid-2">
+      <div class="scene-card past">
+        <strong>في الماضي 🐂 🐪</strong>
+        <p style="margin:4px 0 0;">كانت الأدوات بسيطة، لذلك احتاج الإنسان إلى <strong>وقت أطول وجهد أكبر</strong>.</p>
+      </div>
+      <div class="scene-card present">
+        <strong>في الحاضر 🚜 ✈️</strong>
+        <p style="margin:4px 0 0;">تطورت الأدوات، فأصبح العمل يُنجز <strong>بسرعة أكبر وجهد أقل</strong>.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>مثال من الكتاب:</strong><br>
+      في الزراعة: كان الفلاح يحرث الأرض بالحيوانات والمحراث البسيط فيتعب ويستغرق وقتًا طويلًا؛ أما اليوم فيستخدم <strong>الجرّار الزراعي</strong> فينجز الحراثة بسرعة وجهد أقل.
+    </div>
+    <div class="q-box" style="margin-bottom:0;">
+      <p class="q-title">سؤال تدريبي سريع: أيهما أسرع في قياس درجة الحرارة وأسهل في قراءة النتيجة؟</p>
+      <div class="opts">
+        <button class="opt-btn" onclick="handleMcq(this, true, 'ممتاز! الميزان الرقمي يظهر القراءة بسرعة ووضوح.', 'فكّر في الميزان الذي يعرض الأرقام مباشرة على الشاشة.')">🩺 ميزان الحرارة الرقمي</button>
+        <button class="opt-btn" onclick="handleMcq(this, false, '', 'الميزان الزئبقي يحتاج إلى وقت أطول ودقة في النظر. جرّب الخيار الآخر.')">🌡️ ميزان الحرارة الزئبقي</button>
+      </div>
+      <div class="fb"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const panels = [...document.querySelectorAll('.panel')];
+const navPills = document.getElementById('navPills');
+let currentIdx = 0;
+const visited = new Set([0]);
+
+// بناء أزرار التنقل
+panels.forEach((p, idx) => {
+  const b = document.createElement('button');
+  b.className = 'pill-btn' + (idx === 0 ? ' active' : '');
+  b.textContent = (idx === 0 ? 'البداية' : 'محطة ' + idx) + ': ' + p.dataset.title;
+  b.onclick = () => goStation(idx);
+  navPills.appendChild(b);
+});
+
+function startJourney() {
+  const splash = document.getElementById('splash');
+  splash.classList.add('leaving');
+  setTimeout(() => {
+    splash.style.display = 'none';
+    document.getElementById('app').classList.add('visible');
+    saveSession();
+  }, 420);
+}
+
+function goStation(idx) {
+  currentIdx = Math.max(0, Math.min(panels.length - 1, idx));
+  visited.add(currentIdx);
+  panels.forEach((p, i) => p.classList.toggle('active', i === currentIdx));
+  [...navPills.children].forEach((b, i) => {
+    b.classList.toggle('active', i === currentIdx);
+    if (visited.has(i) && i !== currentIdx) b.classList.add('done');
+  });
+  const pct = Math.round(((currentIdx + 1) / panels.length) * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = `المحطة ${currentIdx + 1} من ${panels.length}`;
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('guideMsg').textContent = panels[currentIdx].dataset.guide;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  saveSession();
+}
+
+function revealCard(card, cls) {
+  card.classList.toggle(cls);
+  const hint = card.querySelector('.flip-hint');
+  if (hint) {
+    hint.textContent = card.classList.contains(cls) ? 'تم الكشف ✓ (اضغط للإخفاء)' : 'اضغط لاكتشاف التفاصيل';
+  }
+}
+
+function handleMcq(btn, isCorrect, goodMsg, hintMsg) {
+  const box = btn.closest('.q-box, .comp-pair');
+  const fb = box.querySelector('.fb');
+  const allBtns = box.querySelectorAll('.opt-btn');
+
+  if (isCorrect) {
+    allBtns.forEach(b => {
+      b.disabled = true;
+      b.classList.remove('wrong');
+    });
+    btn.classList.add('correct');
+    fb.textContent = '🌟 ' + goodMsg;
+    fb.className = 'fb show good';
+    document.getElementById('guideMsg').textContent = 'عمل رائع! إجابتك صحيحة وموفّقة.';
+    checkWarmupComplete();
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.textContent = '💡 ' + hintMsg;
+    fb.className = 'fb show bad';
+    document.getElementById('guideMsg').textContent = 'فكّر قليلًا في التلميح وحاول مرة أخرى!';
+  }
+}
+
+function checkWarmupComplete() {
+  const q1Ok = document.querySelector('#warmupQ1 .opt-btn.correct');
+  const q2Ok = document.querySelector('#warmupQ2 .opt-btn.correct');
+  if (q1Ok && q2Ok) {
+    document.getElementById('transitionBanner').style.display = 'block';
+  }
+}
+
+function checkMatching() {
+  const ans = { m1: 'tractor', m2: 'plane', m3: 'mobile', m4: 'digital' };
+  let right = 0;
+  Object.keys(ans).forEach(k => {
+    const sel = document.getElementById(k);
+    if (sel.value === ans[k]) {
+      right++;
+      sel.style.borderColor = 'var(--good)';
+      sel.style.background = 'var(--good-bg)';
+    } else {
+      sel.style.borderColor = 'var(--bad)';
+      sel.style.background = 'var(--bad-bg)';
+    }
+  });
+  const fb = document.getElementById('matchFb');
+  if (right === 4) {
+    fb.textContent = '🌟 ممتاز! وصلت جميع الأدوات القديمة بالأدوات الحديثة المقابلة لها بنجاح.';
+    fb.className = 'fb show good';
+    document.getElementById('guideMsg').textContent = 'أحسنت! الآن أنت مستعد لاكتشاف الفروق بينها.';
+  } else {
+    fb.textContent = `💡 أصبت في ${right} من 4. راجع القوائم المظللة بالأحمر وأعد المحاولة.`;
+    fb.className = 'fb show bad';
+  }
+}
+
+function handleComp(btn, isCorrect, revId, goodMsg, hintMsg) {
+  handleMcq(btn, isCorrect, goodMsg, hintMsg);
+  if (isCorrect) {
+    document.getElementById(revId).classList.add('show');
+  }
+}
+
+function switchLevel(lvlIdx, btn) {
+  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.lvl-pane').forEach((p, i) => p.classList.toggle('active', i === lvlIdx));
+}
+
+function completeExit(btn, isCorrect) {
+  const fb = document.getElementById('exitFb');
+  const all = btn.parentElement.querySelectorAll('.opt-btn');
+  if (isCorrect) {
+    all.forEach(b => { b.disabled = true; b.classList.remove('wrong'); });
+    btn.classList.add('correct');
+    fb.textContent = '🌟 إجابة صحيحة! لقد لخّصت أثر التكنولوجيا في حياة الإنسان بدقة.';
+    fb.className = 'fb show good';
+    document.getElementById('finalCongrats').style.display = 'block';
+    document.getElementById('guideMsg').textContent = 'أحسنت! لقد اكتشفت كيف ساعد تطور التكنولوجيا على تغيير حياة الإنسان.';
+  } else {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    fb.textContent = '💡 تذكّر: هل بقيت السرعة والجهد كما هما أم تحسّنا بفضل الأدوات الحديثة؟ حاول مرة أخرى.';
+    fb.className = 'fb show bad';
+  }
+}
+
+function openHelp() { document.getElementById('helpModal').classList.add('open'); }
+function closeHelp() { document.getElementById('helpModal').classList.remove('open'); }
+
+function saveSession() {
+  try {
+    sessionStorage.setItem('tech_impact_g5', JSON.stringify({ currentIdx, visited: [...visited] }));
+  } catch (e) {}
+}
+
+function restartAll() {
+  try { sessionStorage.removeItem('tech_impact_g5'); } catch (e) {}
+  location.reload();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('tech_impact_g5'));
+    if (saved && typeof saved.currentIdx === 'number') {
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('app').classList.add('visible');
+      (saved.visited || []).forEach(v => visited.add(v));
+      goStation(saved.currentIdx);
+    }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>

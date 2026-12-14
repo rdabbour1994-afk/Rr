@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التكنولوجيا في كل زمان · الدرس الأول</title>
+<style>
+:root{--navy:#0c3b5e;--teal:#1a9fa0;--gold:#e0a526;--bg:#f3f8f9;--text:#0d2f35;--muted:#4f6b70;--card:#fff;--border:#d4eaec}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0b2a40;font-family:"Segoe UI",Tahoma,Arial,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:6vh 6vw;background:var(--bg);color:var(--text);overflow:auto}
+.slide.on{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.slide h2{font-size:clamp(26px,4vw,44px);color:var(--navy);margin:.2em 0 .5em}
+.kicker{color:var(--gold);font-weight:700;font-size:clamp(14px,1.8vw,18px)}
+.big{font-size:clamp(34px,6vw,70px);color:#fff;margin:.2em 0}
+.sub{font-size:clamp(18px,2.4vw,26px);color:#fff;opacity:.92}
+.cover,.endslide{background:var(--navy);color:#fff}
+.cover .kicker{color:var(--gold)}
+.emoji{font-size:clamp(50px,9vw,96px);margin-top:.4em}
+.endslide .sub{color:var(--gold)}
+.banner{background:var(--navy);color:#fff;border-radius:18px;padding:1.2em 1.4em;font-size:clamp(18px,2.6vw,28px);font-weight:700;text-align:center;animation:pop .6s ease}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-right:6px solid var(--teal);border-radius:16px;padding:1.1rem 1.2rem;animation:pop .6s ease both}
+.card:nth-child(2){border-right-color:var(--gold)}
+.card h3{margin:.2em 0;color:var(--navy);font-size:clamp(18px,2.2vw,24px)}
+.card p{margin:.3em 0;font-size:clamp(16px,1.9vw,20px)}
+.ci{font-size:clamp(30px,4vw,42px)}
+.steps{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem;direction:rtl}
+.step{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1rem;width:min(180px,40vw);text-align:center;font-weight:700;animation:pop .6s ease both}
+.step .em{font-size:clamp(34px,5vw,54px)}
+.step:nth-child(even){background:var(--teal);color:#fff}
+.foot{font-size:clamp(16px,2vw,22px);color:var(--muted);margin-top:1rem;text-align:center}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0 .6rem;font-size:clamp(16px,2vw,22px)}
+table.cmp th{color:var(--muted);font-weight:700;padding:.3rem;text-align:center}
+table.cmp td{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.8rem;text-align:center;font-weight:600;animation:pop .6s ease both}
+table.cmp td:first-child{background:var(--teal);color:#fff;font-weight:700}
+table.cmp td:nth-child(3){border-color:var(--gold)}
+ol.num,ul.list{font-size:clamp(18px,2.4vw,26px);line-height:1.8;padding-inline-start:1.2em}
+ol.num li,ul.list li{margin:.5em 0;animation:fade .6s ease both}
+ul.list{list-style:none;padding-inline-start:0}
+.qlink{display:inline-block;margin-top:1.2rem;background:var(--gold);color:#2a1a00;text-decoration:none;font-weight:800;border-radius:999px;padding:.7rem 1.2rem;align-self:flex-start;min-height:44px}
+.pn{position:absolute;bottom:1.2vh;left:2vw;color:var(--muted);font-size:14px}
+.cover .pn,.endslide .pn{color:#cfe3e7}
+.nav{position:fixed;bottom:12px;right:12px;display:flex;gap:8px;z-index:9}
+.nav button{font:inherit;font-size:20px;min-width:52px;min-height:44px;border:0;border-radius:12px;background:rgba(12,59,94,.85);color:#fff;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--gold)}
+.bar{position:fixed;top:0;left:0;height:4px;background:var(--gold);z-index:9;transition:width .4s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div id="deck">
+<section class="slide cover" data-i="1"><div class="kicker">الدرس الأول · الوحدة الأولى</div><h1 class="big">التكنولوجيا في كل زمان</h1><p class="sub">الصف الخامس الأساسي</p><div class="emoji">🌍</div><div class="pn">1 / 12</div></section>
+<section class="slide" data-i="2"><div class="kicker">أهداف الدرس</div><h2>أهداف الدرس الأول</h2><ul class="list"><li style="animation-delay:0.0s">✔ أن يعرّف التكنولوجيا.</li><li style="animation-delay:0.2s">✔ أن يذكر أمثلة على الأدوات والمنتجات التكنولوجية التي استخدمها الإنسان قديمًا.</li><li style="animation-delay:0.4s">✔ أن يصنّف تطبيقات التكنولوجيا وفقًا لمجالاتها المختلفة.</li><li style="animation-delay:0.6000000000000001s">✔ أن يوضّح المقصود بالأتمتة.</li><li style="animation-delay:0.8s">✔ أن يقارن بين الأدوات القديمة والحديثة في المجالات المختلفة.</li><li style="animation-delay:1.0s">✔ أن يحلّل المشكلة التي واجهت الملك، ويختار الحل الأنسب.</li><li style="animation-delay:1.2000000000000002s">✔ أن يستنتج كيف تسهم التكنولوجيا في تطوير حياة الإنسان.</li></ul><div class="pn">2 / 12</div></section>
+<section class="slide" data-i="3"><div class="kicker">البداية</div><h2>كيف كانت حياة الإنسان قديمًا؟</h2><div class="cards"><div class="card"><div class="ci">🪨</div><h3>الفأس الحجري</h3><p>استخدمه الإنسان في حراثة الأرض.</p><p>واستخدم الصحون الفخارية في إعداد طعامه.</p></div><div class="card"><div class="ci">🐴</div><h3>العربة</h3><p>صنعها الإنسان لتجرها الخيول.</p><p>لتسهيل نقل البضائع والأشخاص.</p></div></div><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_2.html" target="_blank" rel="noopener">🔗 سؤال تكويني 2</a><div class="pn">3 / 12</div></section>
+<section class="slide" data-i="4"><div class="kicker">التطور عبر الزمن</div><h2>من الأدوات الحجرية إلى الطائرات</h2><div class="steps"><div class="step" style="animation-delay:0.0s"><div class="em">🪨</div><div>الفأس الحجري</div></div><div class="step" style="animation-delay:0.15s"><div class="em">🐴</div><div>العربة</div></div><div class="step" style="animation-delay:0.3s"><div class="em">♨️</div><div>القطار البخاري</div></div><div class="step" style="animation-delay:0.44999999999999996s"><div class="em">🚗</div><div>السيارة</div></div><div class="step" style="animation-delay:0.6s"><div class="em">✈️</div><div>الطائرة</div></div></div><p class="foot">كل أداة جاءت لتحل مشكلة، ثم تطورت مع حاجات الإنسان.</p><div class="pn">4 / 12</div></section>
+<section class="slide" data-i="5"><div class="kicker">المفهوم</div><h2>ما المقصود بالتكنولوجيا؟</h2><div class="banner">التكنولوجيا: التطبيق العملي للمعرفة، لحل مشكلات تقنية يواجهها الإنسان في حياته.</div><div class="cards"><div class="card"><div class="ci">🧠</div><h3>المعرفة</h3><p>الأساس العلمي الذي نطبّقه.</p></div><div class="card"><div class="ci">🛠️</div><h3>الأدوات</h3><p>الوسائل التي نستخدمها لتنفيذ العمل.</p></div></div><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_1.html" target="_blank" rel="noopener">🔗 سؤال تكويني 1</a><div class="pn">5 / 12</div></section>
+<section class="slide" data-i="6"><div class="kicker">التطبيقات</div><h2>التكنولوجيا في مجالات حياتنا</h2><table class="cmp"><tr><th>المجال</th><th>قديمًا</th><th>حديثًا</th></tr><tr><td>الزراعة</td><td>المحراث اليدوي</td><td>الجرار الزراعي</td></tr><tr><td>الاتصالات</td><td>الهاتف الثابت</td><td>الهاتف الذكي</td></tr><tr><td>الطب</td><td>ميزان الحرارة الزئبقي</td><td>ميزان الحرارة الرقمي</td></tr></table><p class="foot">المقارنة: سرعة التنفيذ، والجهد المبذول.</p><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_3.html" target="_blank" rel="noopener">🔗 سؤال تكويني 3</a><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_5.html" target="_blank" rel="noopener">🔗 سؤال تكويني 5</a><div class="pn">6 / 12</div></section>
+<section class="slide" data-i="7"><div class="kicker">مفهوم جديد</div><h2>الأتمتة: عندما تعمل الآلة وحدها</h2><div class="cards"><div class="card"><div class="ci">🤖</div><h3>تعريف الأتمتة</h3><p>تنفيذ الأعمال بشكل تلقائي باستخدام الحاسوب والأجهزة والأنظمة.</p></div><div class="card"><div class="ci">🚗</div><h3>مثال</h3><p>نظام آلي يجمّع قطع السيارات.</p><p>وآخر يتحكم بالدفيئات الزراعية.</p></div></div><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_4.html" target="_blank" rel="noopener">🔗 سؤال تكويني 4</a><div class="pn">7 / 12</div></section>
+<section class="slide" data-i="8"><div class="kicker">نشاط صفي</div><h2>نشاط: التكنولوجيا من حولنا</h2><ol class="num"><li style="animation-delay:0.0s">انظر حولك واكتب أسماء أدوات ومنتجات تكنولوجية في الصف أو المدرسة أو البيت أو الشارع.</li><li style="animation-delay:0.2s">أغمض عينيك وتخيّل صورة ترتبط بكلمة &quot;تكنولوجيا&quot;، واكتبها على اللوح.</li><li style="animation-delay:0.4s">صنّف مع زملائك ما كتبتموه، واختر التصنيف الذي تراه مناسبًا.</li><li style="animation-delay:0.6000000000000001s">ماذا تستنتج؟</li></ol><div class="pn">8 / 12</div></section>
+<section class="slide" data-i="9"><div class="kicker">قصة وتحليل</div><h2>حذاء الملك 👑</h2><div class="cards"><div class="card"><div class="ci">🏜️</div><h3>المشكلة</h3><p>ملك في رحلة برية، تورّمت قدماه من الطرق الوعرة.</p><p>أصدر مرسومًا بتغطية شوارع المدينة كلها بالجلد.</p></div><div class="card"><div class="ci">💡</div><h3>اقتراح المستشار</h3><p>وضع قطعة جلد صغيرة تحت قدمي الملك فقط.</p><p>السؤال: أيّ الحلين أفضل؟ ولماذا؟</p></div></div><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_6.html" target="_blank" rel="noopener">🔗 سؤال تكويني 6</a><div class="pn">9 / 12</div></section>
+<section class="slide" data-i="10"><div class="kicker">الفكرة الكبرى</div><h2>لماذا تتطور الأدوات؟</h2><div class="banner">تتطور الأدوات لأن حاجات الإنسان تتغير، ولأنه يبحث دائمًا عن طريقة أسهل وأسرع لتلبيتها.</div><div class="cards"><div class="card"><div class="ci">⚡</div><h3>السرعة</h3><p>إنجاز العمل في وقت أقل.</p></div><div class="card"><div class="ci">💪</div><h3>تقليل الجهد</h3><p>توفير الجهد البدني والمالي.</p></div></div><div class="pn">10 / 12</div></section>
+<section class="slide" data-i="11"><div class="kicker">نشاط</div><h2>نشاط سريع: بين الماضي والحاضر</h2><div class="cards"><div class="card"><div class="ci">✍️</div><h3>اكتب وصنّف</h3><p>اذكر أداة ظهرت في زمن أجدادك، وما الذي تغيّر فيها اليوم؟</p><p>ثم اختر: هل هي أداة للزراعة أم للنقل أم للاتصالات أم للطب؟</p></div><div class="card"><div class="ci">🧠</div><h3>تأمّل</h3><p>ما الذي يجعل الإنسان يبتكر أدوات جديدة باستمرار؟</p></div></div><div class="pn">11 / 12</div></section>
+<section class="slide" data-i="12"><div class="kicker">ما تعلمناه</div><h2>الخلاصة</h2><ul class="list"><li style="animation-delay:0.0s">✔ التكنولوجيا تطبيق عملي للمعرفة لحل مشكلات الإنسان.</li><li style="animation-delay:0.2s">✔ الأدوات القديمة مهدت الطريق للأدوات الحديثة.</li><li style="animation-delay:0.4s">✔ الأتمتة تجعل الآلات تنفذ الأعمال تلقائيًا.</li><li style="animation-delay:0.6000000000000001s">✔ التكنولوجيا تسهّل حياتنا وتوفّر الوقت والجهد.</li></ul><a class="qlink" href="تقويم_تكويني_الدرس_الأول_سؤال_7.html" target="_blank" rel="noopener">🔗 سؤال تكويني 7</a><div class="pn">12 / 12</div></section>
+</div>
+<div class="nav"><button id="prev" aria-label="الشريحة السابقة">→</button><button id="next" aria-label="الشريحة التالية">←</button></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var n=0, bar=document.getElementById('bar');
+  function show(i){
+    if(i<0)i=0; if(i>=slides.length)i=slides.length-1;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    n=i; bar.style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('next').onclick=function(){show(n+1)};
+  document.getElementById('prev').onclick=function(){show(n-1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' ')show(n+1);
+    if(e.key==='ArrowRight'||e.key==='PageUp')show(n-1);
+  });
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null)return; var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50){ dx<0?show(n+1):show(n-1); } sx=null;
+  });
+  var start=parseInt((location.hash||'#1').slice(1),10)-1;
+  show(isNaN(start)?0:start);
+})();
+</script>
+</body>
+</html>
